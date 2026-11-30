@@ -8,12 +8,34 @@ Navrženo ve světlém skleněném designu (_liquid glass_) s jediným fialovým
 
 ## Spuštění za 5 minut
 
-### Požadavky
+### Varianta A — Automatická instalace a spuštění jedním příkazem (doporučeno)
+
+Skript sám zkontroluje a případně doinstaluje **Git**, **Node.js 22 LTS**, **`pnpm`** i **Docker Desktop**, zkopíruje projekt do složky `ReaPorta` na vaší **Ploše**, vygeneruje `.env`, spustí PostgreSQL 16, naplní 400 ukázkových nabídek a otevře aplikaci v prohlížeči:
+
+- **Windows (PowerShell):**
+
+  ```powershell
+  irm https://raw.githubusercontent.com/stoyka95/ReaPorta/main/scripts/install-on-windows-pc.ps1 | iex
+  ```
+
+  _(Pro každé další spuštění už stačí na Ploše ve složce `ReaPorta` dvojklikem otevřít **`spustit-windows.bat`**.)_
+
+- **macOS / Linux (Terminal):**
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/stoyka95/ReaPorta/main/scripts/install-on-mac-linux.sh | bash
+  ```
+  _(Pro každé další spuštění stačí spustit `./spustit-mac-linux.sh`.)_
+
+---
+
+### Varianta B — Ruční postup krok za krokem
+
+#### Požadavky
 
 - **Node.js 22 LTS** + **`pnpm`**
 - **PostgreSQL 16+** (lokálně nebo přes Docker: `docker compose up -d db`)
 
-### Postup z čistého prostředí
+#### Postup z čistého prostředí
 
 ```bash
 # 1. Nainstalujte závislosti
