@@ -110,7 +110,7 @@ export function DashboardShell({
           aria-current={active ? "page" : undefined}
           title={collapsed ? item.label : undefined}
           className={cn(
-            "flex min-h-11 items-center gap-3 rounded-lg px-3 type-small font-medium transition-colors duration-150",
+            "flex min-h-9.5 items-center gap-3 rounded-lg px-2.5 py-1.5 type-small font-medium transition-colors duration-150",
             active ? "bg-violet-100 text-violet-800" : "text-body hover:bg-hover hover:text-strong",
             collapsed && "lg:justify-center lg:px-2",
           )}
@@ -187,11 +187,11 @@ export function DashboardShell({
       {/* Desktop levý skleněný sidebar (264 px / sbalitelný) */}
       <aside
         className={cn(
-          "glass-1 sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-line-subtle p-4 transition-[width] duration-200 lg:flex",
+          "glass-1 sticky top-0 hidden h-dvh shrink-0 flex-col justify-between border-r border-line-subtle p-3.5 transition-[width] duration-200 lg:flex",
           collapsed ? "w-20" : "w-66",
         )}
       >
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between gap-2">
             <Link
               href="/"
@@ -265,7 +265,7 @@ export function DashboardShell({
       </aside>
 
       {/* Hlavní obsah */}
-      <main id="main-content" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <main id="main-content" className="min-w-0 flex-1 px-4 py-4 sm:px-5 lg:px-7 lg:py-5">
         <div className="mx-auto max-w-6xl">{children}</div>
       </main>
     </div>

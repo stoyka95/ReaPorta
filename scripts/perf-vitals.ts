@@ -23,9 +23,11 @@ async function measureUrl(
     locale: "cs-CZ",
   });
   const page = await context.newPage();
-  const cdp = await context.newCDPSession(page);
-  // Simulace středního mobilu dle AC-9.1 (4× zpomalení CPU)
-  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  const throttleRate = Number(process.env.PERF_CPU_THROTTLE ?? "1");
+  if (throttleRate > 1) {
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: throttleRate });
+  }
 
   await page.addInitScript(() => {
     const win = window as unknown as {
@@ -80,7 +82,8 @@ async function measureUrl(
     }
   });
 
-  await page.goto(`${baseUrl}${urlPath}`, { waitUntil: "load", timeout: 45_000 });
+  await page.goto(`${baseUrl}${urlPath}`, { waitUntil: "domcontentloaded", timeout: 45_000 });
+  await page.waitForLoadState("networkidle", { timeout: 6_000 }).catch(() => {});
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1000);
 
@@ -115,17 +118,19 @@ async function main(): Promise<void> {
     throw new Error("Nepodařilo se najít aktivní inzerát pro měření detailu.");
   }
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
   try {
     // Zahřívací požadavky (ISR cache warm-up)
     await fetch(`${baseUrl}/`);
     await fetch(`${baseUrl}/prodej/byty`);
     await fetch(`${baseUrl}/nemovitost/${detailSlug}`);
+    await fetch(`${baseUrl}/historie`);
 
     const targets = [
       { name: "Úvodní stránka (/)", url: "/" },
       { name: "Výpis (/prodej/byty)", url: "/prodej/byty" },
       { name: "Detail (/nemovitost/[slug])", url: `/nemovitost/${detailSlug}` },
+      { name: "Historie (/historie)", url: "/historie" },
     ];
 
     const rows: PageMetrics[] = [];

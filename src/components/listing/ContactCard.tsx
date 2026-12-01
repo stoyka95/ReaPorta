@@ -4,16 +4,14 @@ import * as React from "react";
 import Link from "next/link";
 import { CheckCircle2, Heart, Phone, Send } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  Avatar,
-  Badge,
-  Button,
-  Checkbox,
-  GlassPanel,
-  Input,
-  Textarea,
-  useToast,
-} from "@/components/ui";
+import { Avatar } from "@/components/ui/Avatar";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Checkbox } from "@/components/ui/Checkbox";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
+import { useToast } from "@/components/ui/Toast";
 import { inquirySchema } from "@/features/inquiries/schema";
 import { useSession } from "@/components/auth/SessionProvider";
 import { cn } from "@/lib/cn";
@@ -150,34 +148,34 @@ export function ContactCard({
   }
 
   return (
-    <GlassPanel id="kontakt" level={2} padding="lg" radius="xl" className="space-y-6">
+    <GlassPanel id="kontakt" level={2} padding="md" radius="xl" className="space-y-3">
       {/* Hlavička makléře */}
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex items-center gap-3.5 min-w-0">
-          <Avatar name={agent?.displayName ?? "Inzerent"} size="md" />
+      <div className="flex items-start justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <Avatar name={agent?.displayName ?? "Inzerent"} size="sm" />
           <div className="min-w-0 space-y-0.5">
             {agent ? (
               <Link
                 href={`/makleri/${agent.slug}`}
-                className="block truncate type-body font-semibold text-strong hover:text-accent-text hover:underline"
+                className="block truncate type-small font-semibold text-strong hover:text-accent-text hover:underline"
               >
                 {agent.displayName}
               </Link>
             ) : (
-              <p className="truncate type-body font-semibold text-strong">Makléř</p>
+              <p className="truncate type-small font-semibold text-strong">Makléř</p>
             )}
             {agency ? (
               <Link
                 href={`/agentury/${agency.slug}`}
-                className="block truncate type-small text-muted hover:text-accent-text hover:underline"
+                className="block truncate type-caption text-muted hover:text-accent-text hover:underline"
               >
                 {agency.name}
               </Link>
             ) : (
-              <p className="truncate type-small text-muted">{t("privateSeller")}</p>
+              <p className="truncate type-caption text-muted">{t("privateSeller")}</p>
             )}
             {agent?.verifiedAt ? (
-              <Badge variant="success" className="mt-1">
+              <Badge variant="success" className="mt-0.5">
                 Ověřený makléř
               </Badge>
             ) : null}
@@ -192,11 +190,11 @@ export function ContactCard({
           aria-pressed={favorited}
           aria-label={favorited ? tCard("favoriteRemove") : tCard("favoriteAdd")}
           className={cn(
-            "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:bg-hover cursor-pointer",
+            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:bg-hover cursor-pointer",
             favorited ? "text-accent" : "text-strong",
           )}
         >
-          <Heart className={cn("h-5 w-5", favorited && "fill-current")} strokeWidth={1.75} />
+          <Heart className={cn("h-4.5 w-4.5", favorited && "fill-current")} strokeWidth={1.75} />
         </button>
       </div>
 
@@ -207,15 +205,15 @@ export function ContactCard({
             <a
               href={`tel:${revealedPhone.replace(/\s+/g, "")}`}
               data-revealed-phone="true"
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-md border border-violet-200 bg-violet-100 px-4 type-body font-semibold text-violet-800 tnum"
+              className="flex h-9 w-full items-center justify-center gap-2 rounded-md border border-violet-200 bg-violet-100 px-3.5 type-small font-semibold text-violet-800 tnum"
             >
-              <Phone className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
+              <Phone className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
               <span>{revealedPhone}</span>
             </a>
           ) : (
             <Button
               variant="secondary"
-              size="md"
+              size="sm"
               loading={phoneLoading}
               disabled={disabled}
               leftIcon={<Phone className="h-4 w-4" strokeWidth={1.75} />}
@@ -229,14 +227,14 @@ export function ContactCard({
       ) : null}
 
       {/* Kontaktní formulář (AC-4.3) */}
-      <div className="border-t border-line-subtle pt-5">
+      <div className="border-t border-line-subtle pt-3">
         <h2 className="type-h4 text-strong">{t("contactTitle")}</h2>
 
         {sent ? (
           <div
             role="status"
             data-inquiry-success="true"
-            className="mt-4 rounded-xl border border-line bg-success-bg p-5 space-y-2"
+            className="mt-3 rounded-xl border border-line bg-success-bg p-4 space-y-1.5"
           >
             <div className="flex items-center gap-2 text-success font-semibold">
               <CheckCircle2 className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
@@ -245,7 +243,7 @@ export function ContactCard({
             <p className="type-small text-body">{t("formSuccessDesc")}</p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="mt-2.5 space-y-2.5">
             <Input
               label={t("formName")}
               value={name}
@@ -274,7 +272,7 @@ export function ContactCard({
             />
             <Textarea
               label={t("formMessage")}
-              rows={4}
+              rows={3}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               error={fieldErrors.message}
@@ -303,7 +301,7 @@ export function ContactCard({
             <Button
               type="submit"
               variant="primary"
-              size="lg"
+              size="md"
               loading={submitting}
               disabled={disabled}
               leftIcon={<Send className="h-4 w-4" strokeWidth={2} />}

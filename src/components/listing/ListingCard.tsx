@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Heart, MapPin, ImageOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { ListingCardItem } from "@/db/queries/listings";
-import { Badge } from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
 import { AMENITY_LABELS, formatPrice, formatPricePerM2 } from "@/lib/format";
 import { getImageVariantUrl } from "@/lib/media-url";
 import { useSession } from "@/components/auth/SessionProvider";
@@ -68,8 +68,8 @@ export function ListingCard({
         isHorizontal ? "grid grid-cols-1 gap-3 sm:grid-cols-[40%_1fr]" : "flex h-full flex-col",
       )}
     >
-      {/* Obrázková část (4:3) */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-gray-100">
+      {/* Obrázková část (16:10) */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gray-100">
         <Link
           href={`/nemovitost/${listing.slug}`}
           tabIndex={-1}
@@ -100,7 +100,7 @@ export function ListingCard({
         </Link>
 
         {/* Horní štítky */}
-        <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 flex flex-wrap gap-1.5">
+        <div className="pointer-events-none absolute top-2 left-2 z-10 flex flex-wrap gap-1">
           {listing.isNew ? <Badge variant="new">{t("badgeNew")}</Badge> : null}
           {listing.isReduced ? <Badge variant="reduced">{t("badgeReduced")}</Badge> : null}
         </div>
@@ -112,12 +112,12 @@ export function ListingCard({
           aria-pressed={favorited}
           aria-label={favorited ? t("favoriteRemove") : t("favoriteAdd")}
           className={cn(
-            "glass-3 absolute top-2.5 right-2.5 z-20 inline-flex h-10 w-10 items-center justify-center rounded-pill transition-transform duration-150 hover:scale-105 cursor-pointer",
+            "glass-3 absolute top-2 right-2 z-20 inline-flex h-8.5 w-8.5 items-center justify-center rounded-pill transition-transform duration-150 hover:scale-105 cursor-pointer",
             favorited ? "text-accent" : "text-strong",
           )}
         >
           <Heart
-            className={cn("h-4.5 w-4.5", favorited && "fill-current")}
+            className={cn("h-4 w-4", favorited && "fill-current")}
             strokeWidth={1.75}
             aria-hidden="true"
           />
@@ -125,7 +125,7 @@ export function ListingCard({
 
         {/* Tečky galerie (desktop hover) */}
         {photos.length > 1 ? (
-          <div className="absolute right-0 bottom-2.5 left-0 z-20 hidden items-center justify-center gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:flex">
+          <div className="absolute right-0 bottom-2 left-0 z-20 hidden items-center justify-center gap-1.5 opacity-0 transition-opacity duration-200 group-hover:opacity-100 md:flex">
             {photos.slice(0, 5).map((photo, idx) => (
               <button
                 key={photo.id}
@@ -149,21 +149,18 @@ export function ListingCard({
       </div>
 
       {/* Textová část */}
-      <div className="flex flex-1 flex-col justify-between p-2.5 pt-3">
+      <div className="flex flex-1 flex-col justify-between p-2.5 pt-2">
         <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
             <p className="type-price text-strong">{priceText}</p>
-            {listing.priceNegotiable && !listing.priceOnRequest ? (
+            {perM2Text ? (
+              <p className="type-caption text-muted tnum">{perM2Text}</p>
+            ) : listing.priceNegotiable && !listing.priceOnRequest ? (
               <span className="type-caption text-muted">{t("priceNegotiable")}</span>
             ) : null}
           </div>
-          {perM2Text ? (
-            <p className="mt-0.5 type-small text-muted tnum">{perM2Text}</p>
-          ) : (
-            <p className="mt-0.5 type-small text-muted">&nbsp;</p>
-          )}
 
-          <h3 className="mt-2 line-clamp-2 type-body font-medium text-strong">
+          <h3 className="mt-1 line-clamp-2 type-small font-semibold leading-snug text-strong">
             <Link
               href={`/nemovitost/${listing.slug}`}
               className="after:absolute after:inset-0 after:z-0 focus-visible:outline-none"
@@ -172,26 +169,26 @@ export function ListingCard({
             </Link>
           </h3>
 
-          <p className="mt-1.5 flex items-center gap-1.5 type-small text-muted">
+          <p className="mt-1 flex items-center gap-1 type-caption text-muted">
             <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span className="truncate">{locationLabel}</span>
           </p>
         </div>
 
         <div
-          className="mt-3 flex h-6 flex-nowrap items-center gap-1.5 overflow-hidden"
+          className="mt-2 flex h-5.5 flex-nowrap items-center gap-1 overflow-hidden"
           aria-hidden={visibleAmenities.length === 0 ? true : undefined}
         >
           {visibleAmenities.map((amenity) => (
             <span
               key={amenity}
-              className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-pill border border-line-subtle bg-subtle px-2.5 type-caption text-body"
+              className="inline-flex h-5.5 shrink-0 items-center whitespace-nowrap rounded-pill border border-line-subtle bg-subtle px-2 type-caption text-body"
             >
               {AMENITY_LABELS[amenity] ?? amenity}
             </span>
           ))}
           {overflowCount > 0 ? (
-            <span className="inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded-pill bg-subtle px-2 type-caption text-muted tnum">
+            <span className="inline-flex h-5.5 shrink-0 items-center whitespace-nowrap rounded-pill bg-subtle px-2 type-caption text-muted tnum">
               +{overflowCount}
             </span>
           ) : null}

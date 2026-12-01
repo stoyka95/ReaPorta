@@ -330,6 +330,7 @@ export function MapView({
     >
       <div
         ref={mapContainerRef}
+        role="region"
         className="h-full w-full"
         aria-label="Interaktivní mapa nemovitostí"
       />

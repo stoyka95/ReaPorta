@@ -4,7 +4,8 @@ import * as React from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Images, ImageOff, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Button, IconButton } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { IconButton } from "@/components/ui/IconButton";
 import { formatPhotoCount } from "@/lib/format";
 import { getImageVariantUrl } from "@/lib/media-url";
 import { cn } from "@/lib/cn";
@@ -76,7 +77,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[16/9] max-h-[460px] w-full flex-col items-center justify-center gap-3 rounded-xl border border-line-subtle bg-gray-100 text-muted">
+      <div className="flex aspect-[16/9] max-h-84 w-full flex-col items-center justify-center gap-3 rounded-xl border border-line-subtle bg-gray-100 text-muted">
         <ImageOff className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
         <p className="type-body">Tento inzerát zatím nemá nahrané fotografie.</p>
       </div>
@@ -93,7 +94,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
           <button
             type="button"
             onClick={(e) => openLightbox(0, e.currentTarget)}
-            className="group relative block aspect-[3/2] max-h-[520px] w-full overflow-hidden cursor-pointer"
+            className="group relative block aspect-[16/10] max-h-88 w-full overflow-hidden cursor-pointer"
           >
             <Image
               src={getImageVariantUrl(cover.storageKey, "full")}
@@ -107,11 +108,11 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
             />
           </button>
         ) : (
-          <div className="grid gap-1.5 md:grid-cols-4 md:grid-rows-2 md:h-[460px]">
+          <div className="grid gap-1.5 md:h-84 md:grid-cols-4 md:grid-rows-2">
             <button
               type="button"
               onClick={(e) => openLightbox(0, e.currentTarget)}
-              className="group relative aspect-[3/2] md:aspect-auto md:col-span-2 md:row-span-2 overflow-hidden bg-gray-100 cursor-pointer"
+              className="group relative aspect-[16/10] md:aspect-auto md:col-span-2 md:row-span-2 overflow-hidden bg-gray-100 cursor-pointer"
             >
               <Image
                 src={getImageVariantUrl(cover.storageKey, "full")}

@@ -192,7 +192,8 @@ function StyleguideInner() {
           </h1>
           <p className="type-body-lg max-w-2xl text-body">
             Světlé rozhraní ze skla a jemných přechodů, neutrální chladná šedá, jedna fialová
-            akcentní barva a typografie Fraunces + Inter. Každá hodnota pochází z design tokenů.
+            akcentní barva a typografie Plus Jakarta Sans + Inter. Každá hodnota pochází z design
+            tokenů.
           </p>
         </section>
 
@@ -326,7 +327,7 @@ function StyleguideInner() {
           <Card className="space-y-6">
             <div className="grid gap-4 rounded-lg border border-violet-200 bg-violet-50 p-5 md:grid-cols-2">
               <div className="space-y-1">
-                <span className="type-eyebrow text-accent-text">Fraunces (latin-ext)</span>
+                <span className="type-eyebrow text-accent-text">Plus Jakarta Sans (latin-ext)</span>
                 <p className="type-h3 text-strong">Příliš žluťoučký kůň úpěl ďábelské ódy.</p>
               </div>
               <div className="space-y-1">

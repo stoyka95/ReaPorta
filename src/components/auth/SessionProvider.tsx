@@ -5,7 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Heart } from "lucide-react";
 import type { SessionUser } from "@/lib/auth/session";
-import { Button, Dialog, DialogClose, DialogContent, useToast } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Dialog, DialogClose, DialogContent } from "@/components/ui/Dialog";
+import { useToast } from "@/components/ui/Toast";
 
 interface SessionContextValue {
   user: SessionUser | null;

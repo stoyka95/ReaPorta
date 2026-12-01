@@ -3,16 +3,11 @@
 import * as React from "react";
 import { Flag } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  Button,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTrigger,
-  Select,
-  Textarea,
-  useToast,
-} from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/Dialog";
+import { Select } from "@/components/ui/Select";
+import { Textarea } from "@/components/ui/Textarea";
+import { useToast } from "@/components/ui/Toast";
 
 export function ReportListingDialog({ listingId }: { listingId: string }) {
   const t = useTranslations("detail");

@@ -217,5 +217,23 @@
   },
   "static": {
     "sampleNotice": "Vzorový text pro MVP prostředí — před ostrým spuštěním nahraďte finálním právním zněním."
+  },
+  "history": {
+    "navLabel": "Historie",
+    "eyebrow": "Vaše aktivita",
+    "pageTitle": "Historie prohlížení",
+    "pageSubtitle": "Nabídky, které jste si nedávno otevřeli v tomto prohlížeči. Ukládá se až 24 posledních nemovitostí.",
+    "sectionEyebrow": "Pokračujte ve výběru",
+    "sectionTitle": "Naposledy prohlížené",
+    "viewAll": "Celá historie",
+    "clearAll": "Vymazat historii",
+    "removeOne": "Odebrat z historie",
+    "emptyTitle": "Zatím jste si neprohlédli žádnou nemovitost.",
+    "emptyDesc": "Jakmile otevřete detail libovolné nabídky, uloží se sem pro rychlý návrat.",
+    "browseAction": "Prohlédnout nabídky",
+    "viewedJustNow": "Právě teď",
+    "viewedMinutesAgo": "před {count} min",
+    "viewedHoursAgo": "před {count} h",
+    "viewedDaysAgo": "před {count} dny"
   }
 }

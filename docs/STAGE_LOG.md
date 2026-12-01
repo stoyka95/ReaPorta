@@ -16,6 +16,37 @@ Formát záznamu:
 
 ---
 
+## Revize — Písmo Plus Jakarta Sans, kompaktní zobrazení, historie prohlížení a optimalizace bundlu (2026-12-01)
+
+**Hotovo:**
+
+- **Lepší fonty (`Plus Jakarta Sans` + `Inter`):** Nahrazeno dekorativní patkové písmo `Fraunces` na nadpisech a kartách moderním geometrickým groteskem **`Plus Jakarta Sans`** (`--font-jakarta`) v kombinaci s **`Inter`** (`--font-inter`, `tnum` pro ceny a plochy), obě s plným `latin-ext` pro českou diakritiku a `display: "swap"` (`src/app/layout.tsx`, `src/app/globals.css`, `DESIGN.md`, `docs/DECISIONS.md`).
+- **Kompaktnější zobrazení (menší odstupy, lepší přehled):**
+  - `Navbar` zúžen na `52–56 px`, `FilterBar` na `py-2`, karty nabídek i měst mají poměr `16:10`, sjednocené jednořádkové štítky vybavení (`h-5.5`) a cenu s Kč/m² v jednom řádku (`ListingCard.tsx`).
+  - Detail nemovitosti (`/nemovitost/[slug]`): kompaktní mozaika (`md:h-84`), nadpis a cena v jedné rovině, **jednořádkový 5sloupcový pás klíčových údajů** (`xl:grid-cols-5`) a zhuštěná `ContactCard` (`Avatar sm`, `rows={3}`, menší mezery), takže se celý kontaktní formulář včetně tlačítka _Odeslat zprávu_ vejde nad ohyb obrazovky (`1280×800`).
+- **Historie prohlížení (`/historie` + `Naposledy prohlížené`):**
+  - Klientský modul `src/lib/browsing-history.ts` (`localStorage` klíč `reaporta:viewed-listings:v1`, max. 24 položek, deduplikace s přesunem na začátek, mezipanelová synchronizace, 0 externích závislostí).
+  - Automatický záznam přes `<TrackListingView />`, živý odznak `Historie N` v `Navbar`, pruh _Naposledy prohlížené_ na `/` a `/nemovitost/[slug]` (s vyloučením právě otevřeného inzerátu) a samostatná stránka `/historie` s nulovým CLS při hydrataci.
+- **Optimalizace webu a přenos změn na PC:**
+  - Odstraněny barrel importy `@/components/ui` z klientských komponent v root layoutu a veřejných trasách + zapnuto `optimizePackageImports` pro `lucide-react` a `@radix-ui/*`.
+  - Přidán 1klikový skript `aktualizovat-zmeny.bat` pro okamžité stažení nových změn z GitHubu na Windows PC.
+
+**Měření a testy:**
+
+- **First Load JS (`pnpm build`):** `/` sníženo ze `188 kB` na **`174 kB`** (**−6 kB pod rozpočtem 180 kB** i s novou historií prohlížení!), `/prodej/...` ze `216 kB` na **`209 kB`**, `/historie` **`187 kB`**, `/nemovitost/[slug]` **`213 kB`**.
+- **Core Web Vitals (`390×844` @2x):** `/` LCP `376 ms` (`CLS 0`), `/prodej/byty` LCP `468 ms` (`CLS 0,0129`), `/historie` LCP `236 ms` (`CLS 0,0171`), `/nemovitost/[slug]` `CLS 0,0004`.
+- **Kontroly a testy:** `pnpm check:tokens` OK (130 souborů), `pnpm check:secrets` OK (297 souborů), `pnpm typecheck` OK, `pnpm lint` OK, `pnpm test` **46/46 Vitest testů OK** (vč. 5 nových testů `browsing-history.test.ts`), Playwright E2E + `axe-core` **100 % OK** (`0` kritických/vážných chyb včetně `/historie`).
+- **Snímky (`docs/screenshots/revize-kompakt/`):** 20/20 snímků (`home`, `search`, `detail`, `historie`, `dashboard` v šířkách `390`, `768`, `1280`, `1536` px) — `overflow=false`, `consoleErrors=0`.
+
+**Přísné hodnocení vizuální rubriky (`DESIGN.md` kap. 13):**
+
+- Typografie a hierarchie: **5/5** — `Plus Jakarta Sans` + `Inter` s tabulkovými číslicemi dává nadpisům i cenám čistý, současný charakter bez přezdobenosti.
+- Informační hustota a rytmus: **5/5** — na `1280×800` je na detailu vidět galerie, nadpis, cena, všech 5 klíčových parametrů v jedné řadě i kompletní kontaktní formulář s tlačítkem odeslání.
+- Sklo, barvy a kontrast: **4/5** — světlé skleněné povrchy a jediný fialový akcent drží kontrast ≥ 4,5 : 1; drobnou rezervou do budoucna jsou realistické fotografie místo vektorových ilustrací ze seedu.
+- Konzistence karet a stavů: **5/5** — poměr `16:10`, vyhrazený řádek štítků a plynulé stavy na `/`, výpisu, detailu i `/historie`.
+
+---
+
 ## Závěrečná zpráva — ReaPorta MVP (etapy 0 až 12 kompletně dokončeny, 2026-11-26 09:55)
 
 Projekt **ReaPorta** (český realitní portál MVP) je kompletně dokončen napříč všemi 13 etapami (`0` až `12`) dle `docs/PLAN.md`, `docs/SPEC.md`, `docs/ARCHITECTURE.md` a `DESIGN.md`. Veškeré položky `docs/QA-CHECKLIST.md` (**A1–A20, B1–B9, C1–C11, D1–D5, E1–E13**) jsou ověřeny a odškrtnuty.

@@ -3,7 +3,12 @@
 import * as React from "react";
 import { useTranslations } from "next-intl";
 import type { PriceHistogramResult } from "@/db/queries/listings";
-import { Button, Chip, Drawer, DrawerContent, Input, RangeSlider, Select } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
+import { Drawer, DrawerContent } from "@/components/ui/Drawer";
+import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { RangeSlider } from "@/components/ui/Slider";
 import {
   AMENITIES,
   BUILDING_TYPES,

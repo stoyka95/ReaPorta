@@ -5,7 +5,11 @@ import { LayoutGrid, List, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { SearchListingsResult } from "@/db/queries/listings";
 import { ListingCard } from "@/components/listing/ListingCard";
-import { Button, EmptyState, IconButton, Pagination, Select } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { IconButton } from "@/components/ui/IconButton";
+import { Pagination } from "@/components/ui/Pagination";
+import { Select } from "@/components/ui/Select";
 import type { SortOption } from "@/lib/search/schema";
 import type { UrlFilterState, ViewMode } from "@/lib/search/url-params";
 import { AMENITY_LABELS, formatListingCount, formatPrice } from "@/lib/format";
@@ -82,17 +86,17 @@ export function ResultsList({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Hlavička výsledků */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="space-y-0.5">
           <h1 className="type-h2 text-strong">{heading}</h1>
-          <p aria-live="polite" className="type-body text-muted tnum">
+          <p aria-live="polite" className="type-small text-muted tnum">
             {formatListingCount(results.total)}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="w-52">
             <Select
               ariaLabel={t("sortLabel")}
@@ -169,10 +173,10 @@ export function ResultsList({
             "transition-opacity duration-200",
             loading && "opacity-60",
             urlState.zobrazeni === "list"
-              ? "grid grid-cols-1 gap-4"
+              ? "grid grid-cols-1 gap-3.5"
               : splitMode
-                ? "grid grid-cols-1 gap-5 sm:grid-cols-2"
-                : "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
+                ? "grid grid-cols-1 gap-3.5 sm:grid-cols-2 2xl:grid-cols-3"
+                : "grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4",
           )}
         >
           {results.items.map((listing, idx) => (

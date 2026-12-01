@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StyleguideClient } from "./StyleguideClient";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Design systém a styleguide",
   robots: { index: false, follow: false },

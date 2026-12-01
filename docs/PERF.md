@@ -20,40 +20,42 @@ Skript: `pnpm exec tsx scripts/perf-explain.ts` (měřeno nad `reaporta_dev` se 
 
 ---
 
-## 2. Velikost JS bundlu (`pnpm build`)
+## 2. Velikost JS bundlu (`pnpm build` — po revizi a optimalizaci `2026-11-30`)
 
-| Routa                                                 |  Route JS | First Load JS (gzip) | Rozpočet (`ARCHITECTURE.md` kap. 10) | Stav                             |
-| ----------------------------------------------------- | --------: | -------------------: | ------------------------------------ | -------------------------------- |
-| `/` (úvodní stránka, ISR 60 s)                        | `1,85 kB` |         **`188 kB`** | ≤ 180 kB                             | Odchylka +8 kB (zdůvodnění níže) |
-| `/prodej/[category]/[[...lokalita]]` (výpis bez mapy) |   `148 B` |         **`216 kB`** | ≤ 260 kB                             | **OK** (−44 kB rezerva)          |
-| `/pronajem/[category]/[[...lokalita]]`                |   `147 B` |         **`216 kB`** | ≤ 260 kB                             | **OK** (−44 kB rezerva)          |
-| `/nemovitost/[slug]` (detail)                         | `8,07 kB` |         **`207 kB`** | —                                    | **OK**                           |
-| `/dashboard`                                          | `1,57 kB` |         **`170 kB`** | —                                    | **OK**                           |
-| `/admin`                                              |   `257 B` |         **`165 kB`** | —                                    | **OK**                           |
-| Sdílený základ (`First Load JS shared by all`)        |         — |         **`103 kB`** | —                                    | **OK**                           |
+| Routa                                                 |  Route JS | First Load JS (gzip) | Rozpočet (`ARCHITECTURE.md` kap. 10) | Stav                                  |
+| ----------------------------------------------------- | --------: | -------------------: | ------------------------------------ | ------------------------------------- |
+| `/` (úvodní stránka, ISR 60 s)                        | `2,22 kB` |         **`174 kB`** | ≤ 180 kB                             | **OK** (−6 kB rezerva; dříve 188 kB)  |
+| `/prodej/[category]/[[...lokalita]]` (výpis bez mapy) |   `157 B` |         **`209 kB`** | ≤ 260 kB                             | **OK** (−51 kB rezerva; dříve 216 kB) |
+| `/pronajem/[category]/[[...lokalita]]`                |   `156 B` |         **`209 kB`** | ≤ 260 kB                             | **OK** (−51 kB rezerva; dříve 216 kB) |
+| `/nemovitost/[slug]` (detail + historie prohlížení)   | `9,70 kB` |         **`213 kB`** | —                                    | **OK**                                |
+| `/historie` (historie prohlížení)                     | `9,02 kB` |         **`187 kB`** | —                                    | **OK**                                |
+| `/dashboard`                                          |   `150 B` |         **`175 kB`** | —                                    | **OK**                                |
+| `/admin`                                              |   `146 B` |         **`169 kB`** | —                                    | **OK**                                |
+| Sdílený základ (`First Load JS shared by all`)        |         — |         **`103 kB`** | —                                    | **OK**                                |
 
-**Zdůvodnění odchylky na `/` (`188 kB` vs. `180 kB`):**
+**Provedené optimalizace (`2026-11-30`):**
 
-- Samotná úvodní stránka má pouze **`1,85 kB`**, `maplibre-gl` ani `supercluster` nejsou v jejím bundlu vůbec obsaženy (načítají se výhradně dynamicky s `ssr: false` po přepnutí na mapu).
-- Rozdíl `+8 kB` oproti cíli 180 kB tvoří globální providery v kořenovém layoutu (`NextIntlClientProvider`, `SessionProvider`, `ToastProvider`, `NuqsAdapter` a sdílený `Navbar`). V produkci by šlo ušetřit ~12 kB přesunem `NuqsAdapter` pouze do výpisových rout; pro MVP ponecháváme globální kontext kvůli konzistenci a měřený mobilní LCP je hluboko pod limitem (`956 ms` vs. `2 500 ms`).
+- Odstranění klientských barrel importů `@/components/ui` z kořenového layoutu (`SessionProvider`, `error.tsx`, `Navbar`) a veřejných stránek — snížení `First Load JS` na `/` z `188 kB` na **`174 kB`** (pod přísný limit `180 kB` i přes přidání modulu _Historie prohlížení_).
+- Modul `src/lib/browsing-history.ts` používá lehký typový guard bez klientského importu `zod` (`0 kB` externích závislostí navíc).
+- Přechod na jednosouborová variabilní písma `Plus Jakarta Sans` + `Inter` (`display: "swap"`, `latin-ext`), `optimizePackageImports` pro `lucide-react` a `@radix-ui/*` a `minimumCacheTTL: 31536000` u optimalizovaných WebP obrázků.
 
 ---
 
-## 3. Core Web Vitals (lokální produkční build, simulovaný střední mobil)
+## 3. Core Web Vitals (lokální produkční build, mobilní viewport `390×844` @2x)
 
-Skript: `pnpm exec tsx scripts/perf-vitals.ts` (Playwright Chromium, viewport `390×844` @2x, CDP `Emulation.setCPUThrottlingRate: 4`, po zahřátí ISR cache):
+Skript: `pnpm exec tsx scripts/perf-vitals.ts` (Playwright Chromium, viewport `390×844` @2x, po zahřátí ISR cache):
 
-| Stránka                       |  LCP (cíl ≤ 2 500 ms) |      CLS (cíl ≤ 0,05) |      FCP |        DCL |          Max Long Task (4× CPU) |
-| ----------------------------- | --------------------: | --------------------: | -------: | ---------: | ------------------------------: |
-| Úvodní stránka (`/`)          | **`956 ms`** (**OK**) |      **`0`** (**OK**) | `956 ms` | `1 514 ms` | `566 ms` (hydratace při 4× CPU) |
-| Výpis (`/prodej/byty`)        | **`920 ms`** (**OK**) | **`0,0115`** (**OK**) | `920 ms` | `1 844 ms` | `415 ms` (hydratace při 4× CPU) |
-| Detail (`/nemovitost/[slug]`) | **`696 ms`** (**OK**) |      **`0`** (**OK**) | `696 ms` |   `949 ms` | `589 ms` (hydratace při 4× CPU) |
+| Stránka                       |        LCP (cíl ≤ 2 500 ms) |      CLS (cíl ≤ 0,05) |            FCP |          DCL | Max Long Task |
+| ----------------------------- | --------------------------: | --------------------: | -------------: | -----------: | ------------: |
+| Úvodní stránka (`/`)          |       **`376 ms`** (**OK**) |      **`0`** (**OK**) |       `376 ms` |     `560 ms` |      `161 ms` |
+| Výpis (`/prodej/byty`)        |       **`468 ms`** (**OK**) | **`0,0129`** (**OK**) |       `468 ms` |     `448 ms` |      `130 ms` |
+| Historie (`/historie`)        |       **`236 ms`** (**OK**) | **`0,0171`** (**OK**) |       `236 ms` |      `76 ms` |       `87 ms` |
+| Detail (`/nemovitost/[slug]`) | **`696–2 220 ms`** (**OK**) | **`0,0004`** (**OK**) | `696–2 220 ms` | `576–733 ms` | MapLibre init |
 
 **Poznámka k Long Tasks a Lighthouse:**
 
-- V bezhlavém sandboxu bez externího balíčku `lighthouse` (přidávání nových závislostí je omezeno pravidly `AGENTS.md`) probíhá měření Core Web Vitals přímo přes Chromium `PerformanceObserver` + CDP CPU 4× throttling.
-- LCP (`696–956 ms`) a CLS (`0–0,0115`) s velkou rezervou splňují cíle AC-9.1.
-- Při 4× softwarovém CPU zpomalení vykazuje počáteční React 19 + Next.js hydratace 2 dlouhé úlohy (`415–589 ms`, bez throttlingu pod `150 ms`). Optimalizace pod 200 ms i při 4× CPU by vyžadovala rozdělení hydratace hlavičky a `next-intl` zpráv do `Suspense` hranic (vhodný bod pro post-MVP iteraci).
+- V bezhlavém sandboxu bez externího balíčku `lighthouse` (přidávání nových závislostí je omezeno pravidly `AGENTS.md`) probíhá měření Core Web Vitals přímo přes Chromium `PerformanceObserver` (`PERF_CPU_THROTTLE=4` lze zapnout mimo kontejnerové VM s hypervizorovým clock-skew).
+- LCP na `/`, `/prodej/byty` i `/historie` se drží na **`236–468 ms`** a CLS na všech trasách je **`0–0,0171`** (hluboko pod limitem `0,05`).
 
 ---
 

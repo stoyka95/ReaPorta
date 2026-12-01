@@ -4,8 +4,10 @@ import Link from "next/link";
 import { ArrowRight, Building2, Car, Home, Store, Trees } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { HeroSearchPanel } from "@/components/home/HeroSearchPanel";
+import { RecentlyViewedSection } from "@/components/history/RecentlyViewedSection";
 import { ListingCard } from "@/components/listing/ListingCard";
-import { Button, GlassPanel } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 import { BRAND } from "@/config/brand";
 import { getFeaturedAndNewListings, getPortalStats } from "@/db/queries/listings";
 import { getPopularCities } from "@/db/queries/locations";
@@ -69,15 +71,15 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-16 px-4 pt-8 pb-8 sm:px-6 lg:space-y-24 lg:px-8 lg:pt-14">
+    <div className="mx-auto max-w-7xl space-y-9 px-4 pt-5 pb-8 sm:px-6 lg:space-y-12 lg:px-8 lg:pt-7">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* 1. Hero sekce */}
-      <section className="grid items-center gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
-        <div className="space-y-6">
-          <div className="space-y-4">
+      {/* 1. Kompaktní Hero sekce */}
+      <section className="grid items-center gap-6 lg:grid-cols-[1.3fr_0.7fr] lg:gap-8">
+        <div className="space-y-4">
+          <div className="space-y-2.5">
             <p className="type-eyebrow text-accent-text">{t("eyebrow")}</p>
             <h1 className="type-display text-strong max-w-2xl">{nbsp(t("heroTitle"))}</h1>
             <p className="type-body-lg max-w-xl text-body">{nbsp(t("heroSubtitle"))}</p>
@@ -86,22 +88,22 @@ export default async function HomePage() {
         </div>
 
         {/* Architektonický okenní výřez na desktopu */}
-        <div className="relative hidden aspect-[4/5] overflow-hidden rounded-2xl border border-line-subtle bg-surface shadow-float lg:block">
+        <div className="relative hidden aspect-[5/4] overflow-hidden rounded-2xl border border-line-subtle bg-surface shadow-float lg:block">
           <Image
             src="/media/pool/living-01-full.webp"
             alt="Světlý interiér moderního bytu"
             fill
             priority
-            sizes="(max-width: 1280px) 38vw, 440px"
+            sizes="(max-width: 1280px) 36vw, 420px"
             className="object-cover"
           />
           <div className="scrim-photo absolute inset-0" aria-hidden="true" />
-          <div className="absolute right-5 bottom-5 left-5">
+          <div className="absolute right-4 bottom-4 left-4">
             <GlassPanel
               level={2}
               padding="sm"
               radius="xl"
-              className="flex items-center justify-between gap-4"
+              className="flex items-center justify-between gap-3"
             >
               <div>
                 <p className="type-caption text-muted">{t("heroHighlightLabel")}</p>
@@ -119,38 +121,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 2. Rychlé dlaždice kategorií (AC-1.2) */}
-      <section aria-labelledby="sec-categories" className="space-y-6">
-        <div className="space-y-1">
+      {/* 2. Rychlé kompaktní dlaždice kategorií (AC-1.2) */}
+      <section aria-labelledby="sec-categories" className="space-y-3.5">
+        <div className="space-y-0.5">
           <p className="type-eyebrow text-muted">{t("categoriesEyebrow")}</p>
           <h2 id="sec-categories" className="type-h2 text-strong">
             {t("categoriesTitle")}
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 lg:gap-4">
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
           {categories.map(({ key, href, icon: Icon }) => (
             <Link
               key={key}
               href={href}
-              className="group glass-2 flex min-h-32 flex-col justify-between rounded-xl p-5 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-float"
+              className="group glass-2 flex items-center gap-3 rounded-xl p-3.5 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-float"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-violet-100 text-accent-text transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
-                <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+              <span className="inline-flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-accent-text transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
+                <Icon className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
               </span>
-              <div className="mt-5 space-y-0.5">
-                <p className="type-h4 text-strong">{t(`categories.${key}`)}</p>
-                <p className="type-caption text-muted font-normal">{t(`categories.${key}Desc`)}</p>
+              <div className="min-w-0">
+                <p className="truncate type-h4 text-strong">{t(`categories.${key}`)}</p>
+                <p className="truncate type-caption text-muted font-normal">
+                  {t(`categories.${key}Desc`)}
+                </p>
               </div>
             </Link>
           ))}
         </div>
       </section>
 
+      {/* 2b. Naposledy prohlížené nabídky (klientská historie) */}
+      <RecentlyViewedSection maxItems={4} />
+
       {/* 3. Nové nabídky (AC-1.3) */}
-      <section aria-labelledby="sec-newest" className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
+      <section aria-labelledby="sec-newest" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-0.5">
             <p className="type-eyebrow text-muted">{t("newestEyebrow")}</p>
             <h2 id="sec-newest" className="type-h2 text-strong">
               {t("newestTitle")}
@@ -161,7 +168,7 @@ export default async function HomePage() {
           </Button>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {newest.map((listing, idx) => (
             <ListingCard key={listing.id} listing={listing} priority={idx < 2} />
           ))}
@@ -169,9 +176,9 @@ export default async function HomePage() {
       </section>
 
       {/* 4. Doporučené nabídky (AC-1.3) */}
-      <section aria-labelledby="sec-featured" className="space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-1">
+      <section aria-labelledby="sec-featured" className="space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div className="space-y-0.5">
             <p className="type-eyebrow text-muted">{t("featuredEyebrow")}</p>
             <h2 id="sec-featured" className="type-h2 text-strong">
               {t("featuredTitle")}
@@ -182,7 +189,7 @@ export default async function HomePage() {
           </Button>
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((listing) => (
             <ListingCard key={listing.id} listing={listing} />
           ))}
@@ -190,31 +197,31 @@ export default async function HomePage() {
       </section>
 
       {/* 5. Oblíbené lokality — 8 měst s počty z DB (AC-1.4) */}
-      <section aria-labelledby="sec-cities" className="space-y-6">
-        <div className="space-y-1">
+      <section aria-labelledby="sec-cities" className="space-y-4">
+        <div className="space-y-0.5">
           <p className="type-eyebrow text-muted">{t("citiesEyebrow")}</p>
           <h2 id="sec-cities" className="type-h2 text-strong">
             {t("citiesTitle")}
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {popularCities.map((city, idx) => (
             <Link
               key={city.id}
               href={`/prodej/vse/${city.fullSlug}`}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-float"
+              className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-float"
             >
               <Image
                 src={CITY_BACKDROPS[idx % CITY_BACKDROPS.length]!}
                 alt={city.name}
                 fill
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 300px"
+                sizes="(max-width: 640px) 50vw, 280px"
                 className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
               />
               <div className="scrim-photo absolute inset-0" aria-hidden="true" />
-              <div className="absolute inset-x-0 bottom-0 p-4 text-gray-0">
-                <p className="type-h4 text-gray-0">{city.name}</p>
+              <div className="absolute inset-x-0 bottom-0 p-3 text-gray-0">
+                <p className="truncate type-h4 text-gray-0">{city.name}</p>
                 <p className="type-caption text-gray-100 tnum">
                   {formatListingCount(city.listingCount)}
                 </p>
@@ -224,41 +231,43 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 6. Pruh důvěry se 3 čísly ve Fraunces */}
+      {/* 6. Kompaktní pruh důvěry */}
       <section aria-labelledby="sec-trust">
         <h2 id="sec-trust" className="sr-only">
           {t("trustEyebrow")}
         </h2>
-        <div className="grid gap-4 rounded-2xl border border-line-subtle bg-surface p-6 shadow-card sm:grid-cols-3 sm:p-8">
-          <div className="space-y-1">
+        <div className="grid gap-3 rounded-xl border border-line-subtle bg-surface p-5 shadow-card sm:grid-cols-3 sm:p-6">
+          <div className="space-y-0.5">
             <p className="type-h1 text-strong tnum">{formatNumber(stats.activeListings)}</p>
             <p className="type-small text-muted">{t("trustListings")}</p>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <p className="type-h1 text-strong tnum">{formatNumber(stats.agentsCount)}</p>
             <p className="type-small text-muted">{t("trustAgents")}</p>
           </div>
-          <div className="space-y-1">
+          <div className="space-y-0.5">
             <p className="type-h1 text-strong tnum">{formatNumber(stats.citiesCount)}</p>
             <p className="type-small text-muted">{t("trustCities")}</p>
           </div>
         </div>
       </section>
 
-      {/* 7. CTA pro makléře */}
+      {/* 7. Kompaktní CTA pro makléře */}
       <section aria-labelledby="sec-cta">
-        <div className="relative overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-100 to-surface p-8 shadow-2 sm:p-12">
-          <div className="max-w-2xl space-y-4">
-            <p className="type-eyebrow text-accent-text">{t("ctaEyebrow")}</p>
-            <h2 id="sec-cta" className="type-h2 text-strong">
-              {nbsp(t("ctaTitle"))}
-            </h2>
-            <p className="type-body-lg text-body">{nbsp(t("ctaBody"))}</p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Button variant="primary" size="lg" asChild>
+        <div className="relative overflow-hidden rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-100 to-surface p-6 shadow-2 sm:p-8">
+          <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+            <div className="max-w-2xl space-y-2">
+              <p className="type-eyebrow text-accent-text">{t("ctaEyebrow")}</p>
+              <h2 id="sec-cta" className="type-h2 text-strong">
+                {nbsp(t("ctaTitle"))}
+              </h2>
+              <p className="type-body text-body">{nbsp(t("ctaBody"))}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              <Button variant="primary" size="md" asChild>
                 <Link href="/inzerce">{t("ctaPrimary")}</Link>
               </Button>
-              <Button variant="secondary" size="lg" asChild>
+              <Button variant="secondary" size="md" asChild>
                 <Link href="/o-nas">{t("ctaSecondary")}</Link>
               </Button>
             </div>

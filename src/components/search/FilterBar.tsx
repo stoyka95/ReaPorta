@@ -5,25 +5,17 @@ import Link from "next/link";
 import { Bookmark, ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { PriceHistogramResult } from "@/db/queries/listings";
-import {
-  Badge,
-  Button,
-  Chip,
-  Combobox,
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogTrigger,
-  Input,
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  RangeSlider,
-  SegmentedControl,
-  Select,
-  useToast,
-  type ComboboxOption,
-} from "@/components/ui";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Chip } from "@/components/ui/Chip";
+import { Combobox, type ComboboxOption } from "@/components/ui/Combobox";
+import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/Dialog";
+import { Input } from "@/components/ui/Input";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/Popover";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { Select } from "@/components/ui/Select";
+import { RangeSlider } from "@/components/ui/Slider";
+import { useToast } from "@/components/ui/Toast";
 import { useSession } from "@/components/auth/SessionProvider";
 import { DISPOSITIONS, type ListingCategory, type OfferType } from "@/lib/search/schema";
 import type { UrlFilterState } from "@/lib/search/url-params";
@@ -260,10 +252,10 @@ export function FilterBar({
   return (
     <section
       aria-label="Filtry vyhledávání"
-      className="glass-1 sticky top-13 sm:top-16 z-20 border-b border-line-subtle"
+      className="glass-1 sticky top-12 sm:top-14 z-20 border-b border-line-subtle"
     >
-      <div className="mx-auto max-w-[1536px] px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center gap-2.5">
+      <div className="mx-auto max-w-[1536px] px-4 py-2 sm:px-6 lg:px-8">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Prodej / Pronájem */}
           <SegmentedControl
             size="sm"

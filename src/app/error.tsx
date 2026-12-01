@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/brand/Logo";
-import { Button, GlassPanel } from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 
 export default function GlobalError({
   reset,

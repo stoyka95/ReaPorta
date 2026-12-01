@@ -36,3 +36,9 @@ Důsledek: Mapa renderuje vektorové dlaždice bez chyb v konzoli a bez ručníh
 Kontext: Better Auth Drizzle adaptér vyžaduje boolean `email_verified` na `users` a doplňkové token sloupce na `accounts`; AC-5.6 vyžaduje hashování hesel přes Argon2id.
 Rozhodnutí: Přidány knihovny `better-auth` a `@node-rs/argon2` (explicitně dle `ARCHITECTURE.md`) a migrace `0002_better_auth_columns.sql` se synchronizací `email_verified` ↔ `email_verified_at`.
 Důsledek: Session jsou uloženy v PostgreSQL, hesla používají Argon2id a blokovaní/smazaní uživatelé jsou odmítnuti při přihlášení i na každém serverovém dotazu.
+
+## 2026-11-30 · Revize UI a výkonu · Písmo `Plus Jakarta Sans`, kompaktní hustota, historie prohlížení a lokální `NuqsAdapter`
+
+Kontext: Na základě uživatelské zpětné vazby k běžící aplikaci působil patkový `Fraunces` u názvů inzerátů příliš těžce a velké mezery/karty zhoršovaly přehlednost nad ohybem obrazovky; uživatel zároveň požádal o historii prohlížení a optimalizaci webu.
+Rozhodnutí: `Fraunces` nahrazen moderním geometrickým groteskem `Plus Jakarta Sans` (`latin-ext`, váhy 500–700) v páru s `Inter`, zúžena typografická a mezerová škála, doplněna klientská historie prohlížení (`/historie` + `RecentlyViewedSection`) a `NuqsAdapter` přesunut z kořenového `layout.tsx` pouze do `render-search-page.tsx`.
+Důsledek: Výrazně lepší čitelnost českých názvů a čísel, více obsahu nad ohybem (celý `ContactCard` i pruh parametrů viditelný bez rolování), menší velikost fontů i JS bundlu mimo vyhledávání a okamžitý návrat k prohlíženým nabídkám.

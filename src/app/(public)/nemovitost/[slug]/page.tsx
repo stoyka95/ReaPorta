@@ -20,6 +20,8 @@ import { MortgageCalculator } from "@/components/listing/MortgageCalculator";
 import { ReportListingDialog } from "@/components/listing/ReportListingDialog";
 import { MobileContactBar } from "@/components/listing/MobileContactBar";
 import { ListingCard } from "@/components/listing/ListingCard";
+import { TrackListingView } from "@/components/history/TrackListingView";
+import { RecentlyViewedSection } from "@/components/history/RecentlyViewedSection";
 import { DynamicListingLocationMap } from "@/components/map/DynamicListingLocationMap";
 import { Badge, Breadcrumbs, Card, PenbBadge } from "@/components/ui";
 import {
@@ -269,7 +271,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pb-16">
+    <div className="mx-auto max-w-7xl space-y-4 px-4 pt-3.5 pb-20 sm:px-6 lg:space-y-5 lg:px-8 lg:pb-12">
       {/* JSON-LD strukturovaná data (AC-4.9) */}
       <script
         type="application/ld+json"
@@ -278,6 +280,28 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           __html: JSON.stringify(jsonLd).replaceAll("<", "\\u003c"),
         }}
       />
+
+      {/* Uložení do klientské historie prohlížení */}
+      {listing.status === "active" ? (
+        <TrackListingView
+          item={{
+            id: listing.id,
+            slug: listing.slug,
+            title: listing.title,
+            price: listing.price,
+            priceUnit: listing.priceUnit,
+            priceOnRequest: listing.priceOnRequest,
+            offerType: listing.offerType,
+            category: listing.category,
+            city: listing.city,
+            district: listing.district,
+            usableArea: listing.usableArea,
+            disposition: listing.disposition,
+            coverKey: listing.images[0]?.storageKey ?? null,
+            blurDataUrl: listing.images[0]?.blurDataUrl ?? null,
+          }}
+        />
+      ) : null}
 
       {/* Drobečková navigace */}
       <Breadcrumbs
@@ -297,14 +321,18 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         <div
           role="alert"
           data-inactive-banner="true"
-          className="flex items-start gap-3 rounded-xl border border-line bg-warning-bg p-5 text-warning"
+          className="flex items-start gap-3 rounded-xl border border-line bg-warning-bg p-3.5 text-warning"
         >
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
-          <div className="space-y-1">
-            <p className="type-body font-semibold">
+          <AlertTriangle
+            className="mt-0.5 h-4.5 w-4.5 shrink-0"
+            strokeWidth={2}
+            aria-hidden="true"
+          />
+          <div className="space-y-0.5">
+            <p className="type-small font-semibold">
               {listing.status === "sold" ? t("inactiveSold") : t("inactiveExpired")}
             </p>
-            <p className="type-small text-body">{t("inactiveNote")}</p>
+            <p className="type-caption text-body">{t("inactiveNote")}</p>
           </div>
         </div>
       ) : null}
@@ -320,36 +348,39 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         }))}
       />
 
-      {/* 2. Dva sloupce: obsah vlevo, sticky kontaktní karta vpravo (DESIGN.md kap. 7) */}
-      <div className="grid items-start gap-8 lg:grid-cols-[1fr_380px]">
-        <div className="min-w-0 space-y-8">
-          {/* Hlavička s cenou */}
-          <section className="space-y-4">
-            <div className="flex flex-wrap items-center gap-2">
+      {/* 2. Dva sloupce: kompaktní obsah vlevo, sticky kontaktní karta vpravo */}
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
+        <div className="min-w-0 space-y-4">
+          {/* Kompaktní hlavička s cenou a adresou */}
+          <section className="space-y-2.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Badge variant="info">{OFFER_LABELS[listing.offerType]}</Badge>
               <Badge variant="neutral">{CATEGORY_LABELS[listing.category]}</Badge>
               <PenbBadge energyClass={listing.energyClass} />
               {listing.priceNegotiable ? <Badge variant="new">K jednání</Badge> : null}
             </div>
 
-            <h1 className="type-h1 text-strong">{nbsp(listing.title)}</h1>
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start sm:gap-4">
+              <div className="min-w-0 space-y-1">
+                <h1 className="type-h1 text-strong">{nbsp(listing.title)}</h1>
+                <p className="flex items-center gap-1.5 type-small text-muted">
+                  <MapPin
+                    className="h-4 w-4 shrink-0 text-accent-text"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                  <span>{addressLine}</span>
+                </p>
+              </div>
 
-            <p className="flex items-center gap-1.5 type-body text-muted">
-              <MapPin
-                className="h-4.5 w-4.5 shrink-0 text-accent-text"
-                strokeWidth={1.75}
-                aria-hidden="true"
-              />
-              <span>{addressLine}</span>
-            </p>
-
-            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2 pt-1">
-              <p className="type-price-xl text-strong">{priceText}</p>
-              {perM2Text ? <p className="type-body text-muted tnum">{perM2Text}</p> : null}
+              <div className="shrink-0 sm:text-right">
+                <p className="type-price-xl text-strong">{priceText}</p>
+                {perM2Text ? <p className="type-small text-muted tnum">{perM2Text}</p> : null}
+              </div>
             </div>
 
             {listing.offerType === "rent" && (listing.feesMonthly || listing.deposit) ? (
-              <div className="flex flex-wrap gap-6 rounded-xl border border-line-subtle bg-surface px-4 py-3 type-small text-body">
+              <div className="flex flex-wrap gap-x-5 gap-y-1 rounded-lg border border-line-subtle bg-surface px-3.5 py-2 type-small text-body">
                 {listing.feesMonthly ? (
                   <span>
                     <span className="text-muted">{t("feesMonthly")}:</span>{" "}
@@ -370,24 +401,24 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
             ) : null}
           </section>
 
-          {/* 3. Pruh klíčových faktů (AC-4.2) */}
+          {/* 3. Jednořádkový kompaktní pruh klíčových faktů (AC-4.2) */}
           {keyFacts.length > 0 ? (
             <section aria-labelledby="sec-facts">
               <h2 id="sec-facts" className="sr-only">
                 {t("keyFacts")}
               </h2>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {keyFacts.slice(0, 6).map((fact) => (
-                  <Card key={fact.label} padding="md" className="flex items-center gap-3.5">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+                {keyFacts.slice(0, 5).map((fact) => (
+                  <Card key={fact.label} padding="sm" className="flex items-center gap-2.5">
                     <span
-                      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-violet-100"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-violet-100"
                       aria-hidden="true"
                     >
                       {fact.icon}
                     </span>
                     <div className="min-w-0">
                       <p className="type-caption text-muted">{fact.label}</p>
-                      <p className="truncate type-body font-semibold text-strong tnum">
+                      <p className="truncate type-small font-semibold text-strong tnum">
                         {fact.value}
                       </p>
                     </div>
@@ -398,9 +429,9 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           ) : null}
 
           {/* 4. Popis nemovitosti (čistý text, žádné HTML) */}
-          <Card padding="lg" className="space-y-4">
+          <Card padding="md" className="space-y-2.5">
             <h2 className="type-h3 text-strong">{t("description")}</h2>
-            <div className="space-y-4">
+            <div className="space-y-2.5">
               {descriptionParagraphs.map((para, idx) => (
                 <p key={idx} className="max-w-[68ch] type-body text-body">
                   {nbsp(para)}
@@ -409,14 +440,14 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
             </div>
           </Card>
 
-          {/* 5. Tabulka parametrů (dvousloupcový <dl>) */}
-          <Card padding="lg" className="space-y-4">
+          {/* 5. Tabulka parametrů (kompaktní dvousloupcový <dl>) */}
+          <Card padding="md" className="space-y-3">
             <h2 className="type-h3 text-strong">{t("parameters")}</h2>
-            <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
               {parameterPairs.map((pair) => (
                 <div
                   key={pair.label}
-                  className="flex items-baseline justify-between gap-4 border-b border-line-subtle pb-2.5"
+                  className="flex items-baseline justify-between gap-3 border-b border-line-subtle pb-1.5"
                 >
                   <dt className="type-small text-muted">{pair.label}</dt>
                   <dd className="type-small font-medium text-strong text-right tnum">
@@ -424,7 +455,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                   </dd>
                 </div>
               ))}
-              <div className="flex items-baseline justify-between gap-4 border-b border-line-subtle pb-2.5">
+              <div className="flex items-baseline justify-between gap-3 border-b border-line-subtle pb-1.5">
                 <dt className="type-small text-muted">Energetická třída</dt>
                 <dd>
                   <PenbBadge energyClass={listing.energyClass} />
@@ -435,16 +466,16 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
 
           {/* 6. Vybavení */}
           {listing.amenities.length > 0 ? (
-            <Card padding="lg" className="space-y-4">
+            <Card padding="md" className="space-y-2.5">
               <h2 className="type-h3 text-strong">{t("amenities")}</h2>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {listing.amenities.map((a) => (
                   <li
                     key={a}
-                    className="flex items-center gap-2.5 type-small font-medium text-strong"
+                    className="flex items-center gap-2 type-small font-medium text-strong"
                   >
-                    <span className="inline-flex h-6 w-6 items-center justify-center rounded-pill bg-violet-100 text-accent-text">
-                      <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-pill bg-violet-100 text-accent-text">
+                      <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                     </span>
                     <span>{AMENITY_LABELS[a] ?? a}</span>
                   </li>
@@ -455,13 +486,13 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
 
           {/* Historie ceny (pokud existuje) */}
           {listing.priceHistory.length > 1 ? (
-            <Card padding="lg" className="space-y-3">
+            <Card padding="md" className="space-y-2.5">
               <h2 className="type-h3 text-strong">{t("priceHistory")}</h2>
-              <ul className="space-y-2">
+              <ul className="space-y-1.5">
                 {listing.priceHistory.map((entry) => (
                   <li
                     key={entry.id}
-                    className="flex items-center justify-between border-b border-line-subtle pb-2 type-small"
+                    className="flex items-center justify-between border-b border-line-subtle pb-1.5 type-small"
                   >
                     <span className="text-muted tnum">{formatDate(entry.changedAt)}</span>
                     <span className="font-semibold text-strong tnum">
@@ -474,10 +505,10 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           ) : null}
 
           {/* 7. Mapa polohy (přesný bod nebo ~300m kruh dle AC-3.4 / QA A19) */}
-          <Card padding="lg" className="space-y-4">
+          <Card padding="md" className="space-y-3">
             <h2 className="type-h3 text-strong">{t("location")}</h2>
             {!listing.showExactLocation ? (
-              <p className="rounded-lg border border-violet-200 bg-violet-50 px-4 py-2.5 type-small text-violet-800">
+              <p className="rounded-lg border border-violet-200 bg-violet-50 px-3.5 py-2 type-small text-violet-800">
                 {t("approxLocationBanner")}
               </p>
             ) : null}
@@ -495,7 +526,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           ) : null}
 
           {/* Nahlásit inzerát (AC-4.8) */}
-          <div className="flex items-center justify-between rounded-xl border border-line-subtle bg-surface px-5 py-3.5">
+          <div className="flex items-center justify-between rounded-xl border border-line-subtle bg-surface px-4 py-2.5">
             <span className="type-small text-muted">
               Všimli jste si nepřesnosti v popisu nebo ceně?
             </span>
@@ -504,7 +535,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         </div>
 
         {/* Sticky kontaktní karta na desktopu */}
-        <aside className="lg:sticky lg:top-24">
+        <aside className="lg:sticky lg:top-18">
           <ContactCard
             listingId={listing.id}
             listingTitle={listing.title}
@@ -517,17 +548,20 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
 
       {/* 9. Podobné nabídky (AC-4.7) */}
       {similarListings.length > 0 ? (
-        <section aria-labelledby="sec-similar" className="space-y-6 pt-6">
+        <section aria-labelledby="sec-similar" className="space-y-3.5 pt-3">
           <h2 id="sec-similar" className="type-h2 text-strong">
             {t("similarTitle")}
           </h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
             {similarListings.map((item) => (
               <ListingCard key={item.id} listing={item} />
             ))}
           </div>
         </section>
       ) : null}
+
+      {/* 10. Naposledy prohlížené nabídky (mimo aktuální) */}
+      <RecentlyViewedSection excludeListingId={listing.id} maxItems={4} />
 
       {/* Mobilní lepicí spodní lišta (DESIGN.md kap. 7) */}
       <MobileContactBar priceText={priceText} />

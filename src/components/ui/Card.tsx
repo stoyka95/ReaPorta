@@ -8,9 +8,9 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const PADDING_MAP = {
   none: "",
-  sm: "p-2",
-  md: "p-5",
-  lg: "p-6 sm:p-8",
+  sm: "p-3",
+  md: "p-4",
+  lg: "p-5",
 };
 
 export const Card = React.forwardRef<HTMLDivElement, CardProps>(

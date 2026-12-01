@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Skeleton } from "@/components/ui";
+import { Skeleton } from "@/components/ui/Skeleton";
 import type { ListingLocationMapProps } from "./ListingLocationMap";
 
 const LazyLocationMap = dynamic<ListingLocationMapProps>(

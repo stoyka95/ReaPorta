@@ -4,14 +4,11 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { useTranslations } from "next-intl";
-import {
-  Button,
-  Combobox,
-  GlassPanel,
-  SegmentedControl,
-  Select,
-  type ComboboxOption,
-} from "@/components/ui";
+import { Button } from "@/components/ui/Button";
+import { Combobox, type ComboboxOption } from "@/components/ui/Combobox";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { Select } from "@/components/ui/Select";
 import { formatListingCount, LOCATION_TYPE_LABELS } from "@/lib/format";
 
 interface SuggestApiItem {
@@ -95,9 +92,9 @@ export function HeroSearchPanel() {
   }
 
   return (
-    <GlassPanel level={2} padding="md" radius="2xl" className="w-full">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+    <GlassPanel level={2} padding="none" radius="2xl" className="w-full p-3.5 sm:p-4">
+      <form onSubmit={handleSubmit} className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
           <SegmentedControl
             ariaLabel={t("searchOfferLabel")}
             value={offer}
@@ -109,7 +106,7 @@ export function HeroSearchPanel() {
           />
         </div>
 
-        <div className="grid gap-3 md:grid-cols-[205px_1fr_auto] md:items-end">
+        <div className="grid gap-2.5 md:grid-cols-[195px_1fr_auto] md:items-end">
           <Select
             label={t("searchCategoryLabel")}
             value={category}

@@ -50,7 +50,7 @@ export default async function DashboardOverviewPage() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="type-eyebrow text-accent-text">Přehled makléře</p>
@@ -67,7 +67,7 @@ export default async function DashboardOverviewPage() {
       </div>
 
       {/* KPI dlaždice */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
         {kpis.map((kpi) => {
           const Icon = kpi.icon;
           return (
@@ -78,7 +78,7 @@ export default async function DashboardOverviewPage() {
                   <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                 </span>
               </div>
-              <p className="font-display text-3xl font-semibold tracking-tight text-strong tnum">
+              <p className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-strong tnum">
                 {kpi.value}
               </p>
               <p className="type-caption text-muted">{kpi.sub}</p>

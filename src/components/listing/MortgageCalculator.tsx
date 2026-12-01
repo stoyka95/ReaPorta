@@ -3,7 +3,8 @@
 import * as React from "react";
 import { Calculator } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { Card, Input } from "@/components/ui";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
 import { calculateMortgage } from "@/lib/mortgage";
 import { formatPrice } from "@/lib/format";
 

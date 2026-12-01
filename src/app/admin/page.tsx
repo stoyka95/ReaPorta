@@ -62,7 +62,7 @@ export default async function AdminOverviewPage() {
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="type-eyebrow text-accent-text">Správa portálu</p>
@@ -84,7 +84,7 @@ export default async function AdminOverviewPage() {
 
       <section
         aria-label="Klíčové metriky"
-        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4"
       >
         {kpis.map((item) => {
           const Icon = item.icon;
@@ -102,7 +102,7 @@ export default async function AdminOverviewPage() {
                   aria-hidden="true"
                 />
               </div>
-              <p className="mt-3 font-serif text-3xl font-semibold tracking-tight text-strong tabular-nums">
+              <p className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-tight text-strong tabular-nums">
                 {formatNumber(item.value)}
               </p>
               <Link
@@ -141,27 +141,27 @@ export default async function AdminOverviewPage() {
               <table className="w-full border-collapse text-left">
                 <thead>
                   <tr className="border-b border-line-subtle bg-subtle type-caption font-semibold text-muted">
-                    <th className="px-4 py-3">Akce</th>
-                    <th className="px-4 py-3">Entita</th>
-                    <th className="px-4 py-3">Správce</th>
-                    <th className="px-4 py-3">Datum</th>
+                    <th className="px-3.5 py-2.5">Akce</th>
+                    <th className="px-3.5 py-2.5">Entita</th>
+                    <th className="px-3.5 py-2.5">Správce</th>
+                    <th className="px-3.5 py-2.5">Datum</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-line-subtle type-small">
                   {overview.recentAudit.map((entry) => (
                     <tr key={entry.id} className="hover:bg-hover/60">
-                      <td className="px-4 py-3 font-medium text-strong">
+                      <td className="px-3.5 py-2.5 font-medium text-strong">
                         {ACTION_LABELS[entry.action] ?? entry.action}
                       </td>
-                      <td className="px-4 py-3 text-body">
+                      <td className="px-3.5 py-2.5 text-body">
                         <span className="font-mono type-caption text-muted">
                           {entry.entity}:{entry.entityId.slice(0, 8)}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-body">
+                      <td className="px-3.5 py-2.5 text-body">
                         {entry.actorName ?? entry.actorEmail ?? "Systém"}
                       </td>
-                      <td className="px-4 py-3 text-muted tabular-nums">
+                      <td className="px-3.5 py-2.5 text-muted tabular-nums">
                         {formatDate(entry.createdAt)}
                       </td>
                     </tr>

@@ -1,18 +1,17 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { BRAND } from "@/config/brand";
-import { ToastProvider } from "@/components/ui";
+import { ToastProvider } from "@/components/ui/Toast";
 import { SessionProvider } from "@/components/auth/SessionProvider";
 import "./globals.css";
 
-const fraunces = Fraunces({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin", "latin-ext"],
-  axes: ["SOFT", "WONK", "opsz"],
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-jakarta",
 });
 
 const inter = Inter({
@@ -53,7 +52,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang="cs" className={`${fraunces.variable} ${inter.variable}`}>
+    <html lang="cs" className={`${jakarta.variable} ${inter.variable}`}>
       <body className="font-sans antialiased text-body">
         <div className="page-aurora" aria-hidden="true" />
         <NuqsAdapter>

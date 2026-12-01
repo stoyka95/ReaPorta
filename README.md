@@ -18,7 +18,7 @@ Skript sám zkontroluje a případně doinstaluje **Git**, **Node.js 22 LTS**, *
   irm https://raw.githubusercontent.com/stoyka95/ReaPorta/main/scripts/install-on-windows-pc.ps1 | iex
   ```
 
-  _(Pro každé další spuštění už stačí na Ploše ve složce `ReaPorta` dvojklikem otevřít **`spustit-windows.bat`**.)_
+  _(Pro každé další spuštění stačí ve složce `ReaPorta` dvojklikem otevřít **`spustit-windows.bat`**. Pro stažení nových úprav z GitHubu na PC dvojklikem otevřete **`aktualizovat-zmeny.bat`** nebo spusťte `git pull origin main`.)_
 
 - **macOS / Linux (Terminal):**
   ```bash
