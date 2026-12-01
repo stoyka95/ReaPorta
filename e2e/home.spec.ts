@@ -22,6 +22,19 @@ test.describe("Stage 3 — Home Page (M1)", () => {
     const cityLinks = page.locator('section[aria-labelledby="sec-cities"] a');
     await expect(cityLinks).toHaveCount(8);
 
+    // Verify HeroSearchPanel Kategorie, Lokalita, and Hledat sit on one pixel-aligned row
+    const catBox = await page.getByLabel("Kategorie").boundingBox();
+    const locInput = page.getByRole("combobox", { name: "Lokalita" });
+    const locWrapperBox = await locInput.locator("..").boundingBox();
+    const submitBox = await page.getByRole("button", { name: "Hledat" }).boundingBox();
+    expect(catBox).not.toBeNull();
+    expect(locWrapperBox).not.toBeNull();
+    expect(submitBox).not.toBeNull();
+    expect(Math.abs(catBox!.y - locWrapperBox!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(catBox!.height - locWrapperBox!.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(locWrapperBox!.y - submitBox!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(locWrapperBox!.height - submitBox!.height)).toBeLessThanOrEqual(1);
+
     // Axe audit on desktop
     const axeResults = await new AxeBuilder({ page }).analyze();
     const severe = axeResults.violations.filter(

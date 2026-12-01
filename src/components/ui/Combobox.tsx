@@ -19,6 +19,7 @@ export interface ComboboxProps {
   onChange: (value: string) => void;
   options: ComboboxOption[];
   onSelect: (option: ComboboxOption) => void;
+  size?: "sm" | "md" | "lg";
   loading?: boolean;
   emptyText?: string;
   disabled?: boolean;
@@ -27,6 +28,12 @@ export interface ComboboxProps {
   className?: string;
 }
 
+const COMBOBOX_SIZE_CLASSES: Record<NonNullable<ComboboxProps["size"]>, string> = {
+  sm: "h-10",
+  md: "h-11",
+  lg: "h-12",
+};
+
 export function Combobox({
   label,
   placeholder,
@@ -34,6 +41,7 @@ export function Combobox({
   onChange,
   options,
   onSelect,
+  size = "md",
   loading = false,
   emptyText = "Žádné výsledky.",
   disabled = false,
@@ -85,19 +93,23 @@ export function Combobox({
   }
 
   return (
-    <div ref={containerRef} className={cn("relative w-full space-y-1.5", className)}>
+    <div ref={containerRef} className={cn("relative w-full", className)}>
       {label ? (
-        <label htmlFor={inputId} className="block type-small font-medium text-strong">
+        <label
+          htmlFor={inputId}
+          className="mb-1.5 block type-small leading-5 font-medium text-strong"
+        >
           {label}
         </label>
       ) : null}
       <div
         className={cn(
-          "input-focus-halo flex h-12 w-full items-center rounded-md border border-line bg-surface transition-[border-color,box-shadow] duration-150 hover:border-line-strong",
+          "input-focus-halo flex w-full items-center rounded-md border border-line bg-surface transition-[border-color,box-shadow] duration-150 hover:border-line-strong",
+          COMBOBOX_SIZE_CLASSES[size],
           disabled && "bg-subtle opacity-60",
         )}
       >
-        <span className="pl-3.5 text-muted" aria-hidden="true">
+        <span className="flex items-center pl-3.5 text-muted" aria-hidden="true">
           <Search className="h-4 w-4" strokeWidth={1.75} />
         </span>
         <input
@@ -120,7 +132,10 @@ export function Combobox({
             setOpen(true);
           }}
           onKeyDown={handleKeyDown}
-          className="h-full w-full bg-transparent px-2.5 text-base text-strong placeholder:text-muted focus:outline-none disabled:cursor-not-allowed"
+          className={cn(
+            "h-full w-full bg-transparent px-2.5 text-strong placeholder:text-muted focus:outline-none disabled:cursor-not-allowed",
+            size === "lg" ? "text-base" : "text-sm",
+          )}
         />
         {loading ? (
           <span className="pr-3 text-muted">

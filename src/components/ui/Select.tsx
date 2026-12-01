@@ -18,6 +18,7 @@ export interface SelectProps {
   value?: string;
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  size?: "sm" | "md" | "lg";
   disabled?: boolean;
   error?: string;
   helperText?: string;
@@ -26,6 +27,12 @@ export interface SelectProps {
   className?: string;
 }
 
+const SELECT_SIZE_CLASSES: Record<NonNullable<SelectProps["size"]>, string> = {
+  sm: "h-10 px-3 text-sm",
+  md: "h-11 px-3.5 text-sm",
+  lg: "h-12 px-3.5 text-base",
+};
+
 export function Select({
   label,
   placeholder,
@@ -33,6 +40,7 @@ export function Select({
   value,
   defaultValue,
   onValueChange,
+  size = "md",
   disabled,
   error,
   helperText,
@@ -44,9 +52,12 @@ export function Select({
   const selectId = id ?? generatedId;
 
   return (
-    <div className={cn("w-full space-y-1.5", className)}>
+    <div className={cn("w-full", className)}>
       {label ? (
-        <label htmlFor={selectId} className="block type-small font-medium text-strong">
+        <label
+          htmlFor={selectId}
+          className="mb-1.5 block type-small leading-5 font-medium text-strong"
+        >
           {label}
         </label>
       ) : null}
@@ -61,11 +72,14 @@ export function Select({
           aria-label={!label ? ariaLabel : undefined}
           aria-invalid={Boolean(error) || undefined}
           className={cn(
-            "input-focus-halo inline-flex h-12 w-full items-center justify-between gap-2 rounded-md border bg-surface px-3.5 text-base text-strong transition-[border-color,box-shadow] duration-150 cursor-pointer data-[placeholder]:text-muted disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60",
+            "input-focus-halo flex w-full items-center justify-between gap-2 rounded-md border bg-surface text-strong transition-[border-color,box-shadow] duration-150 cursor-pointer data-[placeholder]:text-muted disabled:cursor-not-allowed disabled:bg-subtle disabled:opacity-60",
+            SELECT_SIZE_CLASSES[size],
             error ? "border-danger" : "border-line hover:border-line-strong",
           )}
         >
-          <SelectPrimitive.Value placeholder={placeholder} />
+          <span className="truncate">
+            <SelectPrimitive.Value placeholder={placeholder} />
+          </span>
           <SelectPrimitive.Icon asChild>
             <ChevronDown
               className="h-4 w-4 shrink-0 text-muted"
@@ -103,12 +117,12 @@ export function Select({
         </SelectPrimitive.Portal>
       </SelectPrimitive.Root>
       {error ? (
-        <p role="alert" className="flex items-center gap-1.5 type-small text-danger">
+        <p role="alert" className="mt-1.5 flex items-center gap-1.5 type-small text-danger">
           <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
           <span>{error}</span>
         </p>
       ) : helperText ? (
-        <p className="type-small text-muted">{helperText}</p>
+        <p className="mt-1.5 type-small text-muted">{helperText}</p>
       ) : null}
     </div>
   );

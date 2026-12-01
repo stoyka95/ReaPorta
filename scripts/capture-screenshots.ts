@@ -53,7 +53,7 @@ async function main(): Promise<void> {
     };
   });
 
-  const browser = await chromium.launch({ args: ["--disable-dev-shm-usage"] });
+  const browser = await chromium.launch({ args: ["--disable-dev-shm-usage", "--disable-gpu"] });
   try {
     for (const vp of VIEWPORTS) {
       const context = await browser.newContext({

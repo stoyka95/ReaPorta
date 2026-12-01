@@ -258,7 +258,7 @@ export function FilterBar({
         <div className="flex flex-wrap items-center gap-2">
           {/* Prodej / Pronájem */}
           <SegmentedControl
-            size="sm"
+            size="md"
             ariaLabel={t("offerLabel")}
             value={offerType}
             onChange={onOfferChange}

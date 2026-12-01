@@ -106,8 +106,9 @@ export function HeroSearchPanel() {
           />
         </div>
 
-        <div className="grid gap-2.5 md:grid-cols-[195px_1fr_auto] md:items-end">
+        <div className="grid gap-2.5 sm:grid-cols-[190px_minmax(0,1fr)_auto] sm:items-end">
           <Select
+            size="md"
             label={t("searchCategoryLabel")}
             value={category}
             onValueChange={setCategory}
@@ -122,6 +123,7 @@ export function HeroSearchPanel() {
           />
 
           <Combobox
+            size="md"
             label={t("searchLocationLabel")}
             placeholder={t("searchLocationPlaceholder")}
             value={query}
@@ -141,9 +143,9 @@ export function HeroSearchPanel() {
           <Button
             type="submit"
             variant="primary"
-            size="lg"
-            leftIcon={<Search className="h-4.5 w-4.5" strokeWidth={2} />}
-            className="h-12 w-full md:w-auto"
+            size="md"
+            leftIcon={<Search className="h-4 w-4" strokeWidth={2} />}
+            className="w-full px-6 sm:w-auto"
           >
             {t("searchSubmit")}
           </Button>

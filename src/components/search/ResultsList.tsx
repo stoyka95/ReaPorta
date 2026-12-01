@@ -112,7 +112,7 @@ export function ResultsList({
             />
           </div>
 
-          <div className="hidden items-center gap-1 rounded-md border border-line bg-surface p-1 sm:inline-flex">
+          <div className="hidden h-11 items-center gap-0.5 rounded-md border border-line bg-surface px-1 sm:inline-flex">
             <IconButton
               size="sm"
               variant={urlState.zobrazeni === "grid" ? "primary" : "ghost"}

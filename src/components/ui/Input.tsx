@@ -21,15 +21,18 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const errorId = `${inputId}-error`;
 
     return (
-      <div className="w-full space-y-1.5">
+      <div className="w-full">
         {label ? (
-          <label htmlFor={inputId} className="block type-small font-medium text-strong">
+          <label
+            htmlFor={inputId}
+            className="mb-1.5 block type-small leading-5 font-medium text-strong"
+          >
             {label}
           </label>
         ) : null}
         <div
           className={cn(
-            "input-focus-halo relative flex h-12 w-full items-center rounded-md border bg-surface transition-[border-color,box-shadow] duration-150",
+            "input-focus-halo relative flex h-11 w-full items-center rounded-md border bg-surface transition-[border-color,box-shadow] duration-150",
             error ? "border-danger" : "border-line hover:border-line-strong",
             disabled && "bg-subtle opacity-60 cursor-not-allowed",
           )}
@@ -49,7 +52,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
             aria-invalid={Boolean(error) || undefined}
             aria-describedby={error ? errorId : helperText ? helperId : undefined}
             className={cn(
-              "h-full w-full bg-transparent px-3.5 text-base text-strong placeholder:text-muted focus:outline-none disabled:cursor-not-allowed",
+              "h-full w-full bg-transparent px-3.5 text-sm text-strong placeholder:text-muted focus:outline-none disabled:cursor-not-allowed",
               leftIcon ? "pl-2.5" : "",
               rightAdornment ? "pr-2.5" : "",
               className,
@@ -63,12 +66,16 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           ) : null}
         </div>
         {error ? (
-          <p id={errorId} role="alert" className="flex items-center gap-1.5 type-small text-danger">
+          <p
+            id={errorId}
+            role="alert"
+            className="mt-1.5 flex items-center gap-1.5 type-small text-danger"
+          >
             <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             <span>{error}</span>
           </p>
         ) : helperText ? (
-          <p id={helperId} className="type-small text-muted">
+          <p id={helperId} className="mt-1.5 type-small text-muted">
             {helperText}
           </p>
         ) : null}
