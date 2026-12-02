@@ -220,7 +220,14 @@ export async function getUserFavoritesWithStatus(userId: string): Promise<Favori
       }
     }
 
-    const isReduced = currentPrice !== null && hist.some((h) => h.price > currentPrice);
+    const prevPrice =
+      currentPrice !== null ? (hist.find((h) => h.price > currentPrice)?.price ?? null) : null;
+    const isReduced = currentPrice !== null && prevPrice !== null && prevPrice > currentPrice;
+    const priceDropAmount = isReduced ? prevPrice - currentPrice : null;
+    const priceDropPercent =
+      isReduced && prevPrice > 0
+        ? Math.max(1, Math.round(((prevPrice - currentPrice) / prevPrice) * 100))
+        : null;
 
     return {
       savedAt: r.savedAt,
@@ -250,6 +257,9 @@ export async function getUserFavoritesWithStatus(userId: string): Promise<Favori
         publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
         isNew: r.publishedAt !== null && r.publishedAt.getTime() >= sevenDaysAgo,
         isReduced,
+        previousPrice: isReduced ? prevPrice : null,
+        priceDropAmount,
+        priceDropPercent,
         images: imagesByListing.get(r.id) ?? [],
       },
     };

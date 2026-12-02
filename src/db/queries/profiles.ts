@@ -350,6 +350,12 @@ async function hydrateListingCards(
   return rows.map((r) => {
     const currentPrice = r.price !== null ? Number(r.price) : null;
     const maxPrev = maxHistByListing.get(r.id) ?? 0;
+    const isReduced = currentPrice !== null && maxPrev > currentPrice;
+    const priceDropAmount = isReduced ? maxPrev - currentPrice : null;
+    const priceDropPercent =
+      isReduced && maxPrev > 0
+        ? Math.max(1, Math.round(((maxPrev - currentPrice) / maxPrev) * 100))
+        : null;
     return {
       id: r.id,
       slug: r.slug,
@@ -373,7 +379,10 @@ async function hydrateListingCards(
       amenities: r.amenities,
       publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
       isNew: r.publishedAt !== null && r.publishedAt.getTime() >= sevenDaysAgo,
-      isReduced: currentPrice !== null && maxPrev > currentPrice,
+      isReduced,
+      previousPrice: isReduced ? maxPrev : null,
+      priceDropAmount,
+      priceDropPercent,
       images: imagesByListing.get(r.id) ?? [],
     };
   });

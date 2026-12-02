@@ -93,15 +93,15 @@ export function ComparePageClient() {
             }
           />
         ) : (
-          <div className="bento-card overflow-x-auto rounded-2xl">
-            <table className="w-full min-w-[640px] border-collapse text-left">
+          <div className="bento-card overflow-x-auto rounded-lg">
+            <table className="w-full min-w-[640px] table-fixed border-collapse text-left">
               <thead>
                 <tr className="border-b border-line-subtle bg-subtle/70">
                   <th className="w-44 p-4 align-top type-caption text-muted">Nemovitost</th>
                   {items.map((item) => (
-                    <th key={item.id} className="min-w-56 p-4 align-top">
+                    <th key={item.id} className="p-4 align-top">
                       <div className="space-y-2.5">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gray-100">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
                           {item.coverKey ? (
                             <Image
                               src={getImageVariantUrl(item.coverKey, "card")}

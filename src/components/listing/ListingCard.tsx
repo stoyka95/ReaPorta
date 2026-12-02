@@ -127,7 +127,13 @@ export function ListingCard({
             {listing.offerType === "sale" ? t("offerSale") : t("offerRent")}
           </span>
           {listing.isNew ? <Badge variant="new">{t("badgeNew")}</Badge> : null}
-          {listing.isReduced ? <Badge variant="reduced">{t("badgeReduced")}</Badge> : null}
+          {listing.isReduced ? (
+            <Badge variant="reduced">
+              {listing.priceDropPercent
+                ? t("badgeReducedPercent", { percent: listing.priceDropPercent })
+                : t("badgeReduced")}
+            </Badge>
+          ) : null}
         </div>
 
         {/* Porovnání + Srdce oblíbených */}
@@ -234,6 +240,20 @@ export function ListingCard({
               <span className="type-caption text-muted">{t("priceNegotiable")}</span>
             ) : null}
           </div>
+
+          {listing.isReduced &&
+          listing.previousPrice &&
+          listing.priceDropAmount &&
+          !listing.priceOnRequest ? (
+            <div className="mt-0.5 flex flex-wrap items-center gap-1.5 type-caption tnum">
+              <span className="text-muted line-through">
+                {formatPrice(listing.previousPrice, listing.priceUnit)}
+              </span>
+              <span className="rounded-pill bg-success-bg px-1.5 py-0.5 font-bold text-success">
+                −{formatPrice(listing.priceDropAmount)}
+              </span>
+            </div>
+          ) : null}
 
           <h3 className="mt-1 line-clamp-2 type-small font-semibold leading-snug text-strong">
             <Link

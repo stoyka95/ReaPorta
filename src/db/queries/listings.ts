@@ -34,6 +34,9 @@ export interface ListingCardItem {
   energyClass: string | null;
   publishedAt: string | null;
   isReduced: boolean;
+  previousPrice: number | null;
+  priceDropAmount: number | null;
+  priceDropPercent: number | null;
   isNew: boolean;
   images: Array<{
     id: string;
@@ -179,7 +182,10 @@ async function hydrateListingCards(
     }
   }
 
-  const reducedSet = new Set<string>();
+  const reductionMap = new Map<
+    string,
+    { previousPrice: number; dropAmount: number; dropPercent: number }
+  >();
   const latestTwo = new Map<string, number[]>();
   for (const h of historyRows) {
     const arr = latestTwo.get(h.listingId) ?? [];
@@ -189,39 +195,51 @@ async function hydrateListingCards(
     }
   }
   for (const [lid, prices] of latestTwo.entries()) {
-    if (prices.length >= 2 && prices[0]! < prices[1]!) {
-      reducedSet.add(lid);
+    if (prices.length >= 2 && prices[0]! < prices[1]! && prices[1]! > 0) {
+      const dropAmount = prices[1]! - prices[0]!;
+      const dropPercent = Math.max(1, Math.round((dropAmount / prices[1]!) * 100));
+      reductionMap.set(lid, {
+        previousPrice: prices[1]!,
+        dropAmount,
+        dropPercent,
+      });
     }
   }
 
   const sevenDaysAgo = Date.now() - 7 * 86_400_000;
 
-  return rows.map((r) => ({
-    id: r.id,
-    slug: r.slug,
-    title: r.title,
-    offerType: r.offerType,
-    category: r.category,
-    disposition: r.disposition,
-    price: r.price !== null ? Number(r.price) : null,
-    priceUnit: r.priceUnit,
-    pricePerM2: r.pricePerM2 !== null ? Number(r.pricePerM2) : null,
-    priceNegotiable: r.priceNegotiable,
-    priceOnRequest: r.priceOnRequest,
-    usableArea: r.usableArea !== null ? Number(r.usableArea) : null,
-    landArea: r.landArea !== null ? Number(r.landArea) : null,
-    city: r.city,
-    district: r.district,
-    lat: r.lat,
-    lng: r.lng,
-    showExactLocation: r.showExactLocation,
-    amenities: r.amenities,
-    energyClass: r.energyClass,
-    publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
-    isReduced: reducedSet.has(r.id),
-    isNew: r.publishedAt ? r.publishedAt.getTime() >= sevenDaysAgo : false,
-    images: imagesByListing.get(r.id) ?? [],
-  }));
+  return rows.map((r) => {
+    const reduction = reductionMap.get(r.id);
+    return {
+      id: r.id,
+      slug: r.slug,
+      title: r.title,
+      offerType: r.offerType,
+      category: r.category,
+      disposition: r.disposition,
+      price: r.price !== null ? Number(r.price) : null,
+      priceUnit: r.priceUnit,
+      pricePerM2: r.pricePerM2 !== null ? Number(r.pricePerM2) : null,
+      priceNegotiable: r.priceNegotiable,
+      priceOnRequest: r.priceOnRequest,
+      usableArea: r.usableArea !== null ? Number(r.usableArea) : null,
+      landArea: r.landArea !== null ? Number(r.landArea) : null,
+      city: r.city,
+      district: r.district,
+      lat: r.lat,
+      lng: r.lng,
+      showExactLocation: r.showExactLocation,
+      amenities: r.amenities,
+      energyClass: r.energyClass,
+      publishedAt: r.publishedAt ? r.publishedAt.toISOString() : null,
+      isReduced: Boolean(reduction),
+      previousPrice: reduction?.previousPrice ?? null,
+      priceDropAmount: reduction?.dropAmount ?? null,
+      priceDropPercent: reduction?.dropPercent ?? null,
+      isNew: r.publishedAt ? r.publishedAt.getTime() >= sevenDaysAgo : false,
+      images: imagesByListing.get(r.id) ?? [],
+    };
+  });
 }
 
 export interface MapPoint {

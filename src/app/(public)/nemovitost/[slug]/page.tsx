@@ -11,6 +11,8 @@ import {
   MapPin,
   Maximize2,
   Trees,
+  TrendingDown,
+  TrendingUp,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { BRAND } from "@/config/brand";
@@ -255,6 +257,46 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         }).monthlyPayment
       : null;
 
+  const formatPercent = (ratio: number) => {
+    const val = Number((ratio * 100).toFixed(1));
+    return Number.isInteger(val) ? String(val) : val.toFixed(1).replace(".", ",");
+  };
+
+  const latestHistoryEntry = listing.priceHistory[0];
+  const prevHistoryEntry = listing.priceHistory[1];
+  const initialHistoryEntry = listing.priceHistory[listing.priceHistory.length - 1];
+
+  const priceDrop =
+    !listing.priceOnRequest &&
+    latestHistoryEntry &&
+    prevHistoryEntry &&
+    prevHistoryEntry.price > 0 &&
+    latestHistoryEntry.price < prevHistoryEntry.price
+      ? {
+          previousPrice: prevHistoryEntry.price,
+          dropAmount: prevHistoryEntry.price - latestHistoryEntry.price,
+          dropPercent: formatPercent(
+            (prevHistoryEntry.price - latestHistoryEntry.price) / prevHistoryEntry.price,
+          ),
+        }
+      : null;
+
+  const totalPriceChange =
+    !listing.priceOnRequest &&
+    latestHistoryEntry &&
+    initialHistoryEntry &&
+    listing.priceHistory.length > 1 &&
+    initialHistoryEntry.price > 0 &&
+    latestHistoryEntry.price !== initialHistoryEntry.price
+      ? {
+          delta: latestHistoryEntry.price - initialHistoryEntry.price,
+          percent: formatPercent(
+            Math.abs(latestHistoryEntry.price - initialHistoryEntry.price) /
+              initialHistoryEntry.price,
+          ),
+        }
+      : null;
+
   const totalRentMonthly =
     listing.offerType === "rent" &&
     !listing.priceOnRequest &&
@@ -400,6 +442,9 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                   </span>
                   <Badge variant="neutral">{CATEGORY_LABELS[listing.category]}</Badge>
                   <PenbBadge energyClass={listing.energyClass} />
+                  {priceDrop ? (
+                    <Badge variant="reduced">Zlevněno −{priceDrop.dropPercent} %</Badge>
+                  ) : null}
                   {listing.priceNegotiable ? <Badge variant="new">K jednání</Badge> : null}
                 </div>
 
@@ -460,6 +505,29 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                     </span>
                   ) : null}
                 </p>
+
+                {priceDrop ? (
+                  <div className="mt-1.5 flex flex-wrap items-center gap-1.5 lg:justify-end">
+                    <span className="type-caption text-muted tnum">
+                      {t("priceOriginalLabel")}{" "}
+                      <span className="line-through">
+                        {formatPrice(priceDrop.previousPrice, listing.priceUnit)}
+                      </span>
+                    </span>
+                    <a
+                      href="#price-history"
+                      className="press-scale inline-flex items-center gap-1 rounded-pill bg-success-bg px-2.5 py-0.5 type-caption font-bold text-success hover:underline tnum"
+                    >
+                      <TrendingDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                      <span>
+                        {t("priceDropBadge", {
+                          amount: formatPrice(priceDrop.dropAmount),
+                          percent: priceDrop.dropPercent,
+                        })}
+                      </span>
+                    </a>
+                  </div>
+                ) : null}
 
                 {listing.offerType === "sale" && (perM2Text || estimatedMortgage) ? (
                   <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-violet-200/70 pt-2 lg:justify-end">
@@ -628,20 +696,71 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
 
           {/* Historie ceny (pokud existuje) */}
           {listing.priceHistory.length > 1 ? (
-            <Card padding="md" className="space-y-2.5">
-              <h2 className="section-accent-bar type-h3 text-strong">{t("priceHistory")}</h2>
-              <ul className="space-y-1.5">
-                {listing.priceHistory.map((entry) => (
-                  <li
-                    key={entry.id}
-                    className="flex items-center justify-between border-b border-line-subtle pb-1.5 type-small"
+            <Card id="price-history" padding="md" className="scroll-mt-24 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="section-accent-bar type-h3 text-strong">{t("priceHistory")}</h2>
+                {totalPriceChange ? (
+                  <span
+                    className={cn(
+                      "inline-flex items-center gap-1 rounded-pill px-2.5 py-0.5 type-caption font-bold tnum",
+                      totalPriceChange.delta < 0
+                        ? "bg-success-bg text-success"
+                        : "bg-warning-bg text-warning",
+                    )}
                   >
-                    <span className="text-muted tnum">{formatDate(entry.changedAt)}</span>
-                    <span className="font-bold text-strong tnum">
-                      {formatPrice(entry.price, listing.priceUnit)}
+                    {totalPriceChange.delta < 0 ? (
+                      <TrendingDown className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    ) : (
+                      <TrendingUp className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>
+                      {t("priceHistoryTotalChange")}: {totalPriceChange.delta < 0 ? "−" : "+"}
+                      {formatPrice(Math.abs(totalPriceChange.delta))} (
+                      {totalPriceChange.delta < 0 ? "−" : "+"}
+                      {totalPriceChange.percent} %)
                     </span>
-                  </li>
-                ))}
+                  </span>
+                ) : null}
+              </div>
+
+              <ul className="divide-y divide-line-subtle overflow-hidden rounded-md border border-line-subtle">
+                {listing.priceHistory.map((entry, idx) => {
+                  const older = listing.priceHistory[idx + 1];
+                  const delta = older ? entry.price - older.price : null;
+                  const deltaPercent =
+                    older && older.price > 0 && delta !== null
+                      ? formatPercent(Math.abs(delta) / older.price)
+                      : null;
+
+                  return (
+                    <li
+                      key={entry.id}
+                      className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 type-small even:bg-subtle"
+                    >
+                      <span className="text-muted tnum">{formatDate(entry.changedAt)}</span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        {delta === null ? (
+                          <span className="rounded-pill bg-subtle px-2 py-0.5 type-caption text-muted">
+                            {t("priceHistoryInitial")}
+                          </span>
+                        ) : delta < 0 ? (
+                          <span className="inline-flex items-center gap-1 rounded-pill bg-success-bg px-2 py-0.5 type-caption font-bold text-success tnum">
+                            <TrendingDown className="h-3 w-3" strokeWidth={2} aria-hidden="true" />−
+                            {formatPrice(Math.abs(delta))} (−{deltaPercent} %)
+                          </span>
+                        ) : delta > 0 ? (
+                          <span className="inline-flex items-center gap-1 rounded-pill bg-warning-bg px-2 py-0.5 type-caption font-bold text-warning tnum">
+                            <TrendingUp className="h-3 w-3" strokeWidth={2} aria-hidden="true" />+
+                            {formatPrice(delta)} (+{deltaPercent} %)
+                          </span>
+                        ) : null}
+                        <span className="font-bold text-strong tnum">
+                          {formatPrice(entry.price, listing.priceUnit)}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </Card>
           ) : null}

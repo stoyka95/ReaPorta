@@ -178,6 +178,10 @@
     "deposit": "Vratná kauce",
     "privateSeller": "Soukromý inzerent",
     "priceHistory": "Historie ceny",
+    "priceHistoryInitial": "Původní cena",
+    "priceHistoryTotalChange": "Celková změna od zveřejnění",
+    "priceDropBadge": "Zlevněno o {amount} (−{percent} %)",
+    "priceOriginalLabel": "Původně",
     "priceLabelSale": "Kupní cena",
     "priceLabelRent": "Měsíční nájemné",
     "totalMonthlyLabel": "Celkem měsíčně vč. poplatků",
@@ -193,6 +197,7 @@
   "card": {
     "badgeNew": "Nové",
     "badgeReduced": "Zlevněno",
+    "badgeReducedPercent": "Zlevněno −{percent} %",
     "offerSale": "Prodej",
     "offerRent": "Pronájem",
     "favoriteAdd": "Přidat do oblíbených",
