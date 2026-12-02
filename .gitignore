@@ -16,3 +16,4 @@ storage/
 next-env.d.ts
 # generované fotky ze seedu (lze znovu vytvořit)
 seed/generated/
+.cache/

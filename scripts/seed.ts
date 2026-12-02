@@ -523,14 +523,14 @@ export async function runSeed(databaseUrl = process.env.DATABASE_URL): Promise<v
       regularUsers.push({ id: u!.id, email, name });
     }
 
-    // 6. Seed 400 Listings (360 active, 20 pending, 8 draft, 6 sold, 4 expired, 2 rejected)
+    // 6. Seed 1 150 Listings (1 050 active, 45 pending, 20 draft, 18 sold, 12 expired, 5 rejected)
     const statusPlan: ListingStatus[] = [
-      ...Array<ListingStatus>(360).fill("active"),
-      ...Array<ListingStatus>(20).fill("pending"),
-      ...Array<ListingStatus>(8).fill("draft"),
-      ...Array<ListingStatus>(6).fill("sold"),
-      ...Array<ListingStatus>(4).fill("expired"),
-      ...Array<ListingStatus>(2).fill("rejected"),
+      ...Array<ListingStatus>(1050).fill("active"),
+      ...Array<ListingStatus>(45).fill("pending"),
+      ...Array<ListingStatus>(20).fill("draft"),
+      ...Array<ListingStatus>(18).fill("sold"),
+      ...Array<ListingStatus>(12).fill("expired"),
+      ...Array<ListingStatus>(5).fill("rejected"),
     ];
 
     const weightedLocations = listingTargets.map((loc) => ({ item: loc, weight: loc.weight }));
@@ -560,7 +560,7 @@ export async function runSeed(databaseUrl = process.env.DATABASE_URL): Promise<v
       const isRentWithFees = i === 7;
       const isFlatNoPenb = i === 8;
       const isLandNoDisp = i === 9;
-      const isReducedPrice = i >= 10 && i <= 35;
+      const isReducedPrice = (i >= 10 && i <= 35) || (i > 40 && i < 1050 && i % 9 === 0);
 
       let offerType: OfferType = faker.number.float({ min: 0, max: 1 }) < 0.55 ? "sale" : "rent";
       let category: Category = pickWeighted<Category>([

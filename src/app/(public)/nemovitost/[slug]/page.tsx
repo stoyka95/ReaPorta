@@ -17,10 +17,12 @@ import {
 import { getTranslations } from "next-intl/server";
 import { BRAND } from "@/config/brand";
 import { getListingBySlug, getSimilarListings } from "@/db/queries/listings";
+import { valuateListingById } from "@/db/queries/valuation";
 import { ListingGallery } from "@/components/listing/ListingGallery";
 import { ContactCard } from "@/components/listing/ContactCard";
 import { DetailActionButtons } from "@/components/listing/DetailActionButtons";
 import { MortgageCalculator } from "@/components/listing/MortgageCalculator";
+import { PriceValuationCard } from "@/components/listing/PriceValuationCard";
 import { ReportListingDialog } from "@/components/listing/ReportListingDialog";
 import { MobileContactBar } from "@/components/listing/MobileContactBar";
 import { ListingCard } from "@/components/listing/ListingCard";
@@ -111,14 +113,17 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
   }
 
   const t = await getTranslations("detail");
-  const similarListings = await getSimilarListings({
-    excludeId: listing.id,
-    offerType: listing.offerType,
-    category: listing.category,
-    city: listing.city,
-    price: listing.price,
-    limit: 4,
-  });
+  const [similarListings, initialValuation] = await Promise.all([
+    getSimilarListings({
+      excludeId: listing.id,
+      offerType: listing.offerType,
+      category: listing.category,
+      city: listing.city,
+      price: listing.price,
+      limit: 4,
+    }),
+    valuateListingById(listing.id, { allowNetworkPoi: false }),
+  ]);
 
   const isInactive = listing.status !== "active";
   const priceText = formatPrice(listing.price, listing.priceUnit, {
@@ -765,11 +770,20 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
             </Card>
           ) : null}
 
+          {/* 6b. Odhad tržní ceny & vybavenost v okolí (automaticky z mapy) */}
+          {initialValuation ? (
+            <PriceValuationCard
+              listingId={listing.id}
+              priceUnit={listing.priceUnit}
+              initialValuation={initialValuation}
+            />
+          ) : null}
+
           {/* 7. Mapa polohy (přesný bod nebo ~300m kruh dle AC-3.4 / QA A19) */}
           <Card padding="md" className="space-y-3">
             <h2 className="section-accent-bar type-h3 text-strong">{t("location")}</h2>
             {!listing.showExactLocation ? (
-              <p className="rounded-lg border border-violet-200 bg-violet-50 px-3.5 py-2 type-small text-violet-800">
+              <p className="rounded-md border border-violet-200 bg-violet-50 px-3.5 py-2 type-small text-violet-800">
                 {t("approxLocationBanner")}
               </p>
             ) : null}
