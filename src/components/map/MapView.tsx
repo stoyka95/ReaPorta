@@ -445,8 +445,9 @@ export function MapView({
       {/* Náhled vybrané nabídky (desktop vlevo dole / mobil bottom sheet) */}
       {selectedPoint ? (
         <div
+          key={selectedPoint.id}
           className={cn(
-            "absolute right-3 bottom-3 left-3 z-30 flex justify-center",
+            "reaporta-float-bar-enter absolute right-3 bottom-3 left-3 z-30 flex justify-center",
             !isMobileSheet && "sm:right-auto sm:justify-start",
           )}
         >

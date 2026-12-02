@@ -318,7 +318,7 @@ export function SearchPageClient({
           {showDesktopMap ? (
             <aside
               aria-label="Mapa nabídek"
-              className="sticky top-28 hidden h-[calc(100dvh-8rem)] min-h-96 lg:block"
+              className="sticky top-32 hidden h-[calc(100dvh-14.5rem)] min-h-88 lg:block"
             >
               <DynamicMapView
                 points={mapPoints}

@@ -249,6 +249,12 @@ export function FilterBar({
               ? "ostatni"
               : "vse";
 
+  const [optimisticOffer, setOptimisticOffer] = React.useState<"sale" | "rent">(offerType);
+
+  React.useEffect(() => {
+    setOptimisticOffer(offerType);
+  }, [offerType]);
+
   return (
     <section
       aria-label="Filtry vyhledávání"
@@ -261,8 +267,11 @@ export function FilterBar({
             size="md"
             shape="rounded"
             ariaLabel={t("offerLabel")}
-            value={offerType}
-            onChange={onOfferChange}
+            value={optimisticOffer}
+            onChange={(next) => {
+              setOptimisticOffer(next);
+              onOfferChange(next);
+            }}
             options={[
               { value: "sale", label: "Prodej" },
               { value: "rent", label: "Pronájem" },

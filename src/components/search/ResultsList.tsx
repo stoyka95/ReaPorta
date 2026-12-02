@@ -111,17 +111,26 @@ export function ResultsList({
             />
           </div>
 
-          <div className="hidden h-11 items-center gap-1 rounded-md border border-line bg-surface p-1 sm:inline-flex">
+          <div
+            role="group"
+            aria-label={t("viewGrid")}
+            className="relative hidden h-11 grid-cols-2 items-center rounded-md border border-line bg-surface p-1 sm:inline-grid"
+          >
+            <span
+              aria-hidden="true"
+              className={cn(
+                "pointer-events-none absolute top-1 bottom-1 left-1 w-9 rounded-sm bg-accent shadow-card transition-transform duration-300 ease-spring",
+                urlState.zobrazeni === "list" ? "translate-x-full" : "translate-x-0",
+              )}
+            />
             <button
               type="button"
               aria-label={t("viewGrid")}
               aria-pressed={urlState.zobrazeni === "grid"}
               onClick={() => onViewChange("grid")}
               className={cn(
-                "press-scale inline-flex h-full w-9 items-center justify-center rounded-sm cursor-pointer",
-                urlState.zobrazeni === "grid"
-                  ? "bg-accent text-on-accent shadow-card"
-                  : "text-body hover:bg-hover hover:text-strong",
+                "press-scale relative z-10 inline-flex h-full w-9 items-center justify-center rounded-sm transition-colors duration-200 cursor-pointer",
+                urlState.zobrazeni === "grid" ? "text-on-accent" : "text-body hover:text-strong",
               )}
             >
               <LayoutGrid className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -132,10 +141,8 @@ export function ResultsList({
               aria-pressed={urlState.zobrazeni === "list"}
               onClick={() => onViewChange("list")}
               className={cn(
-                "press-scale inline-flex h-full w-9 items-center justify-center rounded-sm cursor-pointer",
-                urlState.zobrazeni === "list"
-                  ? "bg-accent text-on-accent shadow-card"
-                  : "text-body hover:bg-hover hover:text-strong",
+                "press-scale relative z-10 inline-flex h-full w-9 items-center justify-center rounded-sm transition-colors duration-200 cursor-pointer",
+                urlState.zobrazeni === "list" ? "text-on-accent" : "text-body hover:text-strong",
               )}
             >
               <List className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
