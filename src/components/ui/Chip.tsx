@@ -15,11 +15,11 @@ export const Chip = React.forwardRef<HTMLButtonElement, ChipProps>(
         type={type}
         aria-pressed={selected}
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded-pill border font-medium transition-[background-color,border-color,color] duration-200 ease-out cursor-pointer select-none disabled:pointer-events-none disabled:opacity-50",
+          "press-scale inline-flex items-center justify-center gap-1.5 rounded-pill border font-bold cursor-pointer select-none disabled:pointer-events-none disabled:opacity-50",
           size === "sm" ? "h-8 px-3 type-caption" : "h-9 px-3.5 type-small",
           selected
             ? "border-violet-200 bg-violet-100 text-violet-800"
-            : "border-line bg-surface text-body hover:bg-hover hover:text-strong",
+            : "border-line bg-surface text-body hover:border-violet-200 hover:bg-violet-50/70 hover:text-strong",
           className,
         )}
         {...props}

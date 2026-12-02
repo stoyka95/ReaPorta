@@ -19,9 +19,8 @@ export const Card = React.forwardRef<HTMLDivElement, CardProps>(
       <div
         ref={ref}
         className={cn(
-          "min-w-0 rounded-xl border border-line-subtle bg-surface shadow-card",
-          interactive &&
-            "transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-float",
+          "min-w-0 rounded-lg border border-line-subtle bg-surface shadow-card",
+          interactive && "card-interactive",
           PADDING_MAP[padding],
           className,
         )}

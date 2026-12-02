@@ -149,9 +149,9 @@ export function ContactCard({
   }
 
   return (
-    <GlassPanel id="kontakt" level={2} padding="md" radius="xl" className="space-y-3">
+    <GlassPanel id="kontakt" level={2} padding="md" radius="lg" className="space-y-3">
       {/* Hlavička makléře */}
-      <div className="flex items-start justify-between gap-2.5 rounded-xl border border-violet-100 bg-violet-50/70 p-2.5">
+      <div className="flex items-start justify-between gap-2.5 rounded-md border border-violet-100 bg-violet-50/70 p-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <Avatar name={agent?.displayName ?? "Inzerent"} size="sm" />
           <div className="min-w-0 space-y-0.5">

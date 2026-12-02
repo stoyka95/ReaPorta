@@ -20,9 +20,9 @@ export interface DrawerContentProps extends React.ComponentPropsWithoutRef<
 }
 
 const SIDE_CLASSES = {
-  right: "inset-y-0 right-0 h-dvh w-full max-w-md rounded-l-xl",
-  left: "inset-y-0 left-0 h-dvh w-full max-w-sm rounded-r-xl",
-  bottom: "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-xl",
+  right: "inset-y-0 right-0 h-dvh w-full max-w-md rounded-l-lg border-l border-line",
+  left: "inset-y-0 left-0 h-dvh w-full max-w-sm rounded-r-lg border-r border-line",
+  bottom: "inset-x-0 bottom-0 max-h-[85dvh] w-full rounded-t-lg border-t border-line",
 };
 
 export const DrawerContent = React.forwardRef<
@@ -47,7 +47,7 @@ export const DrawerContent = React.forwardRef<
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "glass-3 fixed z-50 flex flex-col focus:outline-none",
+          "fixed z-50 flex flex-col bg-surface shadow-4 focus:outline-none",
           side === "right" ? "reaporta-drawer-enter" : "reaporta-panel-enter",
           SIDE_CLASSES[side],
           className,

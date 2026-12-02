@@ -77,7 +77,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="flex aspect-[16/9] max-h-84 w-full flex-col items-center justify-center gap-3 rounded-xl border border-line-subtle bg-gray-100 text-muted">
+      <div className="flex aspect-[16/9] max-h-84 w-full flex-col items-center justify-center gap-3 rounded-lg border border-line-subtle bg-gray-100 text-muted">
         <ImageOff className="h-10 w-10" strokeWidth={1.5} aria-hidden="true" />
         <p className="type-body">Tento inzerát zatím nemá nahrané fotografie.</p>
       </div>
@@ -89,7 +89,7 @@ export function ListingGallery({ images, title }: ListingGalleryProps) {
 
   return (
     <>
-      <div className="relative overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-card">
+      <div className="relative overflow-hidden rounded-lg border border-line-subtle bg-surface shadow-card">
         {images.length === 1 ? (
           <button
             type="button"

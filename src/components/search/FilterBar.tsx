@@ -252,13 +252,14 @@ export function FilterBar({
   return (
     <section
       aria-label="Filtry vyhledávání"
-      className="glass-1 sticky top-12 sm:top-14 z-20 border-b border-line-subtle"
+      className="glass-1 sticky top-12 sm:top-14 z-30 border-b border-line-subtle"
     >
-      <div className="mx-auto max-w-[1536px] px-4 py-2 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1536px] px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-2">
           {/* Prodej / Pronájem */}
           <SegmentedControl
             size="md"
+            shape="rounded"
             ariaLabel={t("offerLabel")}
             value={offerType}
             onChange={onOfferChange}
@@ -269,7 +270,7 @@ export function FilterBar({
           />
 
           {/* Kategorie */}
-          <div className="w-40 sm:w-44">
+          <div className="w-36 sm:w-40">
             <Select
               ariaLabel={t("categoryLabel")}
               value={categorySelectValue}
@@ -301,13 +302,13 @@ export function FilterBar({
             />
           </div>
 
+          <span className="hidden h-6 w-px bg-line lg:block" aria-hidden="true" />
+
           {/* Popover Cena s histogramem */}
           <Popover open={priceOpen} onOpenChange={setPriceOpen}>
             <PopoverTrigger asChild>
               <Button
-                variant={
-                  urlState.cenaOd !== null || urlState.cenaDo !== null ? "secondary" : "secondary"
-                }
+                variant="secondary"
                 size="md"
                 rightIcon={<ChevronDown className="h-4 w-4 text-muted" />}
                 className={
@@ -320,7 +321,7 @@ export function FilterBar({
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-80 sm:w-96 space-y-4">
-              <p className="type-small font-semibold text-strong">{t("priceTitle")}</p>
+              <p className="type-small font-bold text-strong">{t("priceTitle")}</p>
               <RangeSlider
                 min={sliderMin}
                 max={sliderMax}
@@ -395,7 +396,7 @@ export function FilterBar({
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-80 space-y-3">
-                <p className="type-small font-semibold text-strong">{t("dispositionTitle")}</p>
+                <p className="type-small font-bold text-strong">{t("dispositionTitle")}</p>
                 <div className="flex flex-wrap gap-2">
                   {DISPOSITIONS.map((d) => (
                     <Chip
@@ -418,6 +419,9 @@ export function FilterBar({
             size="md"
             leftIcon={<SlidersHorizontal className="h-4 w-4" strokeWidth={1.75} />}
             onClick={onOpenDrawer}
+            className={
+              activeFilterCount > 0 ? "border-violet-200 bg-violet-100 text-violet-800" : ""
+            }
           >
             <span>{t("moreFilters")}</span>
             {activeFilterCount > 0 ? (
@@ -434,6 +438,7 @@ export function FilterBar({
                 variant="ghost"
                 size="md"
                 leftIcon={<Bookmark className="h-4 w-4" strokeWidth={1.75} />}
+                className="ml-auto"
               >
                 <span className="hidden xl:inline">{t("saveSearch")}</span>
               </Button>

@@ -14,6 +14,7 @@ export interface SegmentedControlProps<T extends string> {
   onChange: (value: T) => void;
   ariaLabel: string;
   size?: "sm" | "md";
+  shape?: "rounded" | "pill";
   className?: string;
 }
 
@@ -23,6 +24,7 @@ export function SegmentedControl<T extends string>({
   onChange,
   ariaLabel,
   size = "md",
+  shape = "rounded",
   className,
 }: SegmentedControlProps<T>) {
   const activeIndex = Math.max(
@@ -30,13 +32,16 @@ export function SegmentedControl<T extends string>({
     options.findIndex((opt) => opt.value === value),
   );
   const count = Math.max(1, options.length);
+  const outerRadius = shape === "pill" ? "rounded-pill" : "rounded-md";
+  const innerRadius = shape === "pill" ? "rounded-pill" : "rounded-sm";
 
   return (
     <div
       role="radiogroup"
       aria-label={ariaLabel}
       className={cn(
-        "relative inline-grid items-center rounded-pill border border-line bg-gray-100 p-1 select-none",
+        "relative inline-grid items-center border border-line bg-gray-100 p-1 select-none",
+        outerRadius,
         size === "sm" ? "h-10" : "h-11",
         className,
       )}
@@ -47,7 +52,10 @@ export function SegmentedControl<T extends string>({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-pill bg-surface shadow-card transition-transform duration-300 ease-spring"
+        className={cn(
+          "pointer-events-none absolute top-1 bottom-1 left-1 bg-surface shadow-card transition-transform duration-300 ease-spring",
+          innerRadius,
+        )}
         style={{
           /* token-ok: percentage sliding pill indicator */
           width: `calc((100% - 0.5rem) / ${count})`,
@@ -64,7 +72,8 @@ export function SegmentedControl<T extends string>({
             aria-checked={checked}
             onClick={() => onChange(option.value)}
             className={cn(
-              "press-scale relative z-10 inline-flex h-full items-center justify-center rounded-pill px-4 font-bold cursor-pointer whitespace-nowrap",
+              "press-scale relative z-10 inline-flex h-full items-center justify-center px-4 font-bold cursor-pointer whitespace-nowrap",
+              innerRadius,
               size === "sm" ? "type-caption" : "type-small",
               checked ? "text-strong" : "text-body hover:text-strong",
             )}

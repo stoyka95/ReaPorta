@@ -7,7 +7,6 @@ import type { SearchListingsResult } from "@/db/queries/listings";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { IconButton } from "@/components/ui/IconButton";
 import { Pagination } from "@/components/ui/Pagination";
 import { Select } from "@/components/ui/Select";
 import type { SortOption } from "@/lib/search/schema";
@@ -112,25 +111,35 @@ export function ResultsList({
             />
           </div>
 
-          <div className="hidden h-11 items-center gap-0.5 rounded-md border border-line bg-surface px-1 sm:inline-flex">
-            <IconButton
-              size="sm"
-              variant={urlState.zobrazeni === "grid" ? "primary" : "ghost"}
+          <div className="hidden h-11 items-center gap-1 rounded-md border border-line bg-surface p-1 sm:inline-flex">
+            <button
+              type="button"
               aria-label={t("viewGrid")}
               aria-pressed={urlState.zobrazeni === "grid"}
               onClick={() => onViewChange("grid")}
+              className={cn(
+                "press-scale inline-flex h-full w-9 items-center justify-center rounded-sm cursor-pointer",
+                urlState.zobrazeni === "grid"
+                  ? "bg-accent text-on-accent shadow-card"
+                  : "text-body hover:bg-hover hover:text-strong",
+              )}
             >
-              <LayoutGrid className="h-4 w-4" strokeWidth={1.75} />
-            </IconButton>
-            <IconButton
-              size="sm"
-              variant={urlState.zobrazeni === "list" ? "primary" : "ghost"}
+              <LayoutGrid className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
               aria-label={t("viewList")}
               aria-pressed={urlState.zobrazeni === "list"}
               onClick={() => onViewChange("list")}
+              className={cn(
+                "press-scale inline-flex h-full w-9 items-center justify-center rounded-sm cursor-pointer",
+                urlState.zobrazeni === "list"
+                  ? "bg-accent text-on-accent shadow-card"
+                  : "text-body hover:bg-hover hover:text-strong",
+              )}
             >
-              <List className="h-4 w-4" strokeWidth={1.75} />
-            </IconButton>
+              <List className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>

@@ -160,7 +160,7 @@ export function Combobox({
         <ul
           id={listId}
           role="listbox"
-          className="glass-3 reaporta-panel-enter absolute top-full right-0 left-0 z-40 mt-2 max-h-80 overflow-auto rounded-lg p-1.5"
+          className="reaporta-panel-enter absolute top-full right-0 left-0 z-50 mt-1.5 max-h-80 overflow-y-auto rounded-md border border-line bg-surface p-1.5 shadow-4"
         >
           {loading ? (
             <li className="px-3 py-2.5 type-small text-muted">Vyhledávám…</li>
@@ -182,25 +182,32 @@ export function Combobox({
                     setOpen(false);
                   }}
                   className={cn(
-                    "flex min-h-11 items-center justify-between gap-3 rounded-sm px-3 py-2 cursor-pointer transition-colors duration-100",
+                    "flex min-h-10 items-center justify-between gap-3 rounded-sm px-3 py-2 cursor-pointer transition-colors duration-100",
                     isActive ? "bg-violet-100 text-violet-800" : "text-body hover:bg-hover",
                   )}
                 >
-                  <span className="flex items-center gap-2.5 min-w-0">
+                  <span className="flex min-w-0 items-center gap-2">
                     <MapPin
-                      className="h-4 w-4 shrink-0 text-muted"
+                      className={cn(
+                        "h-4 w-4 shrink-0",
+                        isActive ? "text-violet-700" : "text-muted",
+                      )}
                       strokeWidth={1.75}
                       aria-hidden="true"
                     />
                     <span className="truncate">
-                      <span className="font-medium text-strong">{opt.label}</span>
-                      {opt.meta ? (
-                        <span className="ml-2 type-caption text-muted font-normal">{opt.meta}</span>
+                      <span className="font-bold text-strong">{opt.label}</span>
+                      {opt.meta && opt.meta !== opt.label ? (
+                        <span className="ml-1.5 type-caption font-normal text-muted">
+                          {opt.meta}
+                        </span>
                       ) : null}
                     </span>
                   </span>
                   {opt.badge ? (
-                    <span className="type-caption text-muted tnum shrink-0">{opt.badge}</span>
+                    <span className="shrink-0 type-caption font-normal text-muted tnum">
+                      {opt.badge}
+                    </span>
                   ) : null}
                 </li>
               );

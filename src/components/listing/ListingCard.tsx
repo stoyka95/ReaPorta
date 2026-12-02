@@ -78,13 +78,13 @@ export function ListingCard({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={cn(
-        "card-interactive group relative min-w-0 rounded-xl border bg-surface p-2 shadow-card",
+        "card-interactive group relative min-w-0 rounded-lg border bg-surface p-2 shadow-card",
         highlighted ? "border-accent ring-2 ring-violet-300" : "border-line-subtle",
         isHorizontal ? "grid grid-cols-1 gap-3 sm:grid-cols-[40%_1fr]" : "flex h-full flex-col",
       )}
     >
       {/* Obrázková část (16:10) */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gray-100">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
         <Link
           href={`/nemovitost/${listing.slug}`}
           tabIndex={-1}

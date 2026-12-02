@@ -352,7 +352,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         <div
           role="alert"
           data-inactive-banner="true"
-          className="flex items-start gap-3 rounded-xl border border-line bg-warning-bg p-3.5 text-warning"
+          className="flex items-start gap-3 rounded-lg border border-line bg-warning-bg p-3.5 text-warning"
         >
           <AlertTriangle
             className="mt-0.5 h-4.5 w-4.5 shrink-0"
@@ -383,7 +383,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-4">
           {/* Bento hlavičková karta — jasné barevné a prostorové oddělení nadpisu, ceny a faktů */}
-          <section className="bento-card space-y-4 rounded-2xl p-4 sm:p-5">
+          <section className="bento-card space-y-4 rounded-lg p-4 sm:p-5">
             <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
               {/* Levá část: štítky, nadpis h1, adresa a akce */}
               <div className="min-w-0 space-y-2.5">
@@ -448,7 +448,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
               </div>
 
               {/* Pravá část: izolovaný tónovaný Price Highlight Box */}
-              <div className="price-highlight-box shrink-0 rounded-xl px-4 py-3.5 lg:min-w-64 lg:text-right">
+              <div className="price-highlight-box shrink-0 rounded-md px-4 py-3.5 lg:min-w-64 lg:text-right">
                 <p className="type-eyebrow text-accent-text">
                   {listing.offerType === "sale" ? t("priceLabelSale") : t("priceLabelRent")}
                 </p>
@@ -523,17 +523,17 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                   {keyFacts.slice(0, 5).map((fact) => (
                     <div
                       key={fact.label}
-                      className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-subtle px-3 py-2.5 transition-colors duration-150 hover:border-violet-200 hover:bg-violet-50/60"
+                      className="flex items-start gap-2 rounded-md border border-line-subtle bg-subtle px-2.5 py-2.5 transition-colors duration-150 hover:border-violet-200 hover:bg-violet-50/60"
                     >
                       <span
-                        className="icon-well inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-lg"
+                        className="icon-well mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm"
                         aria-hidden="true"
                       >
                         {fact.icon}
                       </span>
                       <div className="min-w-0">
                         <p className="type-caption font-normal text-muted">{fact.label}</p>
-                        <p className="truncate type-small font-bold text-strong tnum">
+                        <p className="mt-0.5 type-small font-bold leading-snug text-strong tnum">
                           {fact.value}
                         </p>
                       </div>
@@ -560,7 +560,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           <Card padding="md" className="space-y-3.5">
             <h2 className="section-accent-bar type-h3 text-strong">{t("parameters")}</h2>
             <div className="grid gap-4 md:grid-cols-2">
-              <div className="overflow-hidden rounded-xl border border-line-subtle">
+              <div className="overflow-hidden rounded-md border border-line-subtle">
                 <div className="border-b border-violet-100 bg-violet-50/70 px-3.5 py-2 type-caption text-violet-800">
                   {t("specsGroupBasic")}
                 </div>
@@ -579,7 +579,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                 </dl>
               </div>
 
-              <div className="overflow-hidden rounded-xl border border-line-subtle">
+              <div className="overflow-hidden rounded-md border border-line-subtle">
                 <div className="border-b border-violet-100 bg-violet-50/70 px-3.5 py-2 type-caption text-violet-800">
                   {t("specsGroupBuilding")}
                 </div>
@@ -614,7 +614,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                 {listing.amenities.map((a) => (
                   <li
                     key={a}
-                    className="flex items-center gap-2 rounded-lg border border-violet-100 bg-violet-50/50 px-3 py-2 type-small font-bold text-strong"
+                    className="flex items-center gap-2 rounded-md border border-violet-100 bg-violet-50/50 px-3 py-2 type-small font-bold text-strong"
                   >
                     <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-violet-100 text-accent-text">
                       <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />

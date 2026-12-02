@@ -92,7 +92,7 @@ export function HeroSearchPanel() {
   }
 
   return (
-    <GlassPanel level={2} padding="none" radius="2xl" className="w-full p-3.5 sm:p-4">
+    <GlassPanel level={2} padding="none" radius="lg" className="w-full p-3.5 sm:p-4">
       <form onSubmit={handleSubmit} className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <SegmentedControl
