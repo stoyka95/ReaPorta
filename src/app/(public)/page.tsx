@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Car, Home, Store, Trees } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Car, Home, Store, Trees } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { HeroSearchPanel } from "@/components/home/HeroSearchPanel";
+import { TrustStatsStrip } from "@/components/home/TrustStatsStrip";
 import { RecentlyViewedSection } from "@/components/history/RecentlyViewedSection";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { Button } from "@/components/ui/Button";
@@ -11,7 +12,7 @@ import { GlassPanel } from "@/components/ui/GlassPanel";
 import { BRAND } from "@/config/brand";
 import { getFeaturedAndNewListings, getPortalStats } from "@/db/queries/listings";
 import { getPopularCities } from "@/db/queries/locations";
-import { formatListingCount, formatNumber, nbsp } from "@/lib/format";
+import { formatListingCount, nbsp } from "@/lib/format";
 
 export const revalidate = 60;
 
@@ -130,22 +131,27 @@ export default async function HomePage() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
+        <div className="reaporta-stagger grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5 lg:gap-3">
           {categories.map(({ key, href, icon: Icon }) => (
             <Link
               key={key}
               href={href}
-              className="group glass-2 flex items-center gap-3 rounded-xl p-3.5 transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-float"
+              className="bento-card card-interactive group flex items-center justify-between gap-2 rounded-xl p-3 sm:gap-2.5 sm:p-3.5"
             >
-              <span className="inline-flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-accent-text transition-colors duration-200 group-hover:bg-accent group-hover:text-on-accent">
+              <span className="icon-well inline-flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-lg transition-colors duration-200 group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
                 <Icon className="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
               </span>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p className="truncate type-h4 text-strong">{t(`categories.${key}`)}</p>
                 <p className="truncate type-caption text-muted font-normal">
                   {t(`categories.${key}Desc`)}
                 </p>
               </div>
+              <ArrowUpRight
+                className="h-4 w-4 shrink-0 text-muted transition-[transform,color] duration-200 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent-text"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </Link>
           ))}
         </div>
@@ -159,16 +165,22 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-0.5">
             <p className="type-eyebrow text-muted">{t("newestEyebrow")}</p>
-            <h2 id="sec-newest" className="type-h2 text-strong">
+            <h2 id="sec-newest" className="section-accent-bar type-h2 text-strong">
               {t("newestTitle")}
             </h2>
           </div>
-          <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />} asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="press-scale"
+            rightIcon={<ArrowRight className="h-4 w-4" />}
+            asChild
+          >
             <Link href="/prodej/vse">{t("viewAll")}</Link>
           </Button>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reaporta-stagger grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {newest.map((listing, idx) => (
             <ListingCard key={listing.id} listing={listing} priority={idx < 2} />
           ))}
@@ -180,16 +192,22 @@ export default async function HomePage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div className="space-y-0.5">
             <p className="type-eyebrow text-muted">{t("featuredEyebrow")}</p>
-            <h2 id="sec-featured" className="type-h2 text-strong">
+            <h2 id="sec-featured" className="section-accent-bar type-h2 text-strong">
               {t("featuredTitle")}
             </h2>
           </div>
-          <Button variant="ghost" size="sm" rightIcon={<ArrowRight className="h-4 w-4" />} asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="press-scale"
+            rightIcon={<ArrowRight className="h-4 w-4" />}
+            asChild
+          >
             <Link href="/pronajem/vse">{t("viewAll")}</Link>
           </Button>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reaporta-stagger grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((listing) => (
             <ListingCard key={listing.id} listing={listing} />
           ))}
@@ -200,31 +218,33 @@ export default async function HomePage() {
       <section aria-labelledby="sec-cities" className="space-y-4">
         <div className="space-y-0.5">
           <p className="type-eyebrow text-muted">{t("citiesEyebrow")}</p>
-          <h2 id="sec-cities" className="type-h2 text-strong">
+          <h2 id="sec-cities" className="section-accent-bar type-h2 text-strong">
             {t("citiesTitle")}
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="reaporta-stagger grid grid-cols-2 gap-3 sm:grid-cols-4">
           {popularCities.map((city, idx) => (
             <Link
               key={city.id}
               href={`/prodej/vse/${city.fullSlug}`}
-              className="group relative aspect-[16/10] overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-float"
+              className="card-interactive group relative aspect-[16/10] overflow-hidden rounded-xl border border-line-subtle bg-surface shadow-card"
             >
               <Image
                 src={CITY_BACKDROPS[idx % CITY_BACKDROPS.length]!}
                 alt={city.name}
                 fill
                 sizes="(max-width: 640px) 50vw, 280px"
-                className="object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.035]"
               />
               <div className="scrim-photo absolute inset-0" aria-hidden="true" />
+              <div className="pointer-events-none absolute top-2.5 right-2.5 z-10">
+                <span className="glass-3 inline-flex h-6 items-center rounded-pill px-2.5 type-caption font-semibold text-strong tnum">
+                  {formatListingCount(city.listingCount)}
+                </span>
+              </div>
               <div className="absolute inset-x-0 bottom-0 p-3 text-gray-0">
                 <p className="truncate type-h4 text-gray-0">{city.name}</p>
-                <p className="type-caption text-gray-100 tnum">
-                  {formatListingCount(city.listingCount)}
-                </p>
               </div>
             </Link>
           ))}
@@ -236,20 +256,11 @@ export default async function HomePage() {
         <h2 id="sec-trust" className="sr-only">
           {t("trustEyebrow")}
         </h2>
-        <div className="grid gap-3 rounded-xl border border-line-subtle bg-surface p-5 shadow-card sm:grid-cols-3 sm:p-6">
-          <div className="space-y-0.5">
-            <p className="type-h1 text-strong tnum">{formatNumber(stats.activeListings)}</p>
-            <p className="type-small text-muted">{t("trustListings")}</p>
-          </div>
-          <div className="space-y-0.5">
-            <p className="type-h1 text-strong tnum">{formatNumber(stats.agentsCount)}</p>
-            <p className="type-small text-muted">{t("trustAgents")}</p>
-          </div>
-          <div className="space-y-0.5">
-            <p className="type-h1 text-strong tnum">{formatNumber(stats.citiesCount)}</p>
-            <p className="type-small text-muted">{t("trustCities")}</p>
-          </div>
-        </div>
+        <TrustStatsStrip
+          activeListings={stats.activeListings}
+          agentsCount={stats.agentsCount}
+          citiesCount={stats.citiesCount}
+        />
       </section>
 
       {/* 7. Kompaktní CTA pro makléře */}

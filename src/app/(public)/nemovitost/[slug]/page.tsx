@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import {
   AlertTriangle,
   Building2,
+  Calculator,
   Calendar,
   Check,
   Compass,
@@ -16,14 +17,20 @@ import { BRAND } from "@/config/brand";
 import { getListingBySlug, getSimilarListings } from "@/db/queries/listings";
 import { ListingGallery } from "@/components/listing/ListingGallery";
 import { ContactCard } from "@/components/listing/ContactCard";
+import { DetailActionButtons } from "@/components/listing/DetailActionButtons";
 import { MortgageCalculator } from "@/components/listing/MortgageCalculator";
 import { ReportListingDialog } from "@/components/listing/ReportListingDialog";
 import { MobileContactBar } from "@/components/listing/MobileContactBar";
 import { ListingCard } from "@/components/listing/ListingCard";
+import { CompareButton } from "@/components/compare/CompareButton";
 import { TrackListingView } from "@/components/history/TrackListingView";
 import { RecentlyViewedSection } from "@/components/history/RecentlyViewedSection";
 import { DynamicListingLocationMap } from "@/components/map/DynamicListingLocationMap";
-import { Badge, Breadcrumbs, Card, PenbBadge } from "@/components/ui";
+import { Badge, PenbBadge } from "@/components/ui/Badge";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Card } from "@/components/ui/Card";
+import { calculateMortgage } from "@/lib/mortgage";
+import { cn } from "@/lib/cn";
 import {
   AMENITY_LABELS,
   BUILDING_TYPE_LABELS,
@@ -173,63 +180,88 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
     });
   }
 
-  const parameterPairs: Array<{ label: string; value: string }> = [
+  const basicSpecs: Array<{ label: string; value: string }> = [
     { label: "Typ nabídky", value: OFFER_LABELS[listing.offerType] ?? listing.offerType },
     { label: "Kategorie", value: CATEGORY_LABELS[listing.category] ?? listing.category },
   ];
-  if (listing.subtype) parameterPairs.push({ label: "Podtyp", value: listing.subtype });
+  if (listing.subtype) basicSpecs.push({ label: "Podtyp", value: listing.subtype });
   if (listing.disposition) {
-    parameterPairs.push({
+    basicSpecs.push({
       label: "Dispozice",
       value: DISPOSITION_LABELS[listing.disposition] ?? listing.disposition,
     });
   }
   if (listing.usableArea) {
-    parameterPairs.push({ label: "Užitná plocha", value: formatArea(listing.usableArea) ?? "" });
+    basicSpecs.push({ label: "Užitná plocha", value: formatArea(listing.usableArea) ?? "" });
   }
   if (listing.builtArea) {
-    parameterPairs.push({ label: "Zastavěná plocha", value: formatArea(listing.builtArea) ?? "" });
+    basicSpecs.push({ label: "Zastavěná plocha", value: formatArea(listing.builtArea) ?? "" });
   }
   if (listing.landArea) {
-    parameterPairs.push({ label: "Plocha pozemku", value: formatArea(listing.landArea) ?? "" });
+    basicSpecs.push({ label: "Plocha pozemku", value: formatArea(listing.landArea) ?? "" });
   }
-  if (floorLabel) parameterPairs.push({ label: "Patro", value: floorLabel });
-  if (listing.buildingType) {
-    parameterPairs.push({
-      label: "Typ stavby",
-      value: BUILDING_TYPE_LABELS[listing.buildingType] ?? listing.buildingType,
-    });
-  }
-  if (listing.condition) {
-    parameterPairs.push({
-      label: "Stav objektu",
-      value: CONDITION_LABELS[listing.condition] ?? listing.condition,
-    });
-  }
+  if (floorLabel) basicSpecs.push({ label: "Patro", value: floorLabel });
   if (listing.ownership) {
-    parameterPairs.push({
+    basicSpecs.push({
       label: "Vlastnictví",
       value: OWNERSHIP_LABELS[listing.ownership] ?? listing.ownership,
     });
   }
   if (listing.furnished) {
-    parameterPairs.push({
+    basicSpecs.push({
       label: "Vybavenost",
       value: FURNISHED_LABELS[listing.furnished] ?? listing.furnished,
     });
   }
+
+  const buildingSpecs: Array<{ label: string; value: string }> = [];
+  if (listing.condition) {
+    buildingSpecs.push({
+      label: "Stav objektu",
+      value: CONDITION_LABELS[listing.condition] ?? listing.condition,
+    });
+  }
+  if (listing.buildingType) {
+    buildingSpecs.push({
+      label: "Typ stavby",
+      value: BUILDING_TYPE_LABELS[listing.buildingType] ?? listing.buildingType,
+    });
+  }
   if (listing.yearBuilt) {
-    parameterPairs.push({ label: "Rok výstavby", value: String(listing.yearBuilt) });
+    buildingSpecs.push({ label: "Rok výstavby", value: String(listing.yearBuilt) });
   }
   if (listing.lastRenovation) {
-    parameterPairs.push({ label: "Rok rekonstrukce", value: String(listing.lastRenovation) });
+    buildingSpecs.push({ label: "Rok rekonstrukce", value: String(listing.lastRenovation) });
   }
   if (listing.availableFrom) {
-    parameterPairs.push({ label: "Volné od", value: formatDate(listing.availableFrom) });
+    buildingSpecs.push({ label: "Volné od", value: formatDate(listing.availableFrom) });
   }
   if (listing.publishedAt) {
-    parameterPairs.push({ label: "Zveřejněno", value: formatDate(listing.publishedAt) });
+    buildingSpecs.push({ label: "Zveřejněno", value: formatDate(listing.publishedAt) });
   }
+
+  const priceSlashIdx =
+    !listing.priceOnRequest && listing.price !== null ? priceText.indexOf("/") : -1;
+  const priceMainPart = priceSlashIdx > 0 ? priceText.slice(0, priceSlashIdx) : priceText;
+  const priceUnitPart = priceSlashIdx > 0 ? priceText.slice(priceSlashIdx) : null;
+
+  const estimatedMortgage =
+    listing.offerType === "sale" && !listing.priceOnRequest && listing.price && listing.price > 0
+      ? calculateMortgage({
+          price: listing.price,
+          downPaymentPercent: 20,
+          annualInterestRate: 4.9,
+          years: 30,
+        }).monthlyPayment
+      : null;
+
+  const totalRentMonthly =
+    listing.offerType === "rent" &&
+    !listing.priceOnRequest &&
+    listing.price !== null &&
+    listing.feesMonthly !== null
+      ? listing.price + listing.feesMonthly
+      : null;
 
   const appUrl = process.env.APP_URL ?? "http://localhost:3000";
   const jsonLd = {
@@ -271,11 +303,10 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
     .filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4 px-4 pt-3.5 pb-20 sm:px-6 lg:space-y-5 lg:px-8 lg:pb-12">
+    <div className="mx-auto max-w-7xl space-y-4 px-4 pt-3.5 pb-20 sm:px-6 lg:space-y-5 lg:px-8 lg:pb-14">
       {/* JSON-LD strukturovaná data (AC-4.9) */}
       <script
         type="application/ld+json"
-        // Bezpečná serializace vlastního JSON-LD objektu s escapováním '<'
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replaceAll("<", "\\u003c"),
         }}
@@ -329,7 +360,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
             aria-hidden="true"
           />
           <div className="space-y-0.5">
-            <p className="type-small font-semibold">
+            <p className="type-small font-bold">
               {listing.status === "sold" ? t("inactiveSold") : t("inactiveExpired")}
             </p>
             <p className="type-caption text-body">{t("inactiveNote")}</p>
@@ -348,89 +379,174 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
         }))}
       />
 
-      {/* 2. Dva sloupce: kompaktní obsah vlevo, sticky kontaktní karta vpravo */}
+      {/* 2. Dva sloupce: Bento obsah vlevo, sticky kontaktní karta vpravo */}
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <div className="min-w-0 space-y-4">
-          {/* Kompaktní hlavička s cenou a adresou */}
-          <section className="space-y-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Badge variant="info">{OFFER_LABELS[listing.offerType]}</Badge>
-              <Badge variant="neutral">{CATEGORY_LABELS[listing.category]}</Badge>
-              <PenbBadge energyClass={listing.energyClass} />
-              {listing.priceNegotiable ? <Badge variant="new">K jednání</Badge> : null}
-            </div>
+          {/* Bento hlavičková karta — jasné barevné a prostorové oddělení nadpisu, ceny a faktů */}
+          <section className="bento-card space-y-4 rounded-2xl p-4 sm:p-5">
+            <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+              {/* Levá část: štítky, nadpis h1, adresa a akce */}
+              <div className="min-w-0 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={cn(
+                      "inline-flex h-6 items-center rounded-pill px-2.5 type-caption",
+                      listing.offerType === "sale"
+                        ? "bg-gray-900 text-gray-0"
+                        : "border border-violet-200 bg-violet-100 text-violet-800",
+                    )}
+                  >
+                    {OFFER_LABELS[listing.offerType]}
+                  </span>
+                  <Badge variant="neutral">{CATEGORY_LABELS[listing.category]}</Badge>
+                  <PenbBadge energyClass={listing.energyClass} />
+                  {listing.priceNegotiable ? <Badge variant="new">K jednání</Badge> : null}
+                </div>
 
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start sm:gap-4">
-              <div className="min-w-0 space-y-1">
                 <h1 className="type-h1 text-strong">{nbsp(listing.title)}</h1>
-                <p className="flex items-center gap-1.5 type-small text-muted">
-                  <MapPin
-                    className="h-4 w-4 shrink-0 text-accent-text"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                  <span>{addressLine}</span>
-                </p>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                  <p className="inline-flex items-center gap-1.5 type-small text-body">
+                    <span className="icon-well inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-pill">
+                      <MapPin className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                    </span>
+                    <span>{addressLine}</span>
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <CompareButton
+                      variant="pill"
+                      item={{
+                        id: listing.id,
+                        slug: listing.slug,
+                        title: listing.title,
+                        price: listing.price,
+                        priceUnit: listing.priceUnit,
+                        priceOnRequest: listing.priceOnRequest,
+                        pricePerM2: listing.pricePerM2,
+                        offerType: listing.offerType,
+                        category: listing.category,
+                        city: listing.city,
+                        district: listing.district,
+                        usableArea: listing.usableArea,
+                        disposition: listing.disposition,
+                        condition: listing.condition,
+                        energyClass: listing.energyClass,
+                        amenities: listing.amenities,
+                        coverKey: listing.images[0]?.storageKey ?? null,
+                        blurDataUrl: listing.images[0]?.blurDataUrl ?? null,
+                      }}
+                    />
+                    <DetailActionButtons
+                      shareLabel={t("shareLink")}
+                      linkCopiedText={t("linkCopied")}
+                      printLabel={t("printSheet")}
+                      title={listing.title}
+                    />
+                  </div>
+                </div>
               </div>
 
-              <div className="shrink-0 sm:text-right">
-                <p className="type-price-xl text-strong">{priceText}</p>
-                {perM2Text ? <p className="type-small text-muted tnum">{perM2Text}</p> : null}
+              {/* Pravá část: izolovaný tónovaný Price Highlight Box */}
+              <div className="price-highlight-box shrink-0 rounded-xl px-4 py-3.5 lg:min-w-64 lg:text-right">
+                <p className="type-eyebrow text-accent-text">
+                  {listing.offerType === "sale" ? t("priceLabelSale") : t("priceLabelRent")}
+                </p>
+                <p className="mt-1 type-price-xl text-violet-900 tnum">
+                  <span>{priceMainPart}</span>
+                  {priceUnitPart ? (
+                    <span className="ml-0.5 type-small font-normal text-muted">
+                      {priceUnitPart}
+                    </span>
+                  ) : null}
+                </p>
+
+                {listing.offerType === "sale" && (perM2Text || estimatedMortgage) ? (
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-violet-200/70 pt-2 lg:justify-end">
+                    {perM2Text ? (
+                      <span className="rounded-pill bg-violet-100 px-2.5 py-0.5 type-caption text-violet-800 tnum">
+                        {perM2Text}
+                      </span>
+                    ) : null}
+                    {estimatedMortgage ? (
+                      <a
+                        href="#mortgage-calc"
+                        className="press-scale inline-flex items-center gap-1 rounded-pill border border-violet-200 bg-surface px-2.5 py-0.5 type-caption text-accent-text hover:bg-violet-100"
+                      >
+                        <Calculator className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                        <span className="tnum">
+                          {t("estimatedMortgageLabel", { amount: formatPrice(estimatedMortgage) })}
+                        </span>
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {listing.offerType === "rent" && (listing.feesMonthly || listing.deposit) ? (
+                  <div className="mt-2.5 space-y-1 border-t border-violet-200/70 pt-2 text-left type-caption lg:text-right">
+                    {listing.feesMonthly ? (
+                      <p className="text-body">
+                        <span className="font-normal text-muted">{t("feesMonthly")}:</span>{" "}
+                        <strong className="font-bold text-strong tnum">
+                          +{formatPrice(listing.feesMonthly, "per_month")}
+                        </strong>
+                      </p>
+                    ) : null}
+                    {totalRentMonthly ? (
+                      <p className="text-violet-800">
+                        <span className="font-normal">{t("totalMonthlyLabel")}:</span>{" "}
+                        <strong className="font-bold tnum">
+                          {formatPrice(totalRentMonthly, "per_month")}
+                        </strong>
+                      </p>
+                    ) : null}
+                    {listing.deposit ? (
+                      <p className="text-body">
+                        <span className="font-normal text-muted">{t("deposit")}:</span>{" "}
+                        <strong className="font-bold text-strong tnum">
+                          {formatPrice(listing.deposit)}
+                        </strong>
+                      </p>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </div>
 
-            {listing.offerType === "rent" && (listing.feesMonthly || listing.deposit) ? (
-              <div className="flex flex-wrap gap-x-5 gap-y-1 rounded-lg border border-line-subtle bg-surface px-3.5 py-2 type-small text-body">
-                {listing.feesMonthly ? (
-                  <span>
-                    <span className="text-muted">{t("feesMonthly")}:</span>{" "}
-                    <strong className="font-semibold text-strong tnum">
-                      {formatPrice(listing.feesMonthly, "per_month")}
-                    </strong>
-                  </span>
-                ) : null}
-                {listing.deposit ? (
-                  <span>
-                    <span className="text-muted">{t("deposit")}:</span>{" "}
-                    <strong className="font-semibold text-strong tnum">
-                      {formatPrice(listing.deposit)}
-                    </strong>
-                  </span>
-                ) : null}
+            {/* 3. Jednořádkový 5sloupcový pás klíčových faktů (AC-4.2) */}
+            {keyFacts.length > 0 ? (
+              <div aria-labelledby="sec-facts" className="border-t border-line-subtle pt-3.5">
+                <h2 id="sec-facts" className="sr-only">
+                  {t("keyFacts")}
+                </h2>
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-5">
+                  {keyFacts.slice(0, 5).map((fact) => (
+                    <div
+                      key={fact.label}
+                      className="flex items-center gap-2.5 rounded-xl border border-line-subtle bg-subtle px-3 py-2.5 transition-colors duration-150 hover:border-violet-200 hover:bg-violet-50/60"
+                    >
+                      <span
+                        className="icon-well inline-flex h-8.5 w-8.5 shrink-0 items-center justify-center rounded-lg"
+                        aria-hidden="true"
+                      >
+                        {fact.icon}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="type-caption font-normal text-muted">{fact.label}</p>
+                        <p className="truncate type-small font-bold text-strong tnum">
+                          {fact.value}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
             ) : null}
           </section>
 
-          {/* 3. Jednořádkový kompaktní pruh klíčových faktů (AC-4.2) */}
-          {keyFacts.length > 0 ? (
-            <section aria-labelledby="sec-facts">
-              <h2 id="sec-facts" className="sr-only">
-                {t("keyFacts")}
-              </h2>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
-                {keyFacts.slice(0, 5).map((fact) => (
-                  <Card key={fact.label} padding="sm" className="flex items-center gap-2.5">
-                    <span
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-violet-100"
-                      aria-hidden="true"
-                    >
-                      {fact.icon}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="type-caption text-muted">{fact.label}</p>
-                      <p className="truncate type-small font-semibold text-strong tnum">
-                        {fact.value}
-                      </p>
-                    </div>
-                  </Card>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {/* 4. Popis nemovitosti (čistý text, žádné HTML) */}
+          {/* 4. Popis nemovitosti */}
           <Card padding="md" className="space-y-2.5">
-            <h2 className="type-h3 text-strong">{t("description")}</h2>
+            <h2 className="section-accent-bar type-h3 text-strong">{t("description")}</h2>
             <div className="space-y-2.5">
               {descriptionParagraphs.map((para, idx) => (
                 <p key={idx} className="max-w-[68ch] type-body text-body">
@@ -440,41 +556,67 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
             </div>
           </Card>
 
-          {/* 5. Tabulka parametrů (kompaktní dvousloupcový <dl>) */}
-          <Card padding="md" className="space-y-3">
-            <h2 className="type-h3 text-strong">{t("parameters")}</h2>
-            <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
-              {parameterPairs.map((pair) => (
-                <div
-                  key={pair.label}
-                  className="flex items-baseline justify-between gap-3 border-b border-line-subtle pb-1.5"
-                >
-                  <dt className="type-small text-muted">{pair.label}</dt>
-                  <dd className="type-small font-medium text-strong text-right tnum">
-                    {pair.value}
-                  </dd>
+          {/* 5. Rozčleněné Parametry ve 2 přehledných skupinách (Miller's Law) */}
+          <Card padding="md" className="space-y-3.5">
+            <h2 className="section-accent-bar type-h3 text-strong">{t("parameters")}</h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="overflow-hidden rounded-xl border border-line-subtle">
+                <div className="border-b border-violet-100 bg-violet-50/70 px-3.5 py-2 type-caption text-violet-800">
+                  {t("specsGroupBasic")}
                 </div>
-              ))}
-              <div className="flex items-baseline justify-between gap-3 border-b border-line-subtle pb-1.5">
-                <dt className="type-small text-muted">Energetická třída</dt>
-                <dd>
-                  <PenbBadge energyClass={listing.energyClass} />
-                </dd>
+                <dl className="divide-y divide-line-subtle">
+                  {basicSpecs.map((pair) => (
+                    <div
+                      key={pair.label}
+                      className="flex items-baseline justify-between gap-3 px-3.5 py-2 even:bg-subtle hover:bg-violet-50/40"
+                    >
+                      <dt className="type-small text-muted">{pair.label}</dt>
+                      <dd className="type-small font-bold text-strong text-right tnum">
+                        {pair.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </dl>
+
+              <div className="overflow-hidden rounded-xl border border-line-subtle">
+                <div className="border-b border-violet-100 bg-violet-50/70 px-3.5 py-2 type-caption text-violet-800">
+                  {t("specsGroupBuilding")}
+                </div>
+                <dl className="divide-y divide-line-subtle">
+                  {buildingSpecs.map((pair) => (
+                    <div
+                      key={pair.label}
+                      className="flex items-baseline justify-between gap-3 px-3.5 py-2 even:bg-subtle hover:bg-violet-50/40"
+                    >
+                      <dt className="type-small text-muted">{pair.label}</dt>
+                      <dd className="type-small font-bold text-strong text-right tnum">
+                        {pair.value}
+                      </dd>
+                    </div>
+                  ))}
+                  <div className="flex items-center justify-between gap-3 px-3.5 py-2 even:bg-subtle hover:bg-violet-50/40">
+                    <dt className="type-small text-muted">Energetická třída</dt>
+                    <dd>
+                      <PenbBadge energyClass={listing.energyClass} />
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
           </Card>
 
           {/* 6. Vybavení */}
           {listing.amenities.length > 0 ? (
-            <Card padding="md" className="space-y-2.5">
-              <h2 className="type-h3 text-strong">{t("amenities")}</h2>
+            <Card padding="md" className="space-y-3">
+              <h2 className="section-accent-bar type-h3 text-strong">{t("amenities")}</h2>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {listing.amenities.map((a) => (
                   <li
                     key={a}
-                    className="flex items-center gap-2 type-small font-medium text-strong"
+                    className="flex items-center gap-2 rounded-lg border border-violet-100 bg-violet-50/50 px-3 py-2 type-small font-bold text-strong"
                   >
-                    <span className="inline-flex h-5 w-5 items-center justify-center rounded-pill bg-violet-100 text-accent-text">
+                    <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-pill bg-violet-100 text-accent-text">
                       <Check className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
                     </span>
                     <span>{AMENITY_LABELS[a] ?? a}</span>
@@ -487,7 +629,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
           {/* Historie ceny (pokud existuje) */}
           {listing.priceHistory.length > 1 ? (
             <Card padding="md" className="space-y-2.5">
-              <h2 className="type-h3 text-strong">{t("priceHistory")}</h2>
+              <h2 className="section-accent-bar type-h3 text-strong">{t("priceHistory")}</h2>
               <ul className="space-y-1.5">
                 {listing.priceHistory.map((entry) => (
                   <li
@@ -495,7 +637,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
                     className="flex items-center justify-between border-b border-line-subtle pb-1.5 type-small"
                   >
                     <span className="text-muted tnum">{formatDate(entry.changedAt)}</span>
-                    <span className="font-semibold text-strong tnum">
+                    <span className="font-bold text-strong tnum">
                       {formatPrice(entry.price, listing.priceUnit)}
                     </span>
                   </li>
@@ -506,7 +648,7 @@ export default async function ListingDetailPage({ params }: DetailPageProps) {
 
           {/* 7. Mapa polohy (přesný bod nebo ~300m kruh dle AC-3.4 / QA A19) */}
           <Card padding="md" className="space-y-3">
-            <h2 className="type-h3 text-strong">{t("location")}</h2>
+            <h2 className="section-accent-bar type-h3 text-strong">{t("location")}</h2>
             {!listing.showExactLocation ? (
               <p className="rounded-lg border border-violet-200 bg-violet-50 px-3.5 py-2 type-small text-violet-800">
                 {t("approxLocationBanner")}

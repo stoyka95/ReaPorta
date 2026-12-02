@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="title desc">
+  <title id="title">Srovnání UX vzorů českých a evropských realitních portálů vs. ReaPorta</title>
+  <desc id="desc">Přehledová matice klíčových produktových funkcí na portálech Sreality.cz, Bezrealitky.cz, UlovDomov.cz, Idealista, ImmoScout24, Rightmove a současného stavu ReaPorta.</desc>
+
+  <defs>
+    <style>
+      .font-head { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+      .font-body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    </style>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F4FF" />
+      <stop offset="50%" stop-color="#F4F4F6" />
+      <stop offset="100%" stop-color="#ECE6FF" />
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="4" stdDeviation="10" flood-color="#28195A" flood-opacity="0.07" />
+    </filter>
+  </defs>
+
+  <!-- Pozadí -->
+  <rect width="1200" height="720" fill="url(#bgGrad)" />
+
+  <!-- Hlavička -->
+  <text x="48" y="54" class="font-head" font-size="24" font-weight="700" fill="#17171E">Výzkum UX vzorů: CZ &amp; EU realitní portály vs. ReaPorta</text>
+  <text x="48" y="80" class="font-body" font-size="14" fill="#565665">Matice 8 klíčových funkcí pro zájemce o bydlení — stav na trhu a připravenost v ReaPorta MVP</text>
+
+  <!-- Legenda vpravo nahoře -->
+  <g transform="translate(730, 38)">
+    <rect x="0" y="0" width="422" height="44" rx="12" fill="#FFFFFF" stroke="#DDDDE3" />
+    <circle cx="24" cy="22" r="7" fill="#1F7A52" />
+    <text x="38" y="27" class="font-body" font-size="12" font-weight="600" fill="#17171E">Plně má</text>
+    <circle cx="122" cy="22" r="7" fill="#6D3FE0" />
+    <text x="136" y="27" class="font-body" font-size="12" font-weight="600" fill="#17171E">Částečně / doplněk</text>
+    <circle cx="282" cy="22" r="7" fill="#DACEFF" stroke="#8560F5" stroke-width="1.5" />
+    <text x="296" y="27" class="font-body" font-size="12" font-weight="600" fill="#17171E">Příležitost pro ReaPorta</text>
+  </g>
+
+  <!-- Hlavní tabulková karta -->
+  <rect x="48" y="106" width="1104" height="520" rx="20" fill="#FFFFFF" stroke="#DDDDE3" filter="url(#cardShadow)" />
+
+  <!-- Hlavička tabulky -->
+  <rect x="48" y="106" width="1104" height="58" rx="20" fill="#FAFAFB" />
+  <rect x="48" y="144" width="1104" height="20" fill="#FAFAFB" />
+  <line x1="48" y1="164" x2="1152" y2="164" stroke="#EBEBEF" stroke-width="1.5" />
+
+  <!-- Sloupce hlavičky -->
+  <text x="72" y="141" class="font-head" font-size="13" font-weight="700" fill="#565665">FUNKCE / UX VZOR</text>
+  <text x="415" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">Sreality.cz</text>
+  <text x="415" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">CZ</text>
+
+  <text x="520" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">Bezrealitky</text>
+  <text x="520" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">CZ</text>
+
+  <text x="625" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">UlovDomov</text>
+  <text x="625" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">CZ</text>
+
+  <text x="730" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">Idealista</text>
+  <text x="730" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">ES / IT / PT</text>
+
+  <text x="835" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">ImmoScout24</text>
+  <text x="835" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">DE / CH / AT</text>
+
+  <text x="940" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#17171E">Rightmove</text>
+  <text x="940" y="151" text-anchor="middle" class="font-body" font-size="11" fill="#6A6A7A">UK</text>
+
+  <!-- Zvýrazněný sloupec ReaPorta -->
+  <rect x="996" y="114" width="144" height="504" rx="14" fill="#F7F4FF" stroke="#DACEFF" />
+  <text x="1068" y="135" text-anchor="middle" class="font-head" font-size="13" font-weight="700" fill="#482699">ReaPorta</text>
+  <text x="1068" y="151" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#6D3FE0">stav MVP</text>
+
+  <!-- Řádky (výška 56 px každá, start y=164) -->
+  <!-- Řádek 1 -->
+  <g transform="translate(0, 164)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">1. Rychlé listování fotkami na kartě</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Šipky ←/→, swipe na mobilu, počítadlo fotek bez otevření detailu</text>
+    <!-- Sreality, Bezrealitky, UlovDomov, Idealista, ImmoScout24, Rightmove -->
+    <circle cx="415" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="520" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="625" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="730" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#1F7A52" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#ECE6FF" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Jen hover tečky</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 2 -->
+  <g transform="translate(0, 220)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">2. Rychlé předvolby filtrů (1 klik)</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Tag chips: Novostavba, Balkon, Parkování, PENB A–C, rozpočty</text>
+    <circle cx="415" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="520" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="625" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="730" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#6D3FE0" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#FFF3DC" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#9A5B00">Chybí (TOP 1)</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 3 -->
+  <g transform="translate(0, 276)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">3. Porovnání nemovitostí vedle sebe</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Plovoucí lišta + tabulka až 4 nabídek se zvýrazněním nejvýhodnějších</text>
+    <circle cx="415" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="520" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="625" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="730" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#DDDDE3" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#FFF3DC" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#9A5B00">Chybí (TOP 2)</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 4 -->
+  <g transform="translate(0, 332)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">4. Celkové měsíční &amp; vstupní náklady</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Warmmiete (nájem + poplatky), kauce při podpisu, splátka + fond oprav</text>
+    <circle cx="415" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="520" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="625" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="730" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#6D3FE0" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#FFF3DC" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#9A5B00">Jen dílčí (TOP 3)</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 5 -->
+  <g transform="translate(0, 388)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">5. Cenový kontext &amp; historie změn ceny</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Srovnání Kč/m² s průměrem lokality, slevy v % a časová osa ceny</text>
+    <circle cx="415" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="520" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="625" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="730" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#6D3FE0" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#ECE6FF" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Bez benchmarku</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 6 -->
+  <g transform="translate(0, 444)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">6. Tisk přehledového listu / PDF &amp; sdílení</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Čistý @media print A4 list s fotkami, parametry a QR odkazem</text>
+    <circle cx="415" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="520" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="625" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="730" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#1F7A52" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#DACEFF" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Chybí na detailu</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 7 -->
+  <g transform="translate(0, 500)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">7. Checklist na prohlídku &amp; poznámky</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">Interaktivní tahák otázek na prohlídku + vlastní poznámky k bytu</text>
+    <circle cx="415" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="520" cy="28" r="8" fill="#DDDDE3" />
+    <circle cx="625" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="730" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="835" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="940" cy="28" r="8" fill="#1F7A52" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#DACEFF" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Chybí</text>
+    <line x1="72" y1="56" x2="984" y2="56" stroke="#EBEBEF" />
+  </g>
+
+  <!-- Řádek 8 -->
+  <g transform="translate(0, 556)">
+    <text x="72" y="25" class="font-head" font-size="13.5" font-weight="600" fill="#17171E">8. Dopravní dostupnost &amp; POI v okolí</text>
+    <text x="72" y="43" class="font-body" font-size="11.5" fill="#6A6A7A">MHD, školy a služby v docházce + čas dojezdu k vlastním cílům</text>
+    <circle cx="415" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="520" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="625" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="730" cy="28" r="8" fill="#6D3FE0" />
+    <circle cx="835" cy="28" r="8" fill="#1F7A52" />
+    <circle cx="940" cy="28" r="8" fill="#1F7A52" />
+    <rect x="1012" y="15" width="112" height="26" rx="13" fill="#DACEFF" />
+    <text x="1068" y="32" text-anchor="middle" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Jen holá mapa</text>
+  </g>
+
+  <!-- Spodní souhrnný pruh -->
+  <g transform="translate(48, 646)">
+    <rect x="0" y="0" width="1104" height="46" rx="12" fill="#FFFFFF" stroke="#DDDDE3" />
+    <text x="20" y="28" class="font-body" font-size="12.5" fill="#3E3E4B">
+      <tspan font-weight="700" fill="#6D3FE0">Závěr pro ReaPorta:</tspan>
+      <tspan> Všech TOP 3 funkcí (Rychlé filtry, Porovnání + listování fotkami na kartě, Celkové náklady + cenový kontext) lze postavit nad stávajícím DB schématem </tspan>
+      <tspan font-weight="600" fill="#17171E">listings</tspan>
+      <tspan> bez destruktivních migrací.</tspan>
+    </text>
+  </g>
+</svg>

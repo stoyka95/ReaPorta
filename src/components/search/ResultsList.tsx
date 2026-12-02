@@ -143,7 +143,7 @@ export function ResultsList({
               key={tag.key}
               type="button"
               onClick={tag.onRemove}
-              className="inline-flex h-8 items-center gap-1.5 rounded-pill border border-violet-200 bg-violet-100 px-3 type-caption text-violet-800 hover:bg-violet-200 cursor-pointer"
+              className="press-scale inline-flex h-8 items-center gap-1.5 rounded-pill border border-violet-200 bg-violet-100 px-3 type-caption text-violet-800 hover:bg-violet-200 cursor-pointer"
             >
               <span>{tag.label}</span>
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -170,7 +170,7 @@ export function ResultsList({
         <div
           aria-busy={loading || undefined}
           className={cn(
-            "transition-opacity duration-200",
+            "reaporta-stagger transition-opacity duration-200",
             loading && "opacity-60",
             urlState.zobrazeni === "list"
               ? "grid grid-cols-1 gap-3.5"

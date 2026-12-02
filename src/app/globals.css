@@ -46,8 +46,8 @@
   --color-gray-800: var(--gray-800);
   --color-gray-900: var(--gray-900);
   --color-gray-950: var(--gray-950);
-  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-pt-sans), ui-sans-serif, system-ui, sans-serif;
   --radius-xs: var(--radius-xs);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
@@ -56,11 +56,17 @@
   --radius-2xl: var(--radius-2xl);
   --radius-pill: var(--radius-pill);
   --shadow-card: var(--shadow-1);
+  --shadow-card-hover: var(--shadow-card-hover);
   --shadow-2: var(--shadow-2);
   --shadow-float: var(--shadow-3);
   --shadow-4: var(--shadow-4);
   --shadow-accent: var(--shadow-accent);
+  --color-accent-tint: var(--bg-accent-tint);
+  --color-line-accent: var(--border-accent);
   --ease-out: var(--ease-out);
+  --ease-spring: var(--ease-spring);
+  --ease-snappy: var(--ease-snappy);
+  --ease-bounce: var(--ease-bounce);
 }
 
 @layer base {
@@ -71,9 +77,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    font-feature-settings:
-      "cv11" 1,
-      "ss03" 1;
   }
 
   body {
@@ -146,13 +149,13 @@
     box-shadow: 0 0 0 4px var(--focus-halo);
   }
 
-  /* Kompaktní moderní typografická škála (Plus Jakarta Sans + Inter) */
+  /* Kompaktní moderní typografická škála (Outfit pro nadpisy + PT Sans pro ostatní) */
   .type-display {
     font-family: var(--font-display);
     font-size: clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem);
     line-height: 1.08;
     font-weight: 700;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.025em;
   }
 
   .type-h1 {
@@ -160,7 +163,7 @@
     font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.0625rem);
     line-height: 1.16;
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
   }
 
   .type-h2 {
@@ -168,7 +171,7 @@
     font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.5625rem);
     line-height: 1.2;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   .type-h3 {
@@ -176,11 +179,11 @@
     font-size: 1.125rem;
     line-height: 1.28;
     font-weight: 600;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
   }
 
   .type-h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-display);
     font-size: 1rem;
     line-height: 1.35;
     font-weight: 600;
@@ -202,7 +205,7 @@
 
   .type-small {
     font-family: var(--font-sans);
-    font-size: 0.84375rem;
+    font-size: 0.875rem;
     line-height: 1.45;
   }
 
@@ -210,50 +213,38 @@
     font-family: var(--font-sans);
     font-size: 0.75rem;
     line-height: 1.35;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .type-price-xl {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: clamp(1.5rem, 1.3rem + 0.85vw, 1.9375rem);
     line-height: 1.12;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     font-variant-numeric: tabular-nums;
-    font-feature-settings:
-      "tnum" 1,
-      "cv11" 1,
-      "ss03" 1;
   }
 
   .type-price {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 1.125rem;
     line-height: 1.2;
     font-weight: 700;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
-    font-feature-settings:
-      "tnum" 1,
-      "cv11" 1,
-      "ss03" 1;
   }
 
   .type-eyebrow {
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     line-height: 1.2;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
   .tnum {
     font-variant-numeric: tabular-nums;
-    font-feature-settings:
-      "tnum" 1,
-      "cv11" 1,
-      "ss03" 1;
   }
 
   .scrim-photo {
@@ -305,8 +296,123 @@
     animation: reaporta-shimmer 1.6s var(--ease-in-out) infinite;
   }
 
+  /* Design v2: Bento povrchy, cenové zónování a barevná hierarchie */
+  .bento-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-1);
+  }
+
+  .price-highlight-box {
+    background: linear-gradient(180deg, var(--violet-50) 0%, var(--bg-surface) 100%);
+    border: 1px solid var(--violet-200);
+    box-shadow:
+      inset 0 1px 0 var(--gray-0),
+      var(--shadow-1);
+  }
+
+  .icon-well {
+    background-color: var(--violet-50);
+    color: var(--violet-700);
+    border: 1px solid var(--violet-100);
+  }
+
+  .section-accent-bar {
+    position: relative;
+    padding-left: 0.75rem;
+  }
+
+  .section-accent-bar::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.15em;
+    bottom: 0.15em;
+    width: 3px;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+  }
+
+  /* Motion v2: Pružná hmatová odezva a GPU přechody */
+  .press-scale {
+    transition:
+      transform var(--dur-micro) var(--ease-snappy),
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+
+  .press-scale:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(0.975);
+  }
+
+  .card-interactive {
+    transition:
+      transform var(--dur-spring) var(--ease-spring),
+      box-shadow var(--dur-spring) var(--ease-spring),
+      border-color var(--dur-base) var(--ease-out),
+      background-color var(--dur-base) var(--ease-out);
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--violet-200);
+  }
+
   .reaporta-panel-enter {
-    animation: reaporta-panel-in var(--dur-base) var(--ease-out);
+    animation: reaporta-panel-in var(--dur-spring) var(--ease-spring);
+    transform-origin: top center;
+  }
+
+  .reaporta-dialog-enter {
+    animation: reaporta-dialog-in var(--dur-spring) var(--ease-spring);
+  }
+
+  .reaporta-drawer-enter {
+    animation: reaporta-drawer-in var(--dur-slow) var(--ease-spring);
+  }
+
+  .reaporta-backdrop-enter {
+    animation: reaporta-fade-in var(--dur-base) var(--ease-out);
+  }
+
+  .reaporta-float-bar-enter {
+    animation: reaporta-float-up var(--dur-spring) var(--ease-spring);
+  }
+
+  .heart-pop {
+    animation: reaporta-heart-pop var(--dur-spring) var(--ease-bounce);
+  }
+
+  .reaporta-stagger > * {
+    animation: reaporta-item-in var(--dur-reveal) var(--ease-spring) both;
+  }
+  .reaporta-stagger > *:nth-child(1) {
+    animation-delay: 0ms;
+  }
+  .reaporta-stagger > *:nth-child(2) {
+    animation-delay: 30ms;
+  }
+  .reaporta-stagger > *:nth-child(3) {
+    animation-delay: 60ms;
+  }
+  .reaporta-stagger > *:nth-child(4) {
+    animation-delay: 90ms;
+  }
+  .reaporta-stagger > *:nth-child(5) {
+    animation-delay: 120ms;
+  }
+  .reaporta-stagger > *:nth-child(6) {
+    animation-delay: 150ms;
+  }
+  .reaporta-stagger > *:nth-child(7) {
+    animation-delay: 180ms;
+  }
+  .reaporta-stagger > *:nth-child(8) {
+    animation-delay: 210ms;
   }
 
   .cluster-pin {
@@ -314,6 +420,11 @@
     box-shadow:
       0 0 0 6px var(--cluster-ring),
       var(--shadow-2);
+    transition: transform var(--dur-spring) var(--ease-bounce);
+  }
+
+  .cluster-pin:hover {
+    transform: scale(1.08);
   }
 
   .approx-area-ring {
@@ -328,14 +439,97 @@
   }
 }
 
+@keyframes reaporta-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes reaporta-panel-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reaporta-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reaporta-drawer-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reaporta-float-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reaporta-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes reaporta-heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.28);
+  }
+  75% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: var(--gray-0) !important;
+  }
+  .page-aurora {
+    display: none !important;
   }
 }
 
@@ -369,6 +563,17 @@
   .skeleton-shimmer::after {
     animation: none;
     display: none;
+  }
+
+  .reaporta-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .card-interactive:hover,
+  .press-scale:active {
+    transform: none !important;
   }
 
   *,

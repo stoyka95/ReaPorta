@@ -16,6 +16,25 @@ Formát záznamu:
 
 ---
 
+## Design v2, písma Outfit + PT Sans, Motion v2 a nové realitní funkce (2026-12-02)
+
+**Hotovo:**
+
+- **Design systém v2 (`DESIGN.md`, `src/styles/tokens.css`, `src/app/globals.css`):** Definováno barevné zónování povrchů (`--bg-accent-tint`, `.bento-card`, `.price-highlight-box`, `.icon-well`, `.section-accent-bar`) a pružný GPU Motion v2 systém (`--ease-spring`, `.press-scale`, `.card-interactive`, `.reaporta-stagger`, `.heart-pop`, `@media print`) s kontrastem ≥ 4,5 : 1.
+- **Písma `Outfit` + `PT Sans` (`src/app/layout.tsx`, `src/app/globals.css`, `StyleguideClient.tsx`):** Nadpisy (`display`, `h1`–`h4`) používají variabilní **Outfit**, veškerý ostatní text, formuláře a ceny **PT Sans** (`400`/`700`, `tabular-nums`, `latin-ext`).
+- **Bento rozčlenění detailu (`src/app/(public)/nemovitost/[slug]/page.tsx`):** Nadpis, adresa, tónovaný cenový blok (vč. součtu _Celkem měsíčně vč. poplatků_ u pronájmu a odhadu splátky u prodeje) a 5 klíčových faktů sjednoceny v přehledné Bento kartě bez splývání černých textů; parametry rozděleny do 2 pojmenovaných karet (_Základní údaje_ vs. _Budova, stav a energie_); doplněn dvoubarevný poměrový pruh v `MortgageCalculator.tsx` a akce _Sdílet_ + _Tisk_ (`DetailActionButtons.tsx`).
+- **Průzkum portálů a syntéza funkcí (`docs/research/`):** Zpracovány reporty `cz-eu-portals.md`, `global-ux-inspiration.md` a `SYNTHESIS-AND-TASKS.md` a naimplementovány nové funkce:
+  1. **Porovnání nemovitostí (`/porovnani` + plovoucí `CompareBar` + `CompareButton` + odznak v `Navbar`)** až pro 4 nabídky se zvýrazněním nejnižší ceny, nejnižší Kč/m² a největší plochy.
+  2. **Rychlé filtry jedním kliknutím (`QuickFilterBar.tsx`)** nad výsledky hledání + šipky pro rychlé listování fotkami přímo na `ListingCard`.
+  3. **Živé počítadlo statistik (`TrustStatsStrip.tsx` / `NumberTicker.tsx`)** na úvodní stránce.
+
+**Měření a testy:**
+
+- **First Load JS (`pnpm build`):** `/` **`177 kB`** (pod rozpočtem `180 kB`), `/porovnani` **`134 kB`**, `/nemovitost/[slug]` **`199 kB`**, `/prodej/...` **`213 kB`**.
+- **Testy:** `pnpm check:tokens` OK (138 souborů), `pnpm check:secrets` OK, `pnpm typecheck` OK, `pnpm lint` OK (0 varování), `pnpm test` **49/49 Vitest testů OK** (vč. `compare-store.test.ts`), Playwright E2E + `axe-core` **100 % OK** (vč. `e2e/compare-quickfilters.spec.ts` a `e2e/styleguide.spec.ts` pro Outfit + PT Sans).
+
+---
+
 ## Revize — Písmo Plus Jakarta Sans, kompaktní zobrazení, historie prohlížení a optimalizace bundlu (2026-12-01)
 
 **Hotovo:**

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Scale,
   ShieldCheck,
   User,
 } from "lucide-react";
@@ -17,6 +18,7 @@ import { useTranslations } from "next-intl";
 import { Logo } from "@/components/brand/Logo";
 import { useSession } from "@/components/auth/SessionProvider";
 import { useViewedListings } from "@/lib/browsing-history";
+import { useCompareListings } from "@/lib/compare-store";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { Drawer, DrawerClose, DrawerContent, DrawerTrigger } from "@/components/ui/Drawer";
@@ -27,14 +29,17 @@ import { cn } from "@/lib/cn";
 export function Navbar() {
   const t = useTranslations("nav");
   const tHistory = useTranslations("history");
+  const tCompare = useTranslations("compare");
   const pathname = usePathname();
   const router = useRouter();
   const { user, favoriteIds, signOut } = useSession();
   const { items: historyItems, hydrated: historyHydrated } = useViewedListings();
+  const { items: compareItems, hydrated: compareHydrated } = useCompareListings();
   const [scrolled, setScrolled] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
 
   const historyCount = historyHydrated ? historyItems.length : 0;
+  const compareCount = compareHydrated ? compareItems.length : 0;
 
   React.useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -94,11 +99,31 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-1.5 lg:flex">
+          {compareCount > 0 || pathname === "/porovnani" ? (
+            <Link
+              href="/porovnani"
+              className={cn(
+                "press-scale inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 type-small font-bold",
+                pathname === "/porovnani"
+                  ? "bg-violet-100 text-violet-800"
+                  : "text-body hover:bg-hover hover:text-strong",
+              )}
+            >
+              <Scale className="h-4 w-4 text-accent-text" strokeWidth={1.75} aria-hidden="true" />
+              <span>{tCompare("navLabel")}</span>
+              {compareCount > 0 ? (
+                <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-violet-100 px-1.5 type-caption text-violet-800 tnum">
+                  {compareCount}
+                </span>
+              ) : null}
+            </Link>
+          ) : null}
+
           <Link
             href="/historie"
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 type-small font-medium transition-colors",
+              "press-scale inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 type-small font-bold",
               pathname === "/historie"
                 ? "bg-violet-100 text-violet-800"
                 : "text-body hover:bg-hover hover:text-strong",
@@ -107,7 +132,7 @@ export function Navbar() {
             <Clock className="h-4 w-4 text-accent-text" strokeWidth={1.75} aria-hidden="true" />
             <span>{tHistory("navLabel")}</span>
             {historyCount > 0 ? (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-violet-100 px-1.5 type-caption font-semibold text-violet-800 tnum">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-pill bg-violet-100 px-1.5 type-caption text-violet-800 tnum">
                 {historyCount}
               </span>
             ) : null}

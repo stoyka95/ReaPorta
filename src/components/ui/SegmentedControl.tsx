@@ -47,7 +47,7 @@ export function SegmentedControl<T extends string>({
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-pill bg-surface shadow-card transition-transform duration-200 ease-out"
+        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-pill bg-surface shadow-card transition-transform duration-300 ease-spring"
         style={{
           /* token-ok: percentage sliding pill indicator */
           width: `calc((100% - 0.5rem) / ${count})`,
@@ -64,7 +64,7 @@ export function SegmentedControl<T extends string>({
             aria-checked={checked}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative z-10 inline-flex h-full items-center justify-center rounded-pill px-4 font-medium transition-colors duration-200 cursor-pointer whitespace-nowrap",
+              "press-scale relative z-10 inline-flex h-full items-center justify-center rounded-pill px-4 font-bold cursor-pointer whitespace-nowrap",
               size === "sm" ? "type-caption" : "type-small",
               checked ? "text-strong" : "text-body hover:text-strong",
             )}

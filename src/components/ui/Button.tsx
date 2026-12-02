@@ -51,7 +51,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         <Slot
           ref={ref}
           className={cn(
-            "inline-flex items-center justify-center whitespace-nowrap font-medium transition-[transform,background-color,color,opacity,box-shadow] duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50",
+            "press-scale inline-flex items-center justify-center whitespace-nowrap font-bold select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50",
             VARIANT_CLASSES[variant],
             SIZE_CLASSES[size],
             className,
@@ -70,7 +70,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         aria-busy={loading || undefined}
         className={cn(
-          "inline-flex items-center justify-center whitespace-nowrap font-medium transition-[transform,background-color,color,opacity,box-shadow] duration-150 ease-out select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50",
+          "press-scale inline-flex items-center justify-center whitespace-nowrap font-bold select-none cursor-pointer disabled:pointer-events-none disabled:opacity-50",
           VARIANT_CLASSES[variant],
           SIZE_CLASSES[size],
           className,

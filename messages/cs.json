@@ -177,16 +177,31 @@
     "feesMonthly": "Měsíční poplatky",
     "deposit": "Vratná kauce",
     "privateSeller": "Soukromý inzerent",
-    "priceHistory": "Historie ceny"
+    "priceHistory": "Historie ceny",
+    "priceLabelSale": "Kupní cena",
+    "priceLabelRent": "Měsíční nájemné",
+    "totalMonthlyLabel": "Celkem měsíčně vč. poplatků",
+    "estimatedMortgageLabel": "Splátka od {amount}/měs.",
+    "specsGroupBasic": "Základní údaje",
+    "specsGroupBuilding": "Budova, stav a energie",
+    "shareLink": "Sdílet",
+    "linkCopied": "Odkaz na nabídku byl zkopírován do schránky.",
+    "printSheet": "Tisk",
+    "mortgageOwnShare": "Vlastní zdroje",
+    "mortgageLoanShare": "Výše úvěru"
   },
   "card": {
     "badgeNew": "Nové",
     "badgeReduced": "Zlevněno",
+    "offerSale": "Prodej",
+    "offerRent": "Pronájem",
     "favoriteAdd": "Přidat do oblíbených",
     "favoriteRemove": "Odebrat z oblíbených",
     "favoriteLoginHint": "Pro uložení oblíbených nabídek se prosím přihlaste (účty budou aktivní v dalším kroku).",
     "noPhoto": "Bez fotografie",
-    "priceNegotiable": "K jednání"
+    "priceNegotiable": "K jednání",
+    "prevPhoto": "Předchozí fotografie",
+    "nextPhoto": "Další fotografie"
   },
   "footer": {
     "tagline": "Moderní realitní portál s důrazem na přehlednost, kvalitní prezentaci a férová data.",
@@ -235,5 +250,43 @@
     "viewedMinutesAgo": "před {count} min",
     "viewedHoursAgo": "před {count} h",
     "viewedDaysAgo": "před {count} dny"
+  },
+  "compare": {
+    "navLabel": "Porovnání",
+    "add": "Přidat do porovnání",
+    "remove": "Odebrat z porovnání",
+    "buttonShort": "Porovnat",
+    "inCompare": "V porovnání",
+    "limitReached": "Porovnávat lze nejvýše 4 nemovitosti najednou.",
+    "barLabel": "Porovnání nabídek",
+    "openPage": "Porovnat ({count})",
+    "clearAll": "Vyčistit",
+    "eyebrow": "Rozhodování v souvislostech",
+    "pageTitle": "Porovnání nemovitostí",
+    "pageSubtitle": "Přehledné srovnání parametrů, ceny za m² a vybavení vybraných nabídek vedle sebe.",
+    "emptyTitle": "Zatím nemáte vybrané žádné nabídky k porovnání.",
+    "emptyDesc": "Označte si až 4 nemovitosti tlačítkem váhy ve výpisu nebo na detailu nabídky.",
+    "browseAction": "Přejít na výpis nabídek",
+    "bestPrice": "Nejnižší cena",
+    "bestPerM2": "Nejnižší Kč/m²",
+    "bestArea": "Největší plocha",
+    "rowPrice": "Cena",
+    "rowPerM2": "Cena za m²",
+    "rowOffer": "Typ nabídky",
+    "rowDisposition": "Dispozice",
+    "rowArea": "Užitná plocha",
+    "rowLocation": "Lokalita",
+    "rowCondition": "Stav",
+    "rowPenb": "Energetická třída",
+    "rowAmenities": "Vybavení",
+    "openDetail": "Detail nabídky"
+  },
+  "quickFilters": {
+    "label": "Rychlé filtry",
+    "newBuild": "Novostavba",
+    "renovated": "Po rekonstrukci",
+    "balcony": "S balkonem či terasou",
+    "parking": "Parkování / garáž",
+    "efficientPenb": "Úsporné PENB (A–C)"
   }
 }

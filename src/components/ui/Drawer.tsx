@@ -43,11 +43,12 @@ export const DrawerContent = React.forwardRef<
     ref,
   ) => (
     <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className="scrim-backdrop fixed inset-0 z-50 backdrop-blur-xs" />
+      <DialogPrimitive.Overlay className="scrim-backdrop reaporta-backdrop-enter fixed inset-0 z-50 backdrop-blur-xs" />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(
-          "glass-3 reaporta-panel-enter fixed z-50 flex flex-col focus:outline-none",
+          "glass-3 fixed z-50 flex flex-col focus:outline-none",
+          side === "right" ? "reaporta-drawer-enter" : "reaporta-panel-enter",
           SIDE_CLASSES[side],
           className,
         )}

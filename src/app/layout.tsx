@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, PT_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
@@ -8,16 +8,17 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { SessionProvider } from "@/components/auth/SessionProvider";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin", "latin-ext"],
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-outfit",
 });
 
-const inter = Inter({
+const ptSans = PT_Sans({
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-pt-sans",
 });
 
 export const metadata: Metadata = {
@@ -52,7 +53,7 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang="cs" className={`${jakarta.variable} ${inter.variable}`}>
+    <html lang="cs" className={`${outfit.variable} ${ptSans.variable}`}>
       <body className="font-sans antialiased text-body">
         <div className="page-aurora" aria-hidden="true" />
         <NuqsAdapter>

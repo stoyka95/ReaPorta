@@ -48,6 +48,7 @@ export function ContactCard({
 
   const [revealedPhone, setRevealedPhone] = React.useState<string | null>(null);
   const [phoneLoading, setPhoneLoading] = React.useState(false);
+  const [heartPopKey, setHeartPopKey] = React.useState(0);
   const favorited = isFavorite(listingId);
 
   const [name, setName] = React.useState("");
@@ -150,19 +151,19 @@ export function ContactCard({
   return (
     <GlassPanel id="kontakt" level={2} padding="md" radius="xl" className="space-y-3">
       {/* Hlavička makléře */}
-      <div className="flex items-start justify-between gap-2.5">
+      <div className="flex items-start justify-between gap-2.5 rounded-xl border border-violet-100 bg-violet-50/70 p-2.5">
         <div className="flex items-center gap-2.5 min-w-0">
           <Avatar name={agent?.displayName ?? "Inzerent"} size="sm" />
           <div className="min-w-0 space-y-0.5">
             {agent ? (
               <Link
                 href={`/makleri/${agent.slug}`}
-                className="block truncate type-small font-semibold text-strong hover:text-accent-text hover:underline"
+                className="block truncate type-small font-bold text-strong hover:text-accent-text hover:underline"
               >
                 {agent.displayName}
               </Link>
             ) : (
-              <p className="truncate type-small font-semibold text-strong">Makléř</p>
+              <p className="truncate type-small font-bold text-strong">Makléř</p>
             )}
             {agency ? (
               <Link
@@ -185,16 +186,25 @@ export function ContactCard({
         <button
           type="button"
           onClick={() => {
+            setHeartPopKey((k) => k + 1);
             void toggleFavorite(listingId);
           }}
           aria-pressed={favorited}
           aria-label={favorited ? tCard("favoriteRemove") : tCard("favoriteAdd")}
           className={cn(
-            "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-pill border border-line bg-surface transition-colors duration-150 hover:bg-hover cursor-pointer",
+            "press-scale inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-pill border border-line bg-surface hover:bg-hover cursor-pointer",
             favorited ? "text-accent" : "text-strong",
           )}
         >
-          <Heart className={cn("h-4.5 w-4.5", favorited && "fill-current")} strokeWidth={1.75} />
+          <Heart
+            key={heartPopKey}
+            className={cn(
+              "h-4.5 w-4.5",
+              favorited && "fill-current",
+              heartPopKey > 0 && "heart-pop",
+            )}
+            strokeWidth={1.75}
+          />
         </button>
       </div>
 

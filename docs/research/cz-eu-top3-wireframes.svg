@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="title2 desc2">
+  <title id="title2">UX Wireframe TOP 3 funkcí pro ReaPorta</title>
+  <desc id="desc2">Návrh uživatelského rozhraní pro rychlé filtry a vylepšenou kartu nabídky, plovoucí lištu porovnání a srovnávací tabulku, a cenový Bento blok s celkovými měsíčními náklady.</desc>
+
+  <defs>
+    <style>
+      .font-head { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif; }
+      .font-body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    </style>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F4FF" />
+      <stop offset="100%" stop-color="#F4F4F6" />
+    </linearGradient>
+    <linearGradient id="priceTint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F4FF" />
+      <stop offset="100%" stop-color="#FFFFFF" />
+    </linearGradient>
+    <filter id="sh2" x="-5%" y="-5%" width="110%" height="114%">
+      <feDropShadow dx="0" dy="6" stdDeviation="12" flood-color="#28195A" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg2)" />
+
+  <!-- Nadpis -->
+  <text x="44" y="48" class="font-head" font-size="23" font-weight="700" fill="#17171E">Doporučené TOP 3 UX funkce pro ReaPorta — návrh rozhraní</text>
+  <text x="44" y="72" class="font-body" font-size="13.5" fill="#565665">Plně v souladu s tokeny DESIGN.md (světlé povrchy, sklo glass-1..3, akcent #6D3FE0, nula změn DB schématu listings)</text>
+
+  <!-- PANEL 1 (VLEVO): QuickFilterBar + Vylepšená ListingCard -->
+  <g transform="translate(44, 98)">
+    <rect x="0" y="0" width="356" height="622" rx="20" fill="#FFFFFF" stroke="#DDDDE3" filter="url(#sh2)" />
+    <rect x="18" y="18" width="56" height="24" rx="12" fill="#ECE6FF" />
+    <text x="46" y="34" text-anchor="middle" class="font-head" font-size="11.5" font-weight="700" fill="#482699">TOP 1</text>
+    <text x="84" y="35" class="font-head" font-size="15" font-weight="700" fill="#17171E">Rychlé filtry &amp; Karta výpisu</text>
+
+    <!-- QuickFilterBar ukázka -->
+    <rect x="18" y="56" width="320" height="84" rx="12" fill="#FAFAFB" stroke="#EBEBEF" />
+    <text x="30" y="76" class="font-body" font-size="11" font-weight="600" fill="#6A6A7A">RYCHLÉ PŘEDVOLBY (1 KLIK → URL nuqs)</text>
+    <rect x="30" y="86" width="84" height="24" rx="12" fill="#ECE6FF" stroke="#DACEFF" />
+    <text x="72" y="102" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#482699">✓ Novostavba</text>
+    <rect x="120" y="86" width="76" height="24" rx="12" fill="#FFFFFF" stroke="#DDDDE3" />
+    <text x="158" y="102" text-anchor="middle" class="font-body" font-size="11" fill="#3E3E4B">S balkonem</text>
+    <rect x="202" y="86" width="76" height="24" rx="12" fill="#FFFFFF" stroke="#DDDDE3" />
+    <text x="240" y="102" text-anchor="middle" class="font-body" font-size="11" fill="#3E3E4B">Parkování</text>
+    <rect x="30" y="114" width="94" height="20" rx="10" fill="#FFFFFF" stroke="#DDDDE3" />
+    <text x="77" y="128" text-anchor="middle" class="font-body" font-size="10.5" fill="#3E3E4B">PENB A–C</text>
+    <rect x="130" y="114" width="106" height="20" rx="10" fill="#FFFFFF" stroke="#DDDDE3" />
+    <text x="183" y="128" text-anchor="middle" class="font-body" font-size="10.5" fill="#3E3E4B">Po rekonstrukci</text>
+
+    <!-- Vylepšená ListingCard -->
+    <rect x="18" y="156" width="320" height="352" rx="18" fill="#FFFFFF" stroke="#DACEFF" stroke-width="1.5" />
+    <!-- Foto plocha 16:10 -->
+    <rect x="28" y="166" width="300" height="186" rx="12" fill="#EBEBEF" />
+    <!-- Jednoduchá architektonická ilustrace okna/bytu -->
+    <rect x="58" y="186" width="240" height="146" rx="8" fill="#DDDDE3" opacity="0.55" />
+    <path d="M58 292 L135 232 L210 278 L255 245 L298 292 Z" fill="#C5C5CF" opacity="0.7" />
+    <!-- Horní štítky -->
+    <rect x="38" y="176" width="68" height="22" rx="11" fill="#ECE6FF" />
+    <text x="72" y="191" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#482699">Pronájem</text>
+    <rect x="112" y="176" width="46" height="22" rx="11" fill="#E6F4EC" />
+    <text x="135" y="191" text-anchor="middle" class="font-body" font-size="11" font-weight="600" fill="#1F7A52">Nové</text>
+    <!-- Tlačítka Porovnat + Srdce -->
+    <circle cx="274" cy="187" r="15" fill="#FFFFFF" fill-opacity="0.92" stroke="#DACEFF" />
+    <text x="274" y="191" text-anchor="middle" class="font-body" font-size="13" font-weight="700" fill="#6D3FE0">⚖</text>
+    <circle cx="310" cy="187" r="15" fill="#FFFFFF" fill-opacity="0.92" />
+    <text x="310" y="191" text-anchor="middle" class="font-body" font-size="13" fill="#17171E">♡</text>
+    <!-- Šipky listování fotek -->
+    <circle cx="46" cy="259" r="14" fill="#17171E" fill-opacity="0.6" />
+    <text x="46" y="263" text-anchor="middle" class="font-body" font-size="13" font-weight="700" fill="#FFFFFF">‹</text>
+    <circle cx="310" cy="259" r="14" fill="#17171E" fill-opacity="0.6" />
+    <text x="310" y="263" text-anchor="middle" class="font-body" font-size="13" font-weight="700" fill="#FFFFFF">›</text>
+    <!-- Počítadlo a tečky -->
+    <rect x="266" y="324" width="52" height="20" rx="10" fill="#17171E" fill-opacity="0.72" />
+    <text x="292" y="338" text-anchor="middle" class="font-body" font-size="10.5" font-weight="600" fill="#FFFFFF">2 / 8</text>
+    <circle cx="158" cy="336" r="3" fill="#FFFFFF" fill-opacity="0.6" />
+    <circle cx="170" cy="336" r="4" fill="#FFFFFF" />
+    <circle cx="182" cy="336" r="3" fill="#FFFFFF" fill-opacity="0.6" />
+    <circle cx="194" cy="336" r="3" fill="#FFFFFF" fill-opacity="0.6" />
+
+    <!-- Textová část karty -->
+    <text x="30" y="378" class="font-head" font-size="18" font-weight="700" fill="#17171E">24 600 Kč/měs.</text>
+    <text x="326" y="378" text-anchor="end" class="font-body" font-size="11.5" font-weight="500" fill="#565665">+ 4 500 Kč poplatky</text>
+    <text x="30" y="400" class="font-body" font-size="12" font-weight="600" fill="#6D3FE0">Celkem 29 100 Kč/měs.</text>
+    <text x="30" y="424" class="font-head" font-size="14" font-weight="600" fill="#17171E">Pronájem bytu 2+kk, 65 m²</text>
+    <text x="30" y="446" class="font-body" font-size="12" fill="#6A6A7A">⌖ Praha 10 – Záběhlice · 2+kk · 65 m²</text>
+    <!-- Vybavení řádek -->
+    <rect x="30" y="464" width="60" height="22" rx="11" fill="#FAFAFB" stroke="#EBEBEF" />
+    <text x="60" y="479" text-anchor="middle" class="font-body" font-size="11" fill="#3E3E4B">Balkon</text>
+    <rect x="96" y="464" width="76" height="22" rx="11" fill="#FAFAFB" stroke="#EBEBEF" />
+    <text x="134" y="479" text-anchor="middle" class="font-body" font-size="11" fill="#3E3E4B">Parkování</text>
+    <rect x="178" y="464" width="54" height="22" rx="11" fill="#FAFAFB" stroke="#EBEBEF" />
+    <text x="205" y="479" text-anchor="middle" class="font-body" font-size="11" fill="#3E3E4B">Výtah</text>
+
+    <!-- Anotace dole -->
+    <rect x="18" y="524" width="320" height="80" rx="12" fill="#F7F4FF" stroke="#DACEFF" />
+    <text x="30" y="544" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Řešené mezery:</text>
+    <text x="30" y="562" class="font-body" font-size="11" fill="#3E3E4B">• Šipky a swipe na fotce fungují i na mobilu</text>
+    <text x="30" y="578" class="font-body" font-size="11" fill="#3E3E4B">• Jasné oddělení Prodej / Pronájem + poplatky</text>
+    <text x="30" y="594" class="font-body" font-size="11" fill="#3E3E4B">• Jedno kliknutí přidá inzerát do porovnání</text>
+  </g>
+
+  <!-- PANEL 2 (UPROSTŘED): CompareBar + /porovnani -->
+  <g transform="translate(422, 98)">
+    <rect x="0" y="0" width="356" height="622" rx="20" fill="#FFFFFF" stroke="#DDDDE3" filter="url(#sh2)" />
+    <rect x="18" y="18" width="56" height="24" rx="12" fill="#ECE6FF" />
+    <text x="46" y="34" text-anchor="middle" class="font-head" font-size="11.5" font-weight="700" fill="#482699">TOP 2</text>
+    <text x="84" y="35" class="font-head" font-size="15" font-weight="700" fill="#17171E">Porovnání (/porovnani)</text>
+
+    <!-- Srovnávací tabulka -->
+    <rect x="18" y="56" width="320" height="364" rx="14" fill="#FAFAFB" stroke="#DDDDE3" />
+    <!-- Záhlaví sloupců -->
+    <text x="30" y="80" class="font-body" font-size="11" font-weight="700" fill="#6A6A7A">PARAMETR</text>
+    <text x="165" y="80" text-anchor="middle" class="font-head" font-size="11.5" font-weight="700" fill="#17171E">Byt A (Smíchov)</text>
+    <text x="278" y="80" text-anchor="middle" class="font-head" font-size="11.5" font-weight="700" fill="#17171E">Byt B (Vršovice)</text>
+    <line x1="28" y1="92" x2="328" y2="92" stroke="#EBEBEF" />
+
+    <!-- Řádek Cena -->
+    <text x="30" y="116" class="font-body" font-size="11.5" fill="#565665">Kupní cena</text>
+    <text x="165" y="116" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#17171E">7 490 000 Kč</text>
+    <rect x="228" y="100" width="100" height="24" rx="6" fill="#E6F4EC" />
+    <text x="278" y="116" text-anchor="middle" class="font-body" font-size="12" font-weight="700" fill="#1F7A52">6 850 000 Kč</text>
+    <line x1="28" y1="132" x2="328" y2="132" stroke="#EBEBEF" />
+
+    <!-- Řádek Kč/m2 -->
+    <text x="30" y="156" class="font-body" font-size="11.5" fill="#565665">Cena za m²</text>
+    <rect x="115" y="140" width="100" height="24" rx="6" fill="#E6F4EC" />
+    <text x="165" y="156" text-anchor="middle" class="font-body" font-size="12" font-weight="700" fill="#1F7A52">96 025 Kč</text>
+    <text x="278" y="156" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#17171E">103 788 Kč</text>
+    <line x1="28" y1="172" x2="328" y2="172" stroke="#EBEBEF" />
+
+    <!-- Řádek Plocha -->
+    <text x="30" y="196" class="font-body" font-size="11.5" fill="#565665">Užitná plocha</text>
+    <rect x="115" y="180" width="100" height="24" rx="6" fill="#E6F4EC" />
+    <text x="165" y="196" text-anchor="middle" class="font-body" font-size="12" font-weight="700" fill="#1F7A52">78 m²</text>
+    <text x="278" y="196" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#17171E">66 m²</text>
+    <line x1="28" y1="212" x2="328" y2="212" stroke="#EBEBEF" />
+
+    <!-- Řádek Dispozice -->
+    <text x="30" y="236" class="font-body" font-size="11.5" fill="#565665">Dispozice / patro</text>
+    <text x="165" y="236" text-anchor="middle" class="font-body" font-size="12" fill="#17171E">3+kk · 3./5</text>
+    <text x="278" y="236" text-anchor="middle" class="font-body" font-size="12" fill="#17171E">3+kk · 2./4</text>
+    <line x1="28" y1="252" x2="328" y2="252" stroke="#EBEBEF" />
+
+    <!-- Řádek PENB -->
+    <text x="30" y="276" class="font-body" font-size="11.5" fill="#565665">PENB třída</text>
+    <rect x="115" y="260" width="100" height="24" rx="6" fill="#E6F4EC" />
+    <text x="165" y="276" text-anchor="middle" class="font-body" font-size="12" font-weight="700" fill="#1F7A52">● B (Úsporná)</text>
+    <text x="278" y="276" text-anchor="middle" class="font-body" font-size="12" fill="#17171E">● D (Méně úsp.)</text>
+    <line x1="28" y1="292" x2="328" y2="292" stroke="#EBEBEF" />
+
+    <!-- Řádek Měsíční náklady -->
+    <text x="30" y="316" class="font-body" font-size="11.5" fill="#565665">Odhad splátky</text>
+    <text x="165" y="316" text-anchor="middle" class="font-body" font-size="12" fill="#17171E">32 150 Kč/m</text>
+    <text x="278" y="316" text-anchor="middle" class="font-body" font-size="12" fill="#17171E">29 400 Kč/m</text>
+    <line x1="28" y1="332" x2="328" y2="332" stroke="#EBEBEF" />
+
+    <!-- Řádek Vybavení -->
+    <text x="30" y="356" class="font-body" font-size="11.5" fill="#565665">Balkon / Výtah</text>
+    <text x="165" y="356" text-anchor="middle" class="font-body" font-size="12" font-weight="600" fill="#1F7A52">✓ Ano / ✓ Ano</text>
+    <text x="278" y="356" text-anchor="middle" class="font-body" font-size="12" fill="#565665">✓ Ano / ✕ Ne</text>
+
+    <rect x="30" y="378" width="296" height="28" rx="8" fill="#FFFFFF" stroke="#EBEBEF" />
+    <text x="178" y="396" text-anchor="middle" class="font-body" font-size="11" fill="#565665">Přepínač: [Zobrazit jen rozdíly]</text>
+
+    <!-- Plovoucí CompareBar (glass-3) -->
+    <rect x="18" y="438" width="320" height="70" rx="16" fill="#FFFFFF" stroke="#DACEFF" stroke-width="1.5" filter="url(#sh2)" />
+    <rect x="28" y="451" width="44" height="44" rx="8" fill="#EBEBEF" />
+    <rect x="78" y="451" width="44" height="44" rx="8" fill="#DDDDE3" />
+    <rect x="128" y="451" width="44" height="44" rx="8" fill="#FAFAFB" stroke="#C5C5CF" stroke-dasharray="3 3" />
+    <text x="150" y="477" text-anchor="middle" class="font-body" font-size="14" fill="#9C9CAA">+</text>
+    <rect x="188" y="453" width="138" height="40" rx="10" fill="#6D3FE0" />
+    <text x="257" y="478" text-anchor="middle" class="font-head" font-size="13" font-weight="600" fill="#FFFFFF">Porovnat (2/4)</text>
+
+    <!-- Anotace dole -->
+    <rect x="18" y="524" width="320" height="80" rx="12" fill="#F7F4FF" stroke="#DACEFF" />
+    <text x="30" y="544" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Architektura bez zásahu do DB:</text>
+    <text x="30" y="562" class="font-body" font-size="11" fill="#3E3E4B">• Stav v localStorage (stejně jako /historie)</text>
+    <text x="30" y="578" class="font-body" font-size="11" fill="#3E3E4B">• GET /api/listings/compare?ids=… (max 4)</text>
+    <text x="30" y="594" class="font-body" font-size="11" fill="#3E3E4B">• Sdílitelný odkaz /porovnani?ids=…</text>
+  </g>
+
+  <!-- PANEL 3 (VPRAVO): Celkové náklady + Cenový kontext -->
+  <g transform="translate(800, 98)">
+    <rect x="0" y="0" width="356" height="622" rx="20" fill="#FFFFFF" stroke="#DDDDE3" filter="url(#sh2)" />
+    <rect x="18" y="18" width="56" height="24" rx="12" fill="#ECE6FF" />
+    <text x="46" y="34" text-anchor="middle" class="font-head" font-size="11.5" font-weight="700" fill="#482699">TOP 3</text>
+    <text x="84" y="35" class="font-head" font-size="15" font-weight="700" fill="#17171E">Náklady &amp; Cenový kontext</text>
+
+    <!-- Price Highlight Box (Pronájem Warmmiete) -->
+    <rect x="18" y="56" width="320" height="202" rx="16" fill="url(#priceTint)" stroke="#DACEFF" stroke-width="1.5" />
+    <text x="34" y="80" class="font-body" font-size="11" font-weight="700" fill="#5B2FC2" letter-spacing="0.06em">CELKOVÉ MĚSÍČNÍ NÁKLADY (NÁJEM)</text>
+    <text x="34" y="114" class="font-head" font-size="28" font-weight="700" fill="#17171E">29 100 Kč<tspan font-size="14" font-weight="500" fill="#565665"> / měsíc</tspan></text>
+
+    <!-- Poměrový pruh -->
+    <rect x="34" y="128" width="240" height="8" rx="4" fill="#6D3FE0" />
+    <rect x="278" y="128" width="44" height="8" rx="4" fill="#C1AEFF" />
+
+    <text x="34" y="156" class="font-body" font-size="12" fill="#565665">Čisté nájemné</text>
+    <text x="322" y="156" text-anchor="end" class="font-body" font-size="12" font-weight="600" fill="#17171E">24 600 Kč</text>
+    <text x="34" y="176" class="font-body" font-size="12" fill="#565665">Zálohy a služby</text>
+    <text x="322" y="176" text-anchor="end" class="font-body" font-size="12" font-weight="600" fill="#17171E">+ 4 500 Kč</text>
+    <line x1="34" y1="190" x2="322" y2="190" stroke="#DACEFF" />
+    <text x="34" y="212" class="font-body" font-size="12" fill="#565665">Vratná kauce</text>
+    <text x="322" y="212" text-anchor="end" class="font-body" font-size="12" font-weight="600" fill="#17171E">40 000 Kč</text>
+    <text x="34" y="236" class="font-body" font-size="12" font-weight="600" fill="#482699">Hotově při podpisu (1. měs. + kauce)</text>
+    <text x="322" y="236" text-anchor="end" class="font-body" font-size="12.5" font-weight="700" fill="#482699">69 100 Kč</text>
+
+    <!-- Cenový kontext (Kč/m² vs. lokalita) -->
+    <rect x="18" y="274" width="320" height="234" rx="16" fill="#FAFAFB" stroke="#DDDDE3" />
+    <text x="34" y="298" class="font-body" font-size="11" font-weight="700" fill="#565665" letter-spacing="0.06em">CENOVÝ KONTEXT LOKALITY (PRODEJ)</text>
+    <text x="34" y="324" class="font-head" font-size="20" font-weight="700" fill="#17171E">96 025 Kč/m²</text>
+    <rect x="188" y="305" width="134" height="24" rx="12" fill="#E6F4EC" />
+    <text x="255" y="321" text-anchor="middle" class="font-body" font-size="11.5" font-weight="700" fill="#1F7A52">−7,5 % pod průměrem</text>
+
+    <!-- Rozsahové měřítko lokality -->
+    <text x="34" y="352" class="font-body" font-size="11" fill="#6A6A7A">Rozptyl bytů v lokalitě Praha 5 (n = 28 nabídek):</text>
+    <rect x="34" y="366" width="288" height="8" rx="4" fill="#EBEBEF" />
+    <rect x="86" y="366" width="160" height="8" rx="4" fill="#DACEFF" />
+    <!-- Značka průměru -->
+    <line x1="184" y1="358" x2="184" y2="382" stroke="#565665" stroke-width="2" />
+    <text x="184" y="396" text-anchor="middle" class="font-body" font-size="10.5" fill="#565665">Průměr 103 800</text>
+    <!-- Značka nabídky -->
+    <circle cx="142" cy="370" r="6" fill="#1F7A52" stroke="#FFFFFF" stroke-width="2" />
+    <text x="108" y="396" text-anchor="middle" class="font-body" font-size="10.5" font-weight="700" fill="#1F7A52">Tento byt</text>
+
+    <!-- Historie změny ceny -->
+    <line x1="34" y1="414" x2="322" y2="414" stroke="#EBEBEF" />
+    <text x="34" y="436" class="font-body" font-size="11.5" font-weight="600" fill="#17171E">Historie nabídkové ceny</text>
+    <text x="34" y="458" class="font-body" font-size="11.5" fill="#6A6A7A">12. 10. 2026 (zveřejněno)</text>
+    <text x="322" y="458" text-anchor="end" class="font-body" font-size="11.5" fill="#6A6A7A">7 890 000 Kč</text>
+    <text x="34" y="480" class="font-body" font-size="11.5" font-weight="600" fill="#17171E">18. 11. 2026 (−5,1 %)</text>
+    <text x="322" y="480" text-anchor="end" class="font-body" font-size="12" font-weight="700" fill="#1F7A52">7 490 000 Kč</text>
+
+    <!-- Anotace dole -->
+    <rect x="18" y="524" width="320" height="80" rx="12" fill="#F7F4FF" stroke="#DACEFF" />
+    <text x="30" y="544" class="font-body" font-size="11.5" font-weight="600" fill="#482699">Existující data v PostgreSQL:</text>
+    <text x="30" y="562" class="font-body" font-size="11" fill="#3E3E4B">• price, fees_monthly, deposit, price_per_m2</text>
+    <text x="30" y="578" class="font-body" font-size="11" fill="#3E3E4B">• Indexovaný AVG(price_per_m2) pro location_id</text>
+    <text x="30" y="594" class="font-body" font-size="11" fill="#3E3E4B">• Tabulka listing_price_history už je v provozu</text>
+  </g>
+</svg>

@@ -22,11 +22,11 @@ export const DialogContent = React.forwardRef<
   DialogContentProps
 >(({ title, description, closeLabel = "Zavřít dialog", className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="scrim-backdrop fixed inset-0 z-50 backdrop-blur-xs" />
+    <DialogPrimitive.Overlay className="scrim-backdrop reaporta-backdrop-enter fixed inset-0 z-50 backdrop-blur-xs" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "glass-3 reaporta-panel-enter fixed top-1/2 left-1/2 z-60 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl p-6 focus:outline-none",
+        "glass-3 reaporta-dialog-enter fixed top-1/2 left-1/2 z-60 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-xl p-6 focus:outline-none",
         className,
       )}
       {...props}

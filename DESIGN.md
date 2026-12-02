@@ -6,31 +6,31 @@
 
 ---
 
-## 1. Vize
+### 1. Vize
 
-**Klidný, vzdušný, důvěryhodný, s osobností.** Světlé rozhraní ze skla a jemných přechodů. Neutrální šedá je základ, **jedna fialová** je akcent. Fotografie nemovitostí jsou hlavní hrdina, UI je tiché pozadí, které je nechá vyniknout. Osobnost nese jen typografie nadpisů (serif Fraunces) a drobné detaily (pohyb, stíny, mapové značky).
+**Klidný, vzdušný, přehledný a důvěryhodný.** Světlé rozhraní ze skla, strukturovaných Bento karet a jemných tónovaných ploch. Neutrální šedá je základ, **jedna fialová** je akcent. Fotografie nemovitostí jsou hlavní hrdina, UI je architektonicky rozčleněné pozadí, které jasně odděluje název, cenu, parametry a výzvu k akci. Osobnost nese čistá geometrická typografie nadpisů (**Plus Jakarta Sans**) v páru s **Interem** a pružná hmatová odezva pohybu.
 
-Pocit, který má mít uživatel: _"tohle je moderní, čistě udělané a můžu tomu věřit"_, ne _"tohle je další šablona"_.
+Pocit, který má mít uživatel: _"tohle je moderní, skvěle rozčleněné a okamžitě se v tom vyznám"_, ne _"tohle je nepřehledná stěna stejného černého textu"_.
 
-### Inspirace (jen atmosféra, nic se nekopíruje)
+### Inspirace (jen atmosféra a UX principy, nic se nekopíruje)
 
-| Zdroj                        | Co si z něj vzít                                              |
-| ---------------------------- | ------------------------------------------------------------- |
-| Airbnb                       | Jasná hierarchie karty inzerátu, velká fotka, rychlé oblíbené |
-| Linear                       | Zdrženlivost, přesné mezery, jemné stavy                      |
-| Apple (vizuál iOS/visionOS)  | Skleněné panely, rozostření, měkké stíny                      |
-| Editorial magazíny o bydlení | Velká serifová typografie, vzduch kolem obsahu                |
+| Zdroj                 | Co si z něj vzít                                                            |
+| --------------------- | --------------------------------------------------------------------------- |
+| Airbnb                | Jasná hierarchie karty inzerátu, velká fotka 16:10, rychlé procházení fotek |
+| Linear / Origin UI    | Přesné zarovnání prvků v jednom řádku, sémantické zónování a tiché okraje   |
+| Apple (iOS/visionOS)  | Skleněné plovoucí panely (`glass-1..3`), hmatová pružnost (`ease-spring`)   |
+| BentoGrids / Magic UI | Bento rozčlenění hlavičky detailu, jemné zvýraznění ceny a živá čísla       |
 
 Nekopíruj žádný skutečný web (ani logo, texty, ikony, rozvržení 1:1).
 
 ## 2. Principy
 
 1. **Fotka je důležitější než chrome.** Okolní prvky nikdy nesoutěží s fotkou.
-2. **Jedna akcentní barva, jedno primární tlačítko na pohled.** Fialová znamená "tady kliknout" nebo "tohle je vybrané".
-3. **Sklo jen tam, kde plave nad něčím.** Navigace, filtry, plovoucí karty, panely nad mapou. Ne každá karta.
-4. **Čitelnost je přednost před efektem.** Text na skle musí splnit kontrast na nejhorším pozadí.
-5. **Pohyb vysvětluje, nezdobí.** Každá animace říká, co se změnilo.
-6. **Čísla jsou zboží.** Cena, plocha, dispozice mají vlastní pečlivou typografii (tabulární číslice).
+2. **Jedna akcentní barva, jasné zónování povrchů.** Fialová (`--violet-600`) znamená primární akci/výběr; jemný fialový tón (`--violet-50` s okrajem `--violet-200`) odděluje cenový a souhrnný blok od běžného textu, aby nadpis a cena nikdy nesplývaly.
+3. **Sklo jen tam, kde plave nad něčím.** Navigace, filtry, plovoucí lišty (např. porovnání), panely nad mapou. Obsahové bloky používají strukturované **Bento karty** (`--bg-surface` / `--bg-subtle` / `--bg-accent-tint`).
+4. **Čitelnost je přednost před efektem.** Text na každém povrchu musí splnit kontrast ≥ 4,5 : 1.
+5. **Pohyb má fyziku a účel.** Každý klik, přepnutí tabu, otevření panelu nebo uložení má okamžitou, pružnou odezvu (`--ease-spring`, `--ease-snappy`).
+6. **Čísla jsou zboží.** Cena, Kč/m², měsíční náklady, plocha a dispozice mají tabulární číslice (`tnum`) a jasné oddělení hlavní částky od jednotky (`/ měsíc`, `Kč/m²`).
 
 ## 3. Tokeny
 
@@ -38,61 +38,68 @@ Nekopíruj žádný skutečný web (ani logo, texty, ikony, rozvržení 1:1).
 
 **Neutrální šedá** (lehce chladná, ladí s fialovou):
 
-| Token        | Hex       | Použití                                                     |
-| ------------ | --------- | ----------------------------------------------------------- |
-| `--gray-0`   | `#FFFFFF` | karty, vstupy                                               |
-| `--gray-25`  | `#FAFAFB` | jemné plochy                                                |
-| `--gray-50`  | `#F4F4F6` | pozadí stránky                                              |
-| `--gray-100` | `#EBEBEF` | oddělovače, hover plochy                                    |
-| `--gray-200` | `#DDDDE3` | ohraničení vstupů                                           |
-| `--gray-300` | `#C5C5CF` | silnější ohraničení, disabled                               |
-| `--gray-400` | `#9C9CAA` | **jen dekorace** (ikony), ne text                           |
-| `--gray-500` | `#6A6A7A` | tlumený text (kontrast 5,3 : 1 na bílé, 4,8 : 1 na gray-50) |
-| `--gray-600` | `#565665` | sekundární text                                             |
-| `--gray-700` | `#3E3E4B` | běžný text                                                  |
-| `--gray-800` | `#272731` | silný text                                                  |
-| `--gray-900` | `#17171E` | nadpisy                                                     |
-| `--gray-950` | `#0E0E13` | téměř černá (tooltipy)                                      |
+| Token        | Hex       | Použití                                                      |
+| ------------ | --------- | ------------------------------------------------------------ |
+| `--gray-0`   | `#FFFFFF` | karty, vstupy                                                |
+| `--gray-25`  | `#FAFAFB` | jemné podkladové plochy, sudé řádky parametrů                |
+| `--gray-50`  | `#F4F4F6` | pozadí stránky                                               |
+| `--gray-100` | `#EBEBEF` | oddělovače, hover plochy                                     |
+| `--gray-200` | `#DDDDE3` | ohraničení vstupů a karet                                    |
+| `--gray-300` | `#C5C5CF` | silnější ohraničení, disabled                                |
+| `--gray-400` | `#9C9CAA` | **jen dekorace** (ikony), ne text                            |
+| `--gray-500` | `#6A6A7A` | tlumený text, jednotky u cen (kontrast 5,3 : 1 na bílé)      |
+| `--gray-600` | `#565665` | sekundární text (kontrast 6,6 : 1 na `--violet-50`)          |
+| `--gray-700` | `#3E3E4B` | běžný text                                                   |
+| `--gray-800` | `#272731` | silný text                                                   |
+| `--gray-900` | `#17171E` | nadpisy, hlavní čísla, pill `Prodej` (16,3 : 1 na violet-50) |
+| `--gray-950` | `#0E0E13` | téměř černá (tooltipy, lightbox)                             |
 
 **Fialový akcent:**
 
 | Token          | Hex       | Použití                                                                         |
 | -------------- | --------- | ------------------------------------------------------------------------------- |
-| `--violet-50`  | `#F7F4FF` | jemné zvýraznění                                                                |
-| `--violet-100` | `#ECE6FF` | vybrané chipy, pozadí badge                                                     |
-| `--violet-200` | `#DACEFF` | okraje vybraných prvků                                                          |
-| `--violet-300` | `#C1AEFF` | dekorace, gradienty                                                             |
+| `--violet-50`  | `#F7F4FF` | **cenový/souhrnný Bento blok**, lůžka ikon, jemné zvýraznění řádků              |
+| `--violet-100` | `#ECE6FF` | vybrané chipy, pozadí badge `Pronájem`, aktivní filtry                          |
+| `--violet-200` | `#DACEFF` | okraje cenového bloku a vybraných/hoverovaných karet (`--border-accent`)        |
+| `--violet-300` | `#C1AEFF` | dekorace, dropzone okraj                                                        |
 | `--violet-400` | `#A184FF` | dekorace, focus halo                                                            |
-| `--violet-500` | `#8560F5` | jen dekorace a velké plochy (kontrast 4,2 : 1 na bílé, **nepoužívat pro text**) |
-| `--violet-600` | `#6D3FE0` | **primární akcent**, tlačítka, odkazy (bílý text 6,1 : 1)                       |
-| `--violet-700` | `#5B2FC2` | hover/active, text akcentu na světlém (8,0 : 1)                                 |
-| `--violet-800` | `#482699` | text na violet-100 (8,6 : 1)                                                    |
-| `--violet-900` | `#331C6E` | nejtmavší akcent                                                                |
+| `--violet-500` | `#8560F5` | jen dekorace a grafy (kontrast 4,2 : 1 na bílé, **nepoužívat pro drobný text**) |
+| `--violet-600` | `#6D3FE0` | **primární akcent**, tlačítka, akcentní proužky sekcí (bílý text 6,1 : 1)       |
+| `--violet-700` | `#5B2FC2` | hover/active, ikony a nadpisy v akcentu na světlém i `violet-50` (8,1 : 1)      |
+| `--violet-800` | `#482699` | text na `violet-100` (8,6 : 1) a `violet-50` (10,6 : 1)                         |
+| `--violet-900` | `#331C6E` | nejtmavší akcent pro zvýrazněná čísla (13,4 : 1 na `violet-50`)                 |
 
 **Sémantické barvy** (stavy, vždy s ikonou a textem, nikdy jen barvou):
 
-| Role    | Text/ikona     | Pozadí         |
-| ------- | -------------- | -------------- |
-| success | `#1F7A52`      | `#E6F4EC`      |
-| warning | `#9A5B00`      | `#FFF3DC`      |
-| danger  | `#C42B43`      | `#FDE8EB`      |
-| info    | `--violet-700` | `--violet-100` |
+| Role    | Text/ikona     | Pozadí         | Kontrast |
+| ------- | -------------- | -------------- | -------- |
+| success | `#1F7A52`      | `#E6F4EC`      | 4,8 : 1  |
+| warning | `#9A5B00`      | `#FFF3DC`      | 4,9 : 1  |
+| danger  | `#C42B43`      | `#FDE8EB`      | 5,1 : 1  |
+| info    | `--violet-700` | `--violet-100` | 7,5 : 1  |
 
 **Energetická třída PENB (A–G):** zobrazuje se jako **neutrální chip s barevnou tečkou**, ne jako barevný chip s textem (vyhneme se problémům s kontrastem):
 `A #1F7A52 · B #5A9A3B · C #A3A82A · D #D4A017 · E #E07B1F · F #D4472B · G #B3263E`
 
-**Sémantické role (to, co používají komponenty):**
+**Sémantické role a zónování povrchů (Design v2):**
 
 ```
---bg-page        gray-50       --text-strong   gray-900
---bg-surface     gray-0        --text          gray-700
---bg-subtle      gray-25       --text-muted    gray-500
---bg-hover       gray-100      --text-on-accent #FFFFFF
---border-subtle  gray-100      --accent        violet-600
---border         gray-200      --accent-hover  violet-700
---border-strong  gray-300      --accent-soft   violet-100
---focus-ring     violet-500    --accent-text   violet-700
+--bg-page         gray-50       --text-strong   gray-900
+--bg-surface      gray-0        --text          gray-700
+--bg-subtle       gray-25       --text-muted    gray-500
+--bg-accent-tint  violet-50     --text-on-accent #FFFFFF
+--bg-hover        gray-100      --accent        violet-600
+--border-subtle   gray-100      --accent-hover  violet-700
+--border          gray-200      --accent-soft   violet-100
+--border-strong   gray-300      --accent-text   violet-700
+--border-accent   violet-200    --focus-ring    violet-500
 ```
+
+**Pravidla barevného rozčlenění (proti vizuálnímu splývání):**
+
+- **Odlišení typu transakce:** `Prodej` používá architektonický tmavý štítek (`bg-gray-900 text-gray-0`, kontrast 17,8 : 1), `Pronájem` jemný fialový štítek (`bg-violet-100 text-violet-800 border-violet-200`, kontrast 8,6 : 1). Uživatel tak okamžitě rozliší prodej od pronájmu na kartě i na detailu.
+- **Oddělení názvu a ceny:** Název nabídky (`h1`) a hlavní cena **nikdy neplavou vedle sebe jako dva stejné černé texty na šedém pozadí stránky**. Hlavička detailu tvoří **Bento kartu** (`bento-card`), v níž má cena vlastní tónovaný **Price Highlight Box** (`price-highlight-box`: jemný přechod `violet-50 → gray-0`, okraj `violet-200`), horní popisek (`KUPNÍ CENA` / `MĚSÍČNÍ NÁJEMNÉ`), výraznou částku a tlumenou jednotku (`/ měsíc`, `Kč/m²`) + rozpad poplatků/kauce nebo odhad splátky.
+- **Členění sekcí a tabulek parametrů:** Nadpisy obsahových bloků používají levý akcentní proužek (`.section-accent-bar`) nebo ikonu v lůžku (`.icon-well`). Parametry se dělí do logických skupin (_Základní údaje_ vs. _Budova a energie_) s jemným střídáním podkladu (`--bg-subtle`) a zvýrazněním řádku při najetí.
 
 ### 3.2 Pozadí stránky ("aurora")
 
@@ -170,217 +177,186 @@ Z-index: base 0 · sticky 20 · dropdown 40 · drawer 50 · modal 60 · toast 70
 
 Vnořený poloměr = vnější poloměr − padding (karta `lg` s paddingem 8 má vnitřní obrázek `md`).
 
-### 3.6 Pohyb
+### 3.6 Pohyb a hmatová odezva (Motion v2)
 
 ```
---dur-fast: 120ms   (hover, press)
---dur-base: 200ms   (dropdowny, chipy)
---dur-slow: 320ms   (panely, drawer, přechody stránek)
+--dur-fast: 120ms     (barvy, okraje, jemné hover stavy)
+--dur-micro: 150ms    (hmatové stlačení tlačítek a chipů)
+--dur-base: 200ms     (fade přechody, indikátory)
+--dur-spring: 280ms   (zdvih karet, popovery, dialogy, kluzné pilulky)
+--dur-slow: 340ms     (drawery, plovoucí lišty, rozbalení panelů)
+--dur-reveal: 420ms   (jemný vstup sekcí a prvních 8 karet v mřížce)
 --ease-out: cubic-bezier(.2, .8, .2, 1)
 --ease-in-out: cubic-bezier(.65, 0, .35, 1)
+--ease-spring: cubic-bezier(.22, 1, .36, 1)
+--ease-snappy: cubic-bezier(.16, 1, .3, 1)
+--ease-bounce: cubic-bezier(.34, 1.56, .64, 1)
 ```
 
-- Animuj jen `transform` a `opacity` (ne šířku/výšku/top/left).
-- Seznam se při načtení nezobrazuje s efektem "postupné vyjíždění" delším než 40 ms/položku a max. 8 položek.
-- `prefers-reduced-motion: reduce` → žádné posuny a škálování, jen krátké prolnutí (≤ 120 ms).
+- **GPU-first:** animuj výhradně `transform` a `opacity` (případně `box-shadow` a `border-color` na kartách). Nikdy neanimuj `width`, `height`, `top`, `left`.
+- **Hmatová odezva (`.press-scale`):** každé interaktivní tlačítko, chip a akční ikona se při stisku jemně zmenší (`scale(0.975)`) s křivkou `--ease-snappy`.
+- **Interaktivní karty (`.card-interactive`):** zdvih `translateY(-3px)`, fialově tónovaný stín `--shadow-card-hover` a nasvícení okraje `--violet-200` s křivkou `--ease-spring`; vnitřní fotka plynule přiblíží `scale(1.035)`.
+- **Mikroanimace:** uložení do oblíbených / porovnání spustí pružné poskočení ikony (`.heart-pop`, `--ease-bounce`); klíčové statistiky na úvodu plynule dopočítají hodnotu (`NumberTicker`, ≤ 700 ms).
+- **Vstup panelů a mřížek:** popovery (`.reaporta-panel-enter`), dialogy (`.reaporta-dialog-enter`), pravé drawery (`.reaporta-drawer-enter`) a spodní plovoucí lišty (`.reaporta-float-bar-enter`) používají pružný náběh. Mřížka výsledků používá `.reaporta-stagger` s odstupem `30 ms` max. pro prvních 8 položek.
+- **Přístupnost pohybu:** `prefers-reduced-motion: reduce` vypne posuny, škálování, počítadla i odstupňované náběhy a ponechá jen okamžité prolnutí.
 
 ## 4. Typografie
 
 ### 4.1 Písma
 
-| Role                      | Písmo                  | Poznámka                                                                |
-| ------------------------- | ---------------------- | ----------------------------------------------------------------------- |
-| Nadpisy, velká čísla      | **Plus Jakarta Sans**  | váhy 500–700, čistý architektonický grotesk, `letter-spacing: -0.025em` |
-| Text, UI, ceny, formuláře | **Inter** (variabilní) | `font-feature-settings: "tnum" 1, "cv11" 1, "ss03" 1` u čísel           |
+| Role                        | Písmo       | Poznámka                                                                    |
+| --------------------------- | ----------- | --------------------------------------------------------------------------- |
+| Nadpisy (`display`, `h1–4`) | **Outfit**  | variabilní (váhy 500–700), čistý moderní grotesk, `letter-spacing: -0.02em` |
+| Ostatní (text, UI, ceny)    | **PT Sans** | váhy 400 a 700, skvělá čitelnost českých textů i čísel (`tabular-nums`)     |
 
-Načítání přes `next/font/google` se `subsets: ['latin', 'latin-ext']` (**nutné pro české znaky**), `display: 'swap'`, výsledek do proměnných `--font-jakarta` a `--font-inter`. Na `/dev/styleguide` se vykresluje věta _"Příliš žluťoučký kůň úpěl ďábelské ódy"_ v obou písmech pro kontrolu české diakritiky.
+Načítání přes `next/font/google` se `subsets: ['latin', 'latin-ext']` (**nutné pro české znaky**), `display: 'swap'`, výsledek do proměnných `--font-outfit` a `--font-pt-sans`. Na `/dev/styleguide` se vykresluje věta _"Příliš žluťoučký kůň úpěl ďábelské ódy"_ v obou písmech pro kontrolu české diakritiky.
 
 ### 4.2 Škála (kompaktní, fluidní)
 
-| Styl       | Písmo             | Velikost                                            | Řádek | Váha      |
-| ---------- | ----------------- | --------------------------------------------------- | ----- | --------- |
-| `display`  | Plus Jakarta Sans | `clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem)`        | 1.08  | 700       |
-| `h1`       | Plus Jakarta Sans | `clamp(1.5rem, 1.25rem + 1.1vw, 2.0625rem)`         | 1.16  | 700       |
-| `h2`       | Plus Jakarta Sans | `clamp(1.25rem, 1.1rem + 0.65vw, 1.5625rem)`        | 1.2   | 600       |
-| `h3`       | Plus Jakarta Sans | `1.125rem`                                          | 1.28  | 600       |
-| `h4`       | Inter             | `1rem`                                              | 1.35  | 600       |
-| `body-lg`  | Inter             | `1rem`                                              | 1.55  | 400       |
-| `body`     | Inter             | `0.9375rem`                                         | 1.55  | 400       |
-| `small`    | Inter             | `0.84375rem`                                        | 1.45  | 400/500   |
-| `caption`  | Inter             | `0.75rem`                                           | 1.35  | 500       |
-| `price-xl` | Inter             | `clamp(1.5rem, 1.3rem + 0.85vw, 1.9375rem)`         | 1.12  | 700, tnum |
-| `price`    | Inter             | `1.125rem`                                          | 1.2   | 700, tnum |
-| `eyebrow`  | Inter             | `0.6875rem`, VELKÁ písmena, `letter-spacing: .08em` | 1.2   | 600       |
+| Styl       | Písmo   | Velikost                                            | Řádek | Váha      |
+| ---------- | ------- | --------------------------------------------------- | ----- | --------- |
+| `display`  | Outfit  | `clamp(1.875rem, 1.35rem + 2.2vw, 2.875rem)`        | 1.08  | 700       |
+| `h1`       | Outfit  | `clamp(1.5rem, 1.25rem + 1.1vw, 2.0625rem)`         | 1.16  | 700       |
+| `h2`       | Outfit  | `clamp(1.25rem, 1.1rem + 0.65vw, 1.5625rem)`        | 1.2   | 600       |
+| `h3`       | Outfit  | `1.125rem`                                          | 1.28  | 600       |
+| `h4`       | Outfit  | `1rem`                                              | 1.35  | 600       |
+| `body-lg`  | PT Sans | `1rem`                                              | 1.55  | 400       |
+| `body`     | PT Sans | `0.9375rem`                                         | 1.55  | 400       |
+| `small`    | PT Sans | `0.875rem`                                          | 1.45  | 400/700   |
+| `caption`  | PT Sans | `0.75rem`                                           | 1.35  | 700       |
+| `price-xl` | PT Sans | `clamp(1.5rem, 1.3rem + 0.85vw, 1.9375rem)`         | 1.12  | 700, tnum |
+| `price`    | PT Sans | `1.125rem`                                          | 1.2   | 700, tnum |
+| `eyebrow`  | PT Sans | `0.6875rem`, VELKÁ písmena, `letter-spacing: .08em` | 1.2   | 700       |
 
 Pravidla: max. šířka odstavce `68ch`. Nadpisy nikdy nejsou menší než text pod nimi. Ceny: mezera mezi tisíci je **pevná nezlomitelná** (`5 990 000 Kč`, U+00A0). Čeština: žádné jednopísmenné předložky na konci řádku (použij `&nbsp;` po `k, s, v, z, o, u, a, i`).
 
 ## 5. Layout (kompaktní hustota)
 
-- Kontejner: max. **1280 px** (výpis s mapou až **1536 px**), boční padding 16 (mobil) / 20 (tablet) / 24 (desktop).
-- Breakpointy: `sm 480 · md 768 · lg 1024 · xl 1280 · 2xl 1536`.
-- Mřížka: 4 sloupce (mobil), 8 (tablet), 12 (desktop), mezera 12/16.
+- Kontejner: max. **1280 px** (výpis s mapou až **1536 px**), boční padding 16 (mobil) / 24 (tablet) / 32 (desktop).
+- Breakpointy: `sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536`.
 - Vertikální rytmus sekcí: 32–40 px (mobil), 44–56 px (desktop) pro rychlý přehled bez zbytečného rolování.
-- Navigace: sklo `glass-1`, výška 56 px (desktop) / 52 px (mobil), po scrollu 48/52 px se stínem `shadow-1`.
-- **Mobil první.** Dotykové plochy min. 40–44 px.
+- Navigace: sklo `glass-1`, výška 56 px (desktop) / 52 px (mobil), po scrollu plynulé přitisknutí se stínem `shadow-1`.
+- **Sjednocené řádkové zarovnání:** všechny ovládací prvky v jednom řádku (`Select`, `Combobox`, `Input`, `SegmentedControl`, `Button`) musí používat blokový `flex` (nikdy `inline-flex` pod popiskem) a shodnou velikostní třídu (`sm` 40 px · `md` 44 px · `lg` 48 px, `rounded-md`).
 
 ## 6. Komponenty
 
-Všechny komponenty mají: výchozí, hover, active, focus-visible, disabled, loading (kde dává smysl), chybový stav. Stavy se ukazují na `/dev/styleguide`.
+Všechny komponenty mají: výchozí, hover, active (`.press-scale`), focus-visible, disabled, loading (kde dává smysl), chybový stav. Stavy se ukazují na `/dev/styleguide`.
 
-### Tlačítko
+### Tlačítko a Vstupy
 
-| Varianta    | Vzhled                                                                                                                                         |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `primary`   | plná `--accent`, bílý text, `shadow-accent`, vnitřní horní odlesk `inset 0 1px 0 rgb(255 255 255 / .25)`; hover `--accent-hover` + posun −1 px |
-| `secondary` | sklo `glass-2`, text `--text-strong`, hairline okraj                                                                                           |
-| `ghost`     | průhledné, hover `--bg-hover`                                                                                                                  |
-| `danger`    | `--danger` text, světlé pozadí; plné červené jen v potvrzovacím dialogu                                                                        |
-| Velikosti   | `sm` 36 · `md` 44 · `lg` 52 px výška; poloměr `md` (u `lg` `lg`); ikonové tlačítko je kruh                                                     |
-
-Loading: spinner nahradí ikonu, text zůstane, šířka se nemění. Na jednom pohledu je max. jedno `primary` tlačítko.
-
-### Vstupy
-
-Výška 48 px, poloměr `md`, pozadí `--bg-surface`, okraj `--border`. Floating label **ne**; label je nad polem (`small`, `--text-strong`, 500). Focus: okraj `--violet-500` + halo `0 0 0 4px rgb(133 96 245 / .18)`. Chyba: okraj `--danger`, ikona + text pod polem. Pomocný text `--text-muted`.
-
-### Chipy a segmentované ovládání
-
-Chip: výška 36, pill, okraj `--border`; vybraný = pozadí `--violet-100`, okraj `--violet-200`, text `--violet-800`, ✓ ikona. Segmentované ovládání (Prodej | Pronájem) je skleněná pilulka s kluzným indikátorem (transform, 200 ms).
+| Prvek                           | Pravidla                                                                                                                                |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                        | `primary` (`--accent`, `btn-primary-highlight`), `secondary` (`glass-2`), `ghost`, `danger`, `dangerSolid`; `sm` 36 · `md` 44 · `lg` 48 |
+| `Select` / `Combobox` / `Input` | Blokový `flex`, `sm` 40 · `md` 44 (výchozí) · `lg` 48 px, `rounded-md`, popisek `mb-1.5 leading-5`, focus halo 4 px                     |
+| `SegmentedControl` / `Chip`     | Pružný kluzný indikátor (`--ease-spring`), vybraný chip `bg-violet-100 border-violet-200 text-violet-800`                               |
 
 ### Karta inzerátu (`ListingCard`)
 
 ```
-┌───────────────────────────┐
-│ [Nové] [Exkluzivně]    ♡  │  ← badge vlevo nahoře, oblíbené vpravo (glass kruh 40 px)
-│        FOTKA 4:3          │  ← radius lg, scrim dole jen pokud jsou na fotce texty
-│  ● ○ ○ ○ ○                │  ← tečky galerie (jen při hoveru, desktop)
-├───────────────────────────┤
-│ 5 990 000 Kč              │  ← price (Inter 650, tnum)
-│ 76 790 Kč/m²              │  ← small, muted
-│ Prodej bytu 3+kk · 78 m²  │  ← body, 500
-│ ⌖ Praha 5 – Smíchov       │  ← small, muted, ikona pin
-│ [Balkon] [Sklep] [Výtah]  │  ← mini chipy, max 3 + "+2"
-└───────────────────────────┘
+┌─────────────────────────────────┐
+│ [Prodej / Pronájem] [Nové]  ⚖ ♡ │  ← jasně odlišený typ nabídky + porovnat / oblíbené
+│        FOTKA 16:10 (← →)        │  ← při hoveru rychlé šipky a tečky galerie bez opuštění výpisu
+├─────────────────────────────────┤
+│ 5 990 000 Kč       76 790 Kč/m² │  ← výrazná částka + tlumená jednotka / Kč za m² v 1 řádku
+│ Prodej bytu 3+kk, 78 m²         │  ← body, 500, max 2 řádky
+│ ⌖ Praha 5 – Smíchov     3+kk·78 │  ← lokalita s fialovým pinem + kompaktní dispozice/plocha
+│ [Balkon] [Sklep] [Výtah]   +2   │  ← vyhrazená výška řádku 1.375rem (karty drží stejnou výšku)
+└─────────────────────────────────┘
 ```
 
-Karta: `--bg-surface`, radius `xl`, padding 8, `shadow-1`. Hover (desktop): `shadow-3`, posun −2 px, fotka `scale(1.03)` (320 ms). Celá karta je odkaz, srdce a tečky galerie jsou samostatné cíle. Skeleton má stejné rozměry (žádný layout shift). Horizontální varianta (výpis s mapou) má fotku vlevo 40 %.
+Karta: `--bg-surface`, radius `xl`, padding 8, `.card-interactive` (pružný zdvih + fialové nasvícení okraje).
 
-### Skleněný panel (`GlassPanel`)
+### Další komponenty a vzory pro rozšiřující funkce
 
-Prop `level: 1 | 2 | 3`, `padding`, `radius`. Nikdy nesmí obsahovat další `GlassPanel` (sklo ve skle = špína).
-
-### Další
-
-- **Dropdown/Popover/Dialog/Drawer:** Radix primitiva, vzhled `glass-3`, vstup animace 200 ms (opacity + translateY 6 px).
-- **Rozsah ceny:** dvojitý slider s histogramem nabídek nad ním (sloupce `--violet-200`, vybraný rozsah `--violet-500`), pod ním dvě pole pro přesné zadání.
-- **Badge:** výška 24, `caption`, radius pill. Varianty: `new` (violet-100/800), `exclusive` (gray-900 / bílý text), `reduced` (warning), `status` (success/warning/danger).
-- **Toast:** vpravo dole (mobil dole uprostřed), `glass-3`, ikona stavu, automaticky mizí po 5 s, pozastaví se při hoveru.
-- **Skeleton:** `--gray-100` s pomalým (1,6 s) jemným přeletem světla; vypnout při reduced motion.
-- **Tabulka (admin):** hlavička `--bg-subtle`, řádky 56 px, hover `--bg-hover`, zebra ne, sticky hlavička.
-- **Stepper (průvodce inzerátem):** vodorovný, kroky jako kruhy s číslem, aktivní `--accent`, hotové s ✓.
-- **Dropzone:** čárkovaný okraj `--violet-300`, při tažení pozadí `--violet-50`, náhledy s přetahováním pořadí a označením úvodní fotky.
-- **Avatar:** kruh 40/56/96, při chybějící fotce iniciály na `--violet-100`.
-- **Prázdné stavy:** ilustrace jen z jednoduchých geometrických tvarů ve fialové a šedé (generované SVG), nadpis `h3`, jedna věta, jedna akce.
+- **Plovoucí lišta porovnání (`CompareBar`):** `glass-3` dole uprostřed (`.reaporta-float-bar-enter`), až 4 vybrané nabídky s miniaturou, počtem a primárním tlačítkem _Porovnat (N)_ vedoucím na `/porovnani` (srovnávací tabulka se zvýrazněním nejvýhodnější ceny, Kč/m² a plochy v `--success-bg` / `--violet-50`).
+- **Rychlé předvolby filtrů (`QuickFilterBar`):** horizontální pruh jemných chipů s ikonou (_Novostavba_, _S balkonem_, _S parkováním_, _Po rekonstrukci_, _Úsporné PENB A–C_) pro filtrování jedním kliknutím.
+- **Dropdown/Popover/Dialog/Drawer:** Radix primitiva, `glass-3`, pružné animace `.reaporta-panel-enter` / `.reaporta-dialog-enter` / `.reaporta-drawer-enter`.
 
 ## 7. Rozvržení hlavních stránek
 
 **Úvodní stránka**
 
-1. Hero: `display` nadpis (např. _"Najděte místo, kterému budete říkat domov."_), pod ním velký skleněný vyhledávací panel (segment Prodej/Pronájem, kategorie, lokalita s našeptávačem, tlačítko _Hledat_). Pozadí aurora, v pravé části jemný jeden svislý "okenní" tvar s fotkou (radius 2xl) nebo abstraktní vrstvené skleněné karty. Žádné stocky s úsměvy.
-2. Řada rychlých kategorií (Byty, Domy, Pozemky, Komerční, Ostatní) jako velké skleněné dlaždice s ikonou.
-3. Nové a doporučené nabídky (karusel 4 karet).
-4. Oblíbené lokality (mřížka dlaždic s fotkou města a počtem nabídek).
-5. Pruh důvěry se 3 čísly (Fraunces velká čísla).
-6. CTA pro makléře (velká skleněná plocha s přechodem violet-100 → bílá).
-7. Patička.
+1. Hero: `display` nadpis, skleněný vyhledávací panel s na pixel zarovnaným řádkem `Kategorie + Lokalita + Hledat`, vpravo architektonické okno s fotkou a živým počtem nabídek.
+2. Rychlé dlaždice kategorií s tónovaným lůžkem ikony (`.icon-well`) a jemným posunem šipky při hoveru.
+3. _Naposledy prohlížené_ (pokud uživatel navštívil nabídky), _Nové nabídky_ a _Doporučené nabídky_.
+4. _Oblíbené lokality_ (8 měst `16:10`), pruh důvěry se 3 živými počítadly (`NumberTicker` v `Plus Jakarta Sans`), CTA pro makléře a patička.
 
-**Výpis s mapou** (hlavní obrazovka)
+**Výpis s mapou**
 
-- Pod navigací **sticky filtrační lišta** (`glass-1`): segment nabídky, kategorie, lokalita, cena, dispozice, tlačítko _Filtry_ (počet aktivních filtrů v badge), uložit hledání.
-- Desktop (≥ 1024): vlevo výpis 55 % (2 sloupce karet), vpravo **sticky mapa** 45 % (výška `100dvh − navigace − lišta`). Mapa a výpis se propojují (hover na kartě zvýrazní značku a naopak).
-- Mobil: výpis na celou šířku, plovoucí skleněné tlačítko _Mapa_ dole uprostřed otevře mapu přes celou obrazovku se spodním panelem (bottom sheet) s vybranou kartou.
-- Hlavička výpisu: počet nabídek (`h2`), řazení, přepínač mřížka/seznam.
-- Drawer _Další filtry_ (vpravo, `glass-3`): sekce s nadpisy, sticky patička _Zobrazit 128 nabídek_ + _Zrušit filtry_.
+- Pod navigací sticky `FilterBar` (`glass-1`, sjednocená výška prvků 44 px) + pruh rychlých filtrů.
+- Desktop: split-view 55 % mřížka (`.reaporta-stagger`) / 45 % sticky mapa s propojeným zvýrazněním cenových značek.
 
-**Detail nabídky**
+**Detail nabídky (Bento rozčlenění — žádné splývání nadpisu a ceny)**
 
-1. Galerie: mozaika (1 velká + 4 malé, radius `xl`), tlačítko _Zobrazit všech 24 fotek_. Lightbox přes celou obrazovku (tmavé pozadí `gray-950/.92`, ovládání `glass-3`, klávesnice ← → Esc, swipe).
-2. Dva sloupce (desktop): vlevo obsah, vpravo **sticky kontaktní karta** (`glass-2`): avatar makléře, jméno, agentura, _Zobrazit telefon_, formulář, hlavní tlačítko.
-3. Nad popisem pruh klíčových faktů (dispozice, plocha, patro, PENB chip, stav) jako 4–6 ikonových polí.
-4. Sekce: popis, parametry (dvousloupcový seznam definic), vybavení (mřížka ikon), mapa (karta s radiusem `xl`), hypoteční kalkulačka, podobné nabídky.
-5. Mobil: lepicí spodní lišta (`glass-3`) s cenou a tlačítky _Zavolat_ / _Napsat_.
+1. **Kompaktní fotomozaika** (`md:h-84`, 1 hlavní + 4 vedlejší, plynulý lightbox s klávesnicí a náhledovým pruhem).
+2. **Bento hlavičková karta (`bento-card`, radius `xl`):**
+   - **Vlevo:** štítky (`Prodej`/`Pronájem`, kategorie, PENB), jasný nadpis `h1`, adresa s fialovým pinem a akční tlačítka (_Sdílet_, _Porovnat_, _Tisk_).
+   - **Vpravo:** tónovaný **Price Highlight Box** (`.price-highlight-box`: `violet-50`, okraj `violet-200`) s popiskem (`KUPNÍ CENA` / `MĚSÍČNÍ NÁJEMNÉ`), hlavní částkou s oddělenou jednotkou, cenou za m² / rozpadem poplatků a kauce (u prodeje rychlý odhad splátky hypotéky s proklikem na kalkulačku).
+   - **Dole v hlavičce:** 5sloupcový pás klíčových údajů s ikonami v `.icon-well` (`Dispozice`, `Užitná plocha`, `Podlaží`, `Stav`, `Rok výstavby`).
+3. **Obsahové karty s `.section-accent-bar`:** _Popis nemovitosti_, _Parametry_ (rozdělené do 2 přehledných skupin s pruhováním řádků), _Vybavení_ (tónované chipy s ikonou), _Poloha na mapě_, _Kalkulačka hypotéky a měsíčních nákladů_ (s vizuálním poměrovým pruhem jistina vs. úrok / nájem vs. poplatky), _Podobné nabídky_ a _Naposledy prohlížené_.
+4. **Pravý sloupec:** sticky `ContactCard` (`glass-2`) s ověřeným odznakem makléře, odhalením telefonu a kompaktním formulářem nad ohybem obrazovky.
 
-**Dashboard makléře a admin:** levý skleněný sidebar 264 px (sbalitelný na ikony), obsah na `--bg-page`, karty `--bg-surface`. Přehledové dlaždice (KPI) s velkým číslem ve Fraunces a drobným trendem. Tabulky podle 6.
-
-**Formuláře a průvodce:** jeden sloupec max. 640 px, kroky se stepperem, sticky patička s _Zpět / Pokračovat_, uložení konceptu po každém kroku.
+**Dashboard makléře a admin:** skleněný sidebar, přehledové KPI dlaždice s čísly v `Plus Jakarta Sans`, tabulky a 6krokový průvodce.
 
 ## 8. Mapa
 
-- Knihovna MapLibre GL, styl světlý, tlumený (výchozí `positron`), aby fialové značky vynikly. Styl se čte z `NEXT_PUBLIC_MAP_STYLE_URL`.
-- **Značka ceny:** pilulka `glass-3` s cenou ve zkráceném tvaru (`5,99 M`, `25 tis.`), `caption`, tabulární číslice; vybraná/hover = plná `--accent` s bílým textem a lehkým zvětšením. Navštívené = text `--gray-500`.
-- **Shluk:** kruh `--violet-600` (alfa .9) s bílým číslem, poloměr roste s počtem (3 velikosti), okolo prstenec `rgb(133 96 245 / .25)`.
-- **Ovládání:** skleněné kruhové tlačítka vpravo (zoom, moje poloha, celá obrazovka). Přepínač _Hledat při pohybu mapy_ je skleněná pilulka nahoře uprostřed.
-- Karta nabídky v mapě = zmenšená `ListingCard` v `glass-3`.
+- Knihovna MapLibre GL, styl světlý (`positron`), čtený z `NEXT_PUBLIC_MAP_STYLE_URL`.
+- **Značka ceny:** pilulka `glass-3` se zkrácenou cenou (`5,99 M`, `22 tis.`), `tnum`; vybraná/hover = plná `--accent` s bílým textem a pružným zvětšením.
+- **Shluk:** kruh `--violet-600` s prstencem a pružným `scale(1.08)` při hoveru.
 
 ## 9. Obrázky, ikony, ilustrace
 
 - Ikony: **Lucide**, tah 1,75 px, velikosti 16/20/24. Žádné emoji v UI.
-- Fotky: poměr 4:3 (karty), 3:2 (galerie), `object-fit: cover`, `blurDataURL` placeholder, `sizes` nastavené správně, `next/image`. Úvodní fotka ve výpisu `priority` jen u prvních 2 karet.
-- Alt texty generované: _"Obývací pokoj bytu 3+kk, Praha 5 – Smíchov, foto 3 z 12"_ (makléř může upravit).
-- Ilustrace: pouze generované geometrické SVG ve fialové a šedé. Žádné clipart a žádné stock lidi.
+- Fotky: poměr `16:10` (karty), mozaika na detailu, `object-fit: cover`, `blurDataURL` placeholder, `next/image`.
+- Ilustrace: pouze generované geometrické SVG ve fialové a šedé.
 
 ## 10. Stavy a mikrotexty
 
-Oslovení **vykáním**, věcně, přátelsky, bez vykřičníků a bez omáčky.
+Oslovení **vykáním**, věcně, přátelsky, bez vykřičníků a bez omáčky. Texty výhradně v `messages/cs.json`.
 
 | Situace           | Text                                                                                                              |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Prázdný výpis     | _Pro tyto parametry jsme nic nenašli._ + _Zkuste rozšířit lokalitu nebo upravit cenu._ + tlačítko _Zrušit filtry_ |
 | Prázdné oblíbené  | _Zatím tu nic nemáte._ + _Srdíčkem si uložíte nabídky, ke kterým se chcete vrátit._                               |
+| Prázdné porovnání | _Zatím nemáte vybrané žádné nabídky k porovnání._ + _Přidejte si až 4 nemovitosti tlačítkem Porovnat._            |
 | Načítání          | skeleton, žádný text                                                                                              |
 | Chyba             | _Něco se nepovedlo._ + _Zkuste to prosím znovu._ + tlačítko _Zkusit znovu_                                        |
 | Odesláno          | _Zpráva je na cestě._ + _Makléř se vám ozve co nejdříve._                                                         |
-| Potvrzení smazání | _Smazat inzerát?_ + _Tuto akci nelze vrátit zpět._ + _Smazat_ / _Zrušit_                                          |
 
-Formát: `5 990 000 Kč`, `25 000 Kč/měsíc`, `78 m²`, `3+kk`, `2. patro z 5`, data `25. 11. 2026`.
+Formát: `5 990 000 Kč`, `22 000 Kč/měsíc`, `78 m²`, `3+kk`, `2. patro z 5`, data `25. 11. 2026`.
 
 ## 11. Přístupnost (cíl WCAG 2.2 AA)
 
-- Kontrast textu ≥ 4,5 : 1 (velký text a ikony nesoucí význam ≥ 3 : 1). Tabulka tokenů výše je prověřená; **před použitím nové kombinace spočítej kontrast**.
-- Focus: viditelný vždy `outline: 2px solid var(--focus-ring); outline-offset: 2px` (u tmavých pozadí navíc bílý vnitřní kroužek).
-- Vše ovladatelné klávesnicí, logické pořadí, Esc zavírá vrstvy, focus trap v modálech, návrat focusu.
-- Sémantické HTML (`nav`, `main`, `section`, `h1` jen jeden), `aria-live` pro počet výsledků, `aria-pressed` u chipů a srdce.
-- Cíle dotyku ≥ 44 px. Informace nikdy jen barvou.
-- Mapa má textovou alternativu (výpis), značky jsou fokusovatelné.
-- `prefers-reduced-motion` a `prefers-reduced-transparency` respektovány (viz výše).
+- Kontrast textu ≥ 4,5 : 1 (velký text a ikony nesoucí význam ≥ 3 : 1). Před použitím nové kombinace spočítej kontrast.
+- Focus: viditelný vždy `outline: 2px solid var(--focus-ring); outline-offset: 2px`.
+- Vše ovladatelné klávesnicí, Esc zavírá vrstvy, focus trap v modálech.
+- Cíle dotyku ≥ 40–44 px. Informace nikdy jen barvou.
+- `prefers-reduced-motion` a `prefers-reduced-transparency` respektovány.
 
 ## 12. Čemu se vyhnout ("AI-slop" seznam)
 
 - Výchozí modrá z Tailwindu, náhodné duhové přechody, fialovo-růžové "AI" přechody v nadpisech.
-- Sklo na všem, sklo ve skle, sklo bez pozadí, které by se mohlo rozmazat.
-- Tři stejné karty s emoji ikonou nad nadpisem a větou.
-- Stíny čistě černé, ostré okraje bez hairline, zaoblení všeho stejně.
-- Lorem ipsum, "John Doe", stock fotky usmívajících se lidí.
-- Zbytečné animace při načtení, parallax, plovoucí blobby.
-- Text přes fotku bez scrimu.
-- Hex hodnoty v komponentách (jen tokeny).
+- Splývající bloky černého textu a ceny bez povrchového nebo barevného rozčlenění.
+- Sklo na všem, sklo ve skle.
+- Zbytečné rotující blobby, nekonečné pulzování a pomalé animace blokující čtení.
+- Hex hodnoty v komponentách (jen tokeny z `tokens.css`).
 
 ## 13. Vizuální QA (po každé etapě, která mění UI)
 
 Agent pořídí snímky v rozlišeních **390×844, 768×1024, 1280×800, 1536×960** a ohodnotí je podle rubriky. Cíl: každé kritérium ≥ 4 z 5, jinak oprava před commitem.
 
-| Kritérium    | Otázka                                                             |
-| ------------ | ------------------------------------------------------------------ |
-| Hierarchie   | Je na první pohled jasné, co je nejdůležitější a kam kliknout?     |
-| Vzduch       | Jsou mezery konzistentní (násobky 4 px) a dost velkorysé?          |
-| Typografie   | Pracuje Fraunces jen v nadpisech? Jsou ceny tabulární a zarovnané? |
-| Barva        | Je fialová použita střídmě a jen pro akci/výběr?                   |
-| Sklo         | Je každé sklo čitelné a nad čím plave? Žádné sklo ve skle?         |
-| Fotky        | Jsou fotky hrdinou? Žádné deformace, žádné skoky layoutu?          |
-| Stavy        | Existují hover, focus, loading, prázdný, chybový stav?             |
-| Konzistence  | Vypadá stejná komponenta všude stejně?                             |
-| Responzivita | Nic nepřetéká, nic se nepřekrývá, dotykové plochy dost velké?      |
-| Detail       | Stíny, okraje, odlesky, ikony: drží se pravidel?                   |
+| Kritérium    | Otázka                                                                           |
+| ------------ | -------------------------------------------------------------------------------- |
+| Hierarchie   | Je název, cenový blok, parametry a hlavní akce vizuálně i barevně jasně oddělen? |
+| Vzduch       | Jsou mezery kompaktní, konzistentní (násobky 4 px) a přehledné nad ohybem?       |
+| Typografie   | Pracuje Plus Jakarta Sans v nadpisech a Inter s `tnum` v číslech a tabulkách?    |
+| Barva        | Pomáhá `violet-50/100` a `gray-25/900` čitelnému zónování s kontrastem ≥ 4,5:1?  |
+| Pohyb        | Mají prvky plynulou pružnou odezvu (`ease-spring`, `press-scale`) bez trhání?    |
+| Fotky        | Jsou fotky v poměru 16:10 čisté, bez deformací a skoků layoutu?                  |
+| Stavy        | Existují hover, active, focus, loading, prázdný a chybový stav?                  |
+| Konzistence  | Mají řádkové vstupy a tlačítka stejnou výšku a sedí nové funkce do Design v2?    |
+| Responzivita | Nic nepřetéká na 390–1536 px, nic se nepřekrývá?                                 |
+| Detail       | Stíny, tónované okraje, lůžka ikon a akcentní proužky drží jednotný rukopis?     |
 
 ## 14. Kód tokenů
 

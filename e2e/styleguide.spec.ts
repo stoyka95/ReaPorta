@@ -15,7 +15,7 @@ test("styleguide: axe zero critical/serious violations, fonts loaded, keyboard a
   // Verify Czech diacritics text renders
   await expect(page.getByText("Příliš žluťoučký kůň úpěl ďábelské ódy.").first()).toBeVisible();
 
-  // Verify Plus Jakarta Sans and Inter fonts are loaded
+  // Verify Outfit and PT Sans fonts are loaded
   const loadedFonts = await page.evaluate(() => {
     const names = new Set<string>();
     document.fonts.forEach((f) => {
@@ -23,8 +23,8 @@ test("styleguide: axe zero critical/serious violations, fonts loaded, keyboard a
     });
     return Array.from(names);
   });
-  expect(loadedFonts.some((f) => /jakarta/i.test(f))).toBe(true);
-  expect(loadedFonts.some((f) => /inter/i.test(f))).toBe(true);
+  expect(loadedFonts.some((f) => /outfit/i.test(f))).toBe(true);
+  expect(loadedFonts.some((f) => /pt[ _-]?sans/i.test(f))).toBe(true);
 
   // Keyboard test: open dialog via button, close with Escape
   const dialogBtn = page.getByRole("button", { name: "Otevřít dialog" });

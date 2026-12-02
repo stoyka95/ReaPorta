@@ -9,6 +9,7 @@ import type { MapPoint, PriceHistogramResult, SearchListingsResult } from "@/db/
 import { DynamicMapView } from "@/components/map/DynamicMapView";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
+import { QuickFilterBar } from "./QuickFilterBar";
 import {
   CATEGORY_ENUM_TO_URL,
   OFFER_ENUM_TO_URL,
@@ -273,7 +274,7 @@ export function SearchPageClient({
         ref={resultsTopRef}
         className="mx-auto max-w-screen-2xl px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8"
       >
-        <div className="mb-2.5 flex items-center justify-between gap-4">
+        <div className="mb-2 flex items-center justify-between gap-4">
           <Breadcrumbs items={breadcrumbs} />
           <div className="hidden lg:block">
             <Button
@@ -286,6 +287,8 @@ export function SearchPageClient({
             </Button>
           </div>
         </div>
+
+        <QuickFilterBar urlState={urlState as UrlFilterState} onPatchState={handlePatchState} />
 
         <div
           className={cn(
