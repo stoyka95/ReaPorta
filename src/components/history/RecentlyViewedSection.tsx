@@ -61,8 +61,8 @@ function CompactHistoryCard({
   const metaParts = [dispositionText, areaText].filter(Boolean);
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col rounded-xl border border-line-subtle bg-surface p-2 shadow-card transition-[transform,box-shadow,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:border-line hover:shadow-float">
-      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-gray-100">
+    <article className="card-interactive group relative flex h-full min-w-0 flex-col rounded-lg border border-line-subtle bg-surface p-2 shadow-card">
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
         <Link
           href={`/nemovitost/${item.slug}`}
           tabIndex={-1}

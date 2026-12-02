@@ -12,11 +12,11 @@ export function ListingCardSkeleton({
     <div
       aria-hidden="true"
       className={cn(
-        "min-w-0 rounded-xl border border-line-subtle bg-surface p-2 shadow-card",
+        "min-w-0 rounded-lg border border-line-subtle bg-surface p-2 shadow-card",
         isHorizontal ? "grid grid-cols-1 gap-3 sm:grid-cols-[40%_1fr]" : "flex flex-col",
       )}
     >
-      <Skeleton className="aspect-[4/3] w-full" rounded="lg" />
+      <Skeleton className="aspect-[16/10] w-full" rounded="md" />
       <div className="flex flex-1 flex-col justify-between p-2.5 pt-3">
         <div className="space-y-2">
           <Skeleton className="h-6 w-36" rounded="md" />

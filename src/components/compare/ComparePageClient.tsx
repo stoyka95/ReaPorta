@@ -100,8 +100,8 @@ export function ComparePageClient() {
                   <th className="w-44 p-4 align-top type-caption text-muted">Nemovitost</th>
                   {items.map((item) => (
                     <th key={item.id} className="p-4 align-top">
-                      <div className="space-y-2.5">
-                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-gray-100">
+                      <div className="max-w-72 space-y-2.5">
+                        <div className="relative h-40 w-full overflow-hidden rounded-md bg-gray-100">
                           {item.coverKey ? (
                             <Image
                               src={getImageVariantUrl(item.coverKey, "card")}
